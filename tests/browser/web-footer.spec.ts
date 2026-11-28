@@ -44,7 +44,7 @@ test('site footer uses Compact on overview and component pages', async ({
     );
     await expect(
       footer.getByRole('link', { name: 'CoDS Google Space' }),
-    ).toHaveCount(0);
+    ).toHaveAttribute('href', 'https://chat.google.com/room/AAQALCYl7ZY?cls=7');
     await expect(
       footer
         .getByRole('navigation', { name: 'Site policies' })
