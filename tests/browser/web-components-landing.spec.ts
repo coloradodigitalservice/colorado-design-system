@@ -10,6 +10,10 @@ test('components directory lists foundations and components in order', async ({
   const sections = page.getByRole('main').locator('section');
   await expect(sections).toHaveCount(2);
   await expect(sections.nth(0).locator('.usa-card')).toHaveCount(8);
+  await expect(sections.nth(0).locator('a.cods-card__link')).toHaveCount(8);
+  await expect(
+    page.getByRole('main').getByText('Card text', { exact: true }),
+  ).toHaveCount(0);
   await expect(sections.nth(1).locator('.usa-card')).toHaveCount(27);
   await expect(sections.nth(0).locator('h3')).toHaveText([
     'Color',
