@@ -3,7 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const docs = await getCollection('docs');
-const available = new Set(docs.map((entry) => entry.id));
+const descriptions = new Map(
+  docs.map((entry) => [entry.id, entry.data.description]),
+);
 const base = import.meta.env.BASE_URL;
 const foundations = [
   ['Color', 'color'],
@@ -68,7 +70,7 @@ const sections: [string, string[][]][] = [
         <ul class="usa-list--unstyled grid-row grid-gap">
           {items.map(([label, slug]) => (
             <li class="usa-card cods-card padding-bottom-2 tablet:grid-col-6 desktop:grid-col-3">
-              {available.has(slug) ? (
+              {descriptions.has(slug) ? (
                 <a
                   class="usa-card__container cods-card__container cods-card__link"
                   href={`${base}${slug}/`}
@@ -79,7 +81,7 @@ const sections: [string, string[][]][] = [
                     </h3>
                   </div>
                   <div class="usa-card__body cods-card__body">
-                    <p>Card text</p>
+                    <p>{descriptions.get(slug)}</p>
                   </div>
                 </a>
               ) : (
