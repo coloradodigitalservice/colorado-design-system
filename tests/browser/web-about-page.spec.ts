@@ -37,6 +37,9 @@ test('About page assembles the planned content and principles', async ({
     'mailto:oit@state.co.us',
   );
   await expect(
+    main.getByRole('link', { name: /Join the CoDS Google Space/ }),
+  ).toHaveAttribute('href', 'https://chat.google.com/room/AAQALCYl7ZY?cls=7');
+  await expect(
     main.getByRole('link', { name: 'The USWDS team and community' }),
   ).toHaveAttribute('href', 'https://designsystem.digital.gov/');
   await expect(
