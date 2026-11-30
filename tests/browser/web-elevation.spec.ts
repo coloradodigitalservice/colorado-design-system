@@ -28,11 +28,20 @@ test('Elevation page documents and renders the shipped shadow levels', async ({
       .getByRole('navigation', { name: 'Documentation' })
       .getByRole('link', { name: 'Elevation' }),
   ).toHaveAttribute('aria-current', 'page');
+  await expect(
+    main.getByText('at least 3:1 contrast', { exact: false }),
+  ).toBeVisible();
   const examples = main
     .getByRole('list', { name: 'Elevation token examples' })
     .locator('li');
   await expect(examples).toHaveCount(4);
-  for (const [index, level] of ['flat', 'low', 'mid', 'high'].entries()) {
+  const recommendedUses = [
+    ['flat', 'Backgrounds and inputs'],
+    ['low', 'Cards and small buttons'],
+    ['mid', 'Tooltips, dropdown menus, and card hover states'],
+    ['high', 'Modals, dialogs, and overlays'],
+  ] as const;
+  for (const [index, [level, use]] of recommendedUses.entries()) {
     const example = examples.nth(index);
     await expect(example).toContainText(`elevation-${level}`);
     for (const dimension of ['x', 'y', 'blur', 'spread']) {
@@ -41,6 +50,7 @@ test('Elevation page documents and renders the shipped shadow levels', async ({
         throw new Error(`Missing token: elevation-${level}-${dimension}`);
       await expect(example).toContainText(`${dimension}: ${value}`);
     }
+    await expect(example).toContainText(`Recommended use: ${use}`);
     const shadow = await example
       .locator('.elevation-example')
       .evaluate((el) => getComputedStyle(el).boxShadow);
