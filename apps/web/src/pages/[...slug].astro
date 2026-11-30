@@ -180,6 +180,41 @@ const { Content, headings } = await render(entry);
         <button type="button" class="usa-button cods-button">
           Example button
         </button>
+        <p>
+          Read the{' '}
+          <a class="usa-link cods-link" href="../getting-started/">
+            getting started guide
+          </a>
+          .
+        </p>
+        <div class="usa-form-group cods-input">
+          <label class="usa-label cods-input__label" for="focus-example-city">
+            Example text input
+          </label>
+          <input
+            class="usa-input cods-input__control"
+            id="focus-example-city"
+            type="text"
+          />
+        </div>
+        <nav
+          class="usa-breadcrumb cods-breadcrumbs"
+          aria-label="Example breadcrumb"
+        >
+          <ol class="usa-breadcrumb__list cods-breadcrumbs__list">
+            <li class="usa-breadcrumb__list-item cods-breadcrumbs__item">
+              <a class="usa-breadcrumb__link cods-breadcrumbs__link" href="../">
+                <span>Design system home</span>
+              </a>
+            </li>
+            <li
+              class="usa-breadcrumb__list-item cods-breadcrumbs__item usa-current"
+              aria-current="page"
+            >
+              <span>Focus States</span>
+            </li>
+          </ol>
+        </nav>
       </div>
     )}
     {entry.id === 'elevation' && <ElevationExamples />}

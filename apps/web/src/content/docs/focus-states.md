@@ -21,4 +21,4 @@ Test the indicator against adjacent colors and in forced colors. Ensure it remai
 
 ## Try it
 
-Use the Tab key to reach this button and see its focus indicator. The button is an example and does not perform an action.
+Press Tab to move through the button, text link, text input, and breadcrumb link. Press Shift+Tab to move backward and compare the focus indicators. The button is an example and does not perform an action.

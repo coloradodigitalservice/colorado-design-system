@@ -1,6 +1,6 @@
 import { test, expect, expectAccessible } from './fixtures.js';
 
-test('Focus States page demonstrates the button focus indicator', async ({
+test('Focus States page demonstrates focus across different controls', async ({
   page,
   browserName,
 }, testInfo) => {
@@ -20,12 +20,25 @@ test('Focus States page demonstrates the button focus indicator', async ({
       .getByRole('link', { name: 'Focus States' }),
   ).toHaveAttribute('aria-current', 'page');
   const button = main.getByRole('button', { name: 'Example button' });
+  const examples = [
+    main.getByRole('link', { name: 'getting started guide' }),
+    main.getByRole('textbox', { name: 'Example text input' }),
+    main
+      .getByRole('navigation', { name: 'Example breadcrumb' })
+      .getByRole('link'),
+  ];
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  const shiftTab = browserName === 'webkit' ? 'Alt+Shift+Tab' : 'Shift+Tab';
   await button.focus();
-  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
-  await page.keyboard.press(
-    browserName === 'webkit' ? 'Alt+Shift+Tab' : 'Shift+Tab',
-  );
-  await expect(button).toBeFocused();
+  for (const control of examples) {
+    await page.keyboard.press(tab);
+    await expect(control).toBeFocused();
+    await expect(control).toHaveCSS('outline-style', 'solid');
+  }
+  for (const control of [examples[1]!, examples[0]!, button]) {
+    await page.keyboard.press(shiftTab);
+    await expect(control).toBeFocused();
+  }
   await expect(button).toHaveCSS('outline-style', 'solid');
   await expect(button).toHaveCSS('outline-width', '4px');
   await expect(button).toHaveCSS('outline-offset', '2px');
@@ -52,6 +65,11 @@ test('Focus States page demonstrates the button focus indicator', async ({
   await page.emulateMedia({ forcedColors: 'active' });
   await button.focus();
   await expect(button).toHaveCSS('outline-style', 'solid');
+  for (const control of examples) {
+    await page.keyboard.press(tab);
+    await expect(control).toBeFocused();
+    await expect(control).toHaveCSS('outline-style', 'solid');
+  }
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
