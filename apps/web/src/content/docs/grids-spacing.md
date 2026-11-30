@@ -11,21 +11,13 @@ Consistent spacing groups related content and creates room between sections. Gri
 
 ## Spacing scale
 
-Use the shipped spacing custom properties for gaps, padding, and margins. Smaller values help group related items; larger values separate sections. The labels below come from the current generated tokens. Some names in the [design reference](https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=696-3181) differ from the names shipped in code, so use the names shown here when implementing a page.
+Start with the [USWDS spacing units](https://designsystem.digital.gov/design-tokens/spacing-units/) when using USWDS utilities. The scale is based on 8px increments and includes smaller steps. For custom CSS, use the shipped CoDS properties below. For example, USWDS spacing unit `2` and `--cods-space-md` both represent 16px. The [Figma design reference](https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=696-3181) uses different names for some values. Use the names shown below in CSS.
 
 ## Responsive grids
 
-Choose columns based on the available space and the content, and let them stack when there is not enough room. Keep the source order meaningful so keyboard and screen-reader users encounter content in a logical sequence. Check layouts at narrow and intermediate widths and at 400% zoom; avoid clipping and unintentional horizontal scrolling.
+Start with the [USWDS layout grid](https://designsystem.digital.gov/utilities/layout-grid/). Use `grid-row` for the row and responsive column classes to change how many items fit. Keep the source order meaningful for keyboard and screen-reader users. Check layouts at narrow and intermediate widths and at 400% zoom.
 
-The design reference illustrates desktop, tablet, and mobile layouts. Those examples are design guidance, not a promise that every page uses the same fixed grid or breakpoint. The example below uses CSS Grid and the shipped spacing tokens; resize the browser to see its columns reflow.
-
-```css
-.example-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--cods-space-md);
-}
-```
+The example uses full-width items on mobile, half-width items from the shipped `tablet` breakpoint (640px), and third-width items from `desktop` (1024px). It uses 16px horizontal gutters on mobile and 32px from `tablet`. These match the standard mobile and wider gutter sizes in Figma. The Figma layouts switch at 768px and 1280px and show a 12px gutter on small mobile. Those differences need design and technical review before adopting them as shared layout settings.
 
 ## Examples
 

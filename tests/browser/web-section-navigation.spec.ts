@@ -22,12 +22,30 @@ test('foundation and component pages show their own navigation and section links
   ).toHaveAttribute('aria-current', 'page');
   await expect(sidebar.getByRole('link', { name: 'Logos' })).toHaveCount(0);
   const toc = page.getByRole('navigation', { name: 'Page sections' });
-  const guidance = toc.getByRole('link', { name: 'Guidance' });
-  await expect(guidance).toHaveAttribute('href', '#guidance');
-  await expect(page.locator('section#guidance > h2')).toHaveText('Guidance');
-  await guidance.click();
-  await expect(page).toHaveURL(/#guidance$/);
-  await expect(guidance).toHaveAttribute('aria-current', 'location');
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(toc.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  for (const [name, id] of sections) {
+    const link = toc.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`section#${id} > h2`)).toHaveText(name);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await expect(link).toHaveAttribute('aria-current', 'location');
+  }
+  await page.locator('#component-status').evaluate((section) => {
+    section.scrollIntoView();
+  });
+  await expect(toc.locator('[aria-current="location"]')).toHaveText(
+    'Component status',
+  );
   await page.setViewportSize({ width: 320, height: 800 });
   const sidebarMenu = sidebar.locator('details');
   await expect(sidebarMenu).not.toHaveAttribute('open', '');
@@ -38,13 +56,41 @@ test('foundation and component pages show their own navigation and section links
   ).toBeLessThanOrEqual(320);
 });
 
-test('in-page links work without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+test('page sections are hidden on phones and precede the article on tablets', async ({
+  page,
+}) => {
+  await page.goto('/accordion/');
+  const toc = page.locator('.cods-docs-toc');
+  const article = page.getByRole('article');
+  await page.setViewportSize({ width: 639, height: 800 });
+  await expect(toc).toBeHidden();
+  for (const width of [640, 768, 1023]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(toc).toBeVisible();
+    const tocBox = (await toc.boundingBox())!;
+    const articleBox = (await article.boundingBox())!;
+    expect(tocBox.y + tocBox.height, `width ${width}`).toBeLessThanOrEqual(
+      articleBox.y,
+    );
+  }
+});
+
+test('desktop sidebar and in-page links work without JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 1280, height: 720 },
+  });
   const page = await context.newPage();
   // The fixture provides built-file routing only for its own page.
   const { routeBuiltFiles } = await import('./built-files.js');
   if (process.env.CODS_BUILT_FILES === '1') await routeBuiltFiles(page, 'web');
   await page.goto('http://127.0.0.1:4321/accordion/');
+  const sidebar = page.getByRole('navigation', { name: 'Documentation' });
+  await expect(
+    sidebar.getByRole('link', { name: 'Accordion', exact: true }),
+  ).toHaveAttribute('aria-current', 'page');
   await page
     .getByRole('navigation', { name: 'Page sections' })
     .getByRole('link', { name: 'Guidance' })

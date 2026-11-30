@@ -9,10 +9,16 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description: string;
+  showPageSections?: boolean;
   headings?: { depth: number; slug: string; text: string }[];
 }
 
-const { title, description, headings = [] } = Astro.props;
+const {
+  title,
+  description,
+  headings = [],
+  showPageSections = false,
+} = Astro.props;
 const docs = (await getCollection('docs')).sort(
   (a, b) =>
     a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
@@ -33,7 +39,8 @@ const sectionDocs = section
       )
       .sort((a, b) => a.data.navLabel.localeCompare(b.data.navLabel))
   : docs;
-const inPageHeadings = section === 'component' ? headings : [];
+const inPageHeadings =
+  section === 'component' || showPageSections ? headings : [];
 ---
 
 <!doctype html>
@@ -57,7 +64,7 @@ const inPageHeadings = section === 'component' ? headings : [];
       ]}
     >
       <nav class="cods-docs-nav" aria-label="Documentation">
-        <details data-cods-docs-sidebar>
+        <details open data-cods-docs-sidebar>
           <summary class="cods-docs-nav-title">
             <span class="cods-docs-nav-browse">Browse </span>
             <span>
@@ -95,9 +102,6 @@ const inPageHeadings = section === 'component' ? headings : [];
           </ul>
         </details>
       </nav>
-      <main id="main-content" class="cods-docs-main" tabindex="-1">
-        <slot />
-      </main>
       {inPageHeadings.length >= 2 && (
         <nav
           class="usa-in-page-nav cods-in-page-navigation cods-docs-toc"
@@ -121,6 +125,9 @@ const inPageHeadings = section === 'component' ? headings : [];
           </ul>
         </nav>
       )}
+      <main id="main-content" class="cods-docs-main" tabindex="-1">
+        <slot />
+      </main>
     </div>
     <SiteFooter />
   </body>
