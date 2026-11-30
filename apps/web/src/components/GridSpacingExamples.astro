@@ -27,10 +27,15 @@ const spaces = [
   ))}
 </ul>
 <h3>Responsive grid</h3>
-<ol class="grid-example" aria-label="Responsive grid example">
-  <li>First item</li>
-  <li>Second item</li>
-  <li>Third item</li>
+<ol
+  class="grid-row grid-gap-2 tablet:grid-gap-4 grid-example"
+  aria-label="Responsive grid example"
+>
+  {['First item', 'Second item', 'Third item'].map((item) => (
+    <li class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4">
+      <div class="grid-example-item">{item}</div>
+    </li>
+  ))}
 </ol>
 
 <style>
@@ -51,13 +56,11 @@ const spaces = [
     background: var(--cods-color-bg-action-primary);
   }
   .grid-example {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: var(--cods-space-md);
     padding: 0;
     list-style: none;
   }
-  .grid-example li {
+  .grid-example-item {
+    margin-block-end: var(--cods-space-md);
     padding: var(--cods-space-md);
     border: 1px solid currentColor;
   }
