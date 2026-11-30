@@ -57,7 +57,7 @@ const inPageHeadings = section === 'component' ? headings : [];
       ]}
     >
       <nav class="cods-docs-nav" aria-label="Documentation">
-        <details data-cods-docs-sidebar>
+        <details open data-cods-docs-sidebar>
           <summary class="cods-docs-nav-title">
             <span class="cods-docs-nav-browse">Browse </span>
             <span>
@@ -95,9 +95,6 @@ const inPageHeadings = section === 'component' ? headings : [];
           </ul>
         </details>
       </nav>
-      <main id="main-content" class="cods-docs-main" tabindex="-1">
-        <slot />
-      </main>
       {inPageHeadings.length >= 2 && (
         <nav
           class="usa-in-page-nav cods-in-page-navigation cods-docs-toc"
@@ -121,6 +118,9 @@ const inPageHeadings = section === 'component' ? headings : [];
           </ul>
         </nav>
       )}
+      <main id="main-content" class="cods-docs-main" tabindex="-1">
+        <slot />
+      </main>
     </div>
     <SiteFooter />
   </body>
