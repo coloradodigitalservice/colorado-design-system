@@ -9,10 +9,16 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description: string;
+  showPageSections?: boolean;
   headings?: { depth: number; slug: string; text: string }[];
 }
 
-const { title, description, headings = [] } = Astro.props;
+const {
+  title,
+  description,
+  headings = [],
+  showPageSections = false,
+} = Astro.props;
 const docs = (await getCollection('docs')).sort(
   (a, b) =>
     a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
@@ -33,7 +39,8 @@ const sectionDocs = section
       )
       .sort((a, b) => a.data.navLabel.localeCompare(b.data.navLabel))
   : docs;
-const inPageHeadings = section === 'component' ? headings : [];
+const inPageHeadings =
+  section === 'component' || showPageSections ? headings : [];
 ---
 
 <!doctype html>
