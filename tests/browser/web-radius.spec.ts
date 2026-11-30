@@ -18,6 +18,13 @@ test('Radius page documents and renders the shipped radius tokens', async ({
       main.getByRole('heading', { name: heading, level: 2 }),
     ).toBeVisible();
   }
+  await expect(
+    main.getByRole('heading', { name: 'Figma', level: 3 }),
+  ).toBeVisible();
+  await expect(
+    main.getByText('Choose the radius variable', { exact: false }),
+  ).toBeVisible();
+  await expect(main.locator('pre')).toContainText('var(--cods-radius-md)');
   const sidebar = page.getByRole('navigation', { name: 'Documentation' });
   await expect(sidebar.getByRole('link', { name: 'Radius' })).toHaveAttribute(
     'aria-current',
@@ -35,6 +42,15 @@ test('Radius page documents and renders the shipped radius tokens', async ({
     if (!value) throw new Error(`Missing radius token: ${name}`);
     await expect(example).toContainText(`--cods-radius-${name}`);
     await expect(example).toContainText(value);
+    await expect(example).toContainText(
+      [
+        'alert banners',
+        'radio buttons',
+        'text inputs',
+        'informational cards',
+        'status badges',
+      ][index]!,
+    );
     await expect(example.locator('.radius-example')).toHaveCSS(
       'border-radius',
       value,
