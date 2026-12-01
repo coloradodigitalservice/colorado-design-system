@@ -30,45 +30,49 @@ const highlights = [
     </div>
   </div>
   <div class="cods-docs-container padding-y-4">
-    <p>
-      Key resources:{' '}
-      <a
-        class="usa-link cods-link cods-link--standalone"
-        href="https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System"
-      >
-        Figma Kit{' '}
-        <svg
-          class="cods-icon cods-icon--small"
-          aria-hidden="true"
-          focusable="false"
-          width="16"
-          height="16"
-          viewBox="0 0 256 256"
+    <p class="display-flex flex-wrap flex-align-center gap-2">
+      <strong>Key resources:</strong>
+      <span class="display-flex flex-wrap flex-align-center gap-2">
+        <a
+          class="usa-link cods-link cods-link--standalone"
+          href="https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System"
         >
-          <use href={`${spriteUrl}#arrow-right`}></use>
-        </svg>
-      </a>{' '}
-      <a
-        class="usa-link cods-link cods-link--standalone"
-        href="https://github.com/coloradodigitalservice/colorado-design-system"
-      >
-        Github{' '}
-        <svg
-          class="cods-icon cods-icon--small"
-          aria-hidden="true"
-          focusable="false"
-          width="16"
-          height="16"
-          viewBox="0 0 256 256"
+          Figma Kit{' '}
+          <svg
+            class="cods-icon cods-icon--small"
+            aria-hidden="true"
+            focusable="false"
+            width="16"
+            height="16"
+            viewBox="0 0 256 256"
+          >
+            <use href={`${spriteUrl}#arrow-right`}></use>
+          </svg>
+        </a>
+        <a
+          class="usa-link cods-link cods-link--standalone"
+          href="https://github.com/coloradodigitalservice/colorado-design-system"
         >
-          <use href={`${spriteUrl}#arrow-right`}></use>
-        </svg>
-      </a>
+          GitHub{' '}
+          <svg
+            class="cods-icon cods-icon--small"
+            aria-hidden="true"
+            focusable="false"
+            width="16"
+            height="16"
+            viewBox="0 0 256 256"
+          >
+            <use href={`${spriteUrl}#arrow-right`}></use>
+          </svg>
+        </a>
+      </span>
     </p>
     <hr class="cods-divider" />
     <section aria-labelledby="sites-built">
-      <h2 id="sites-built">Sites Built with Colorado Design System</h2>
-      <ul class="usa-card-group cods-card-group">
+      <h2 class="font-heading-xl margin-top-0 margin-bottom-3" id="sites-built">
+        Sites Built with Colorado Design System
+      </h2>
+      <ul class="usa-card-group cods-card-group tablet:gap-3 margin-bottom-5">
         {highlights.map((item) => (
           <li class="usa-card cods-card">
             {item.href ? (
@@ -103,14 +107,19 @@ const highlights = [
     </section>
     <hr class="cods-divider" />
     <section aria-labelledby="getting-started">
-      <h2 id="getting-started">Getting Started</h2>
+      <h2
+        class="font-heading-xl margin-top-0 margin-bottom-3"
+        id="getting-started"
+      >
+        Getting Started
+      </h2>
       <div class="grid-row grid-gap">
         <div class="tablet:grid-col-6">
-          <h3>For Developers</h3>
+          <h3 class="font-heading-lg">For Developers</h3>
           <p>{draft}</p>
         </div>
         <div class="tablet:grid-col-6">
-          <h3>For Designers</h3>
+          <h3 class="font-heading-lg">For Designers</h3>
           <p>{draft}</p>
         </div>
       </div>
