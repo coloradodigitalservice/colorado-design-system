@@ -3,18 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
 const contacts = [
   {
-    href: 'mailto:oit@state.co.us',
+    href: 'mailto:designsystem@state.co.us',
     iconHref: `${spriteUrl}#envelope-simple`,
-    label: 'Email us',
+    label: 'Email Us',
   },
   {
     href: 'https://chat.google.com/room/AAQALCYl7ZY?cls=7',
-    iconHref: `${spriteUrl}#arrow-square-out`,
-    label: 'State contractor or employee? Join the CoDS Google Space',
+    iconHref: `${spriteUrl}#chat`,
+    label: 'Join Community',
   },
 ];
-const draft =
-  'Eu tellus adipiscing risus ultrices sit justo in congue ante amet morbi leo in facilisis egestas at diam nec porttitor sed at augue semper lectus sed adipiscing tristique sagittis convallis ultricies facilisi amet malesuada tellus molestie aenean sit pharetra nulla ac nunc purus eu lectus id quam amet eu etiam tellus cum quis massa consectetur vitae gravida risus magna tempus.';
 ---
 
 <BaseLayout
@@ -37,12 +35,22 @@ const draft =
       </h2>
       <p>
         The Colorado Design System is built by a community of designers,
-        developers, product managers, and more from across the State of Colorado
-        and beyond. It is led by the Colorado Digital Service, in close
-        collaboration with the Department of Personnel and Administration.
+        developers, product managers, and more from across the State of
+        Colorado. It is administered by the
+        <a href="https://oit.colorado.gov/about-us/programs-initiatives/colorado-digital-service">
+          Colorado Digital Service
+        </a>
+        , and built using the Department of Personnel and Administration’s
+        <a href="https://dcs.colorado.gov/ids/digital-guidelines-and-design-system">
+          State of Colorado Digital Guidelines
+        </a>
+        and{' '}
+        <a href="https://dcs.colorado.gov/ids/state-branding">
+          State Branding Guidelines
+        </a>
+        .
       </p>
     </section>
-    <hr class="cods-divider" />
     <section class="padding-y-3" aria-labelledby="contact-us">
       <h2
         class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
@@ -75,7 +83,6 @@ const draft =
         ))}
       </ul>
     </section>
-    <hr class="cods-divider" />
     <section class="padding-y-3" aria-labelledby="contribute">
       <h2
         class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
@@ -83,33 +90,47 @@ const draft =
       >
         Contribute
       </h2>
-      <p>{draft}</p>
+      <p>
+        The Colorado Design system enthusiastically welcomes contributions to
+        our codebase, Figma kit, tooling, and more. If you are interested in
+        contributing, please email us at
+        <a href="mailto:designsystem@state.co.us">designsystem@state.co.us</a>,
+        then check out our
+        <a href="https://github.com/coloradodigitalservice/colorado-design-system#contributor-setup">
+          contributor setup instructions
+        </a>
+        and{' '}
+        <a href="https://github.com/coloradodigitalservice/colorado-design-system/issues">
+          open issues
+        </a>
+        .
+      </p>
     </section>
-    <hr class="cods-divider" />
     <section class="padding-y-3" aria-labelledby="policies">
       <h2
         class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
         id="policies"
       >
-        Policies &amp; Attributions
+        Policies
       </h2>
       <p>
-        The Colorado Design system could not exist without many open source
-        projects and contributors. In no particular order, we’d like to give
-        special thanks to:
+        The Colorado Design System abides by the Colorado OIT Open Source Policy
+        and all other relevant
+        <a href="https://oit.colorado.gov/standards-policies-guides">
+          State of Colorado policies
+        </a>
+        .
       </p>
-      <ul>
-        <li>
-          <a href="https://designsystem.digital.gov/">
-            The USWDS team and community
-          </a>
-        </li>
-        <li>
-          <a href="https://sipa.colorado.gov/">Our partners at SIPA</a>
-        </li>
-      </ul>
+      <p>
+        The Colorado Design System could not exist without many open source
+        projects and contributors. These projects and accompanying licenses are
+        documented in our
+        <a href="https://github.com/coloradodigitalservice/colorado-design-system/tree/main">
+          Github repository
+        </a>
+        .
+      </p>
     </section>
-    <hr class="cods-divider" />
     <section class="padding-top-3" aria-labelledby="principles">
       <h2
         class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"

@@ -28,23 +28,59 @@ test('About page assembles the planned content and principles', async ({
     'Who We Are',
     'Contact Us',
     'Contribute',
-    'Policies & Attributions',
+    'Policies',
     'Design Principles',
   ]);
-  await expect(main.locator('hr.cods-divider')).toHaveCount(4);
-  await expect(main.getByRole('link', { name: 'Email us' })).toHaveAttribute(
+  await expect(main.getByRole('separator')).toHaveCount(0);
+  await expect(main.getByRole('link', { name: 'Email Us' })).toHaveAttribute(
     'href',
-    'mailto:oit@state.co.us',
+    'mailto:designsystem@state.co.us',
   );
   await expect(
-    main.getByRole('link', { name: /Join the CoDS Google Space/ }),
+    main.getByRole('link', { name: 'Join Community' }),
   ).toHaveAttribute('href', 'https://chat.google.com/room/AAQALCYl7ZY?cls=7');
+  for (const [name, href] of [
+    [
+      'Colorado Digital Service',
+      'https://oit.colorado.gov/about-us/programs-initiatives/colorado-digital-service',
+    ],
+    [
+      'State of Colorado Digital Guidelines',
+      'https://dcs.colorado.gov/ids/digital-guidelines-and-design-system',
+    ],
+    [
+      'State Branding Guidelines',
+      'https://dcs.colorado.gov/ids/state-branding',
+    ],
+    ['designsystem@state.co.us', 'mailto:designsystem@state.co.us'],
+    [
+      'contributor setup instructions',
+      'https://github.com/coloradodigitalservice/colorado-design-system#contributor-setup',
+    ],
+    [
+      'open issues',
+      'https://github.com/coloradodigitalservice/colorado-design-system/issues',
+    ],
+    [
+      'State of Colorado policies',
+      'https://oit.colorado.gov/standards-policies-guides',
+    ],
+    [
+      'Github repository',
+      'https://github.com/coloradodigitalservice/colorado-design-system/tree/main',
+    ],
+  ]) {
+    await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute(
+      'href',
+      href,
+    );
+  }
   await expect(
-    main.getByRole('link', { name: 'The USWDS team and community' }),
-  ).toHaveAttribute('href', 'https://designsystem.digital.gov/');
+    main.getByText(/abides by the Colorado OIT Open Source Policy/),
+  ).toBeVisible();
   await expect(
-    main.getByRole('link', { name: 'Our partners at SIPA' }),
-  ).toHaveAttribute('href', 'https://sipa.colorado.gov/');
+    main.getByRole('link', { name: /Colorado OIT Open Source Policy/ }),
+  ).toHaveCount(0);
   const principles = main
     .locator('#principles')
     .locator('..')
