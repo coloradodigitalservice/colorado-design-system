@@ -15,6 +15,7 @@ import LanguageSelectorExamples from '../components/LanguageSelectorExamples.ast
 import CardExamples from '../components/CardExamples.astro';
 import LinkExamples from '../components/LinkExamples.astro';
 import DividerExamples from '../components/DividerExamples.astro';
+import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import accordionMetadata from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
@@ -182,6 +183,7 @@ if (entry.id === 'accordion') {
       </>
     )}
     <Content />
+    {entry.id === 'elevation' && <ElevationExamples />}
     {entry.id === 'radius' && <RadiusExamples />}
     {entry.id === 'toast' && <ToastExamples />}
     {entry.id === 'search' && <SearchExamples />}
