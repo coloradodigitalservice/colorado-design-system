@@ -1,5 +1,16 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.0
+
+### Minor Changes
+
+- 9d33a69: Mark the Phase 3 development milestone. Add Radius foundation documentation with labeled token examples, usage guidance, CSS and Figma instructions, and responsive in-page navigation.
+
+### Patch Changes
+
+- Updated dependencies [9d33a69]
+  - @coloradodigitalservice/colorado-design-tokens@0.3.0
+
 ## 0.2.34
 
 ### Patch Changes
