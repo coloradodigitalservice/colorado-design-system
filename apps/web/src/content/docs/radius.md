@@ -4,14 +4,13 @@ description: Corner-radius tokens for Colorado digital services.
 navLabel: Radius
 section: foundation
 order: 32
-figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1700-11746
 ---
 
 Radius controls how rounded an element's corners appear. The Colorado Design System provides five radius tokens, from square corners to a fully rounded shape.
 
 ## Guidelines
 
-Radius helps communicate visual hierarchy. The [Radius design reference](https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1700-11746) balances the authority of state services with an approachable experience.
+Use corner radii to communicate visual hierarchy and help state services feel both authoritative and approachable.
 
 - Use square or slightly rounded corners on structural elements such as headers, sidebars, and data tables to convey stability and precision.
 - Use the medium radius for a subtle, approachable rounding on interactive elements such as buttons and form inputs.
