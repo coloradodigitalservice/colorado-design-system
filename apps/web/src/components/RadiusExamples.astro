@@ -1,11 +1,26 @@
 ---
 import tokens from '@coloradodigitalservice/colorado-design-tokens/tokens.json';
 
-const names = ['none', 'sm', 'md', 'lg', 'full'] as const;
+const examples = [
+  {
+    name: 'none',
+    use: 'Page headers, footers, sidebars, and alert banners. Square corners convey authority.',
+  },
+  { name: 'sm', use: 'Checkboxes, radio buttons, and small utility tags.' },
+  {
+    name: 'md',
+    use: 'Primary and secondary buttons, text inputs, and accordions.',
+  },
+  {
+    name: 'lg',
+    use: 'Content containers, informational cards, modal dialogs, and Hero callouts. Use this softer rounding for readability.',
+  },
+  { name: 'full', use: 'Pill-shaped status badges.' },
+] as const;
 ---
 
 <ul class="radius-examples" aria-label="Radius token examples">
-  {names.map((name) => (
+  {examples.map(({ name, use }) => (
     <li>
       <span
         class:list={['radius-example', `radius-example--${name}`]}
@@ -15,6 +30,8 @@ const names = ['none', 'sm', 'md', 'lg', 'full'] as const;
         <code>--cods-radius-{name}</code>
         <br />
         {tokens[`radius-${name}`]}
+        <br />
+        {use}
       </span>
     </li>
   ))}
