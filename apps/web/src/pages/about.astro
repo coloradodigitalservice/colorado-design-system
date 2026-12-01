@@ -28,8 +28,11 @@ const draft =
     </div>
   </div>
   <div class="cods-docs-container padding-y-6 desktop:padding-y-8">
-    <section aria-labelledby="who-we-are">
-      <h2 class="font-heading-xl margin-top-0 margin-bottom-2" id="who-we-are">
+    <section class="padding-bottom-3" aria-labelledby="who-we-are">
+      <h2
+        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
+        id="who-we-are"
+      >
         Who We Are
       </h2>
       <p>
@@ -39,14 +42,17 @@ const draft =
         collaboration with the Department of Personnel and Administration.
       </p>
     </section>
-    <hr class="cods-divider margin-y-5 desktop:margin-y-6" />
-    <section aria-labelledby="contact-us">
-      <h2 class="font-heading-xl margin-top-0 margin-bottom-2" id="contact-us">
+    <hr class="cods-divider" />
+    <section class="padding-y-3" aria-labelledby="contact-us">
+      <h2
+        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
+        id="contact-us"
+      >
         Contact Us
       </h2>
-      <ul class="usa-card-group cods-card-group">
+      <ul class="usa-list--unstyled grid-row grid-gap-3">
         {contacts.map(({ href, iconHref, label }) => (
-          <li class="usa-card cods-card cods-card--icon">
+          <li class="usa-card cods-card cods-card--icon margin-top-1 margin-bottom-1 tablet:grid-col-6 desktop:grid-col-3">
             <a
               class="usa-card__container cods-card__container cods-card__link"
               href={href}
@@ -69,16 +75,22 @@ const draft =
         ))}
       </ul>
     </section>
-    <hr class="cods-divider margin-y-5 desktop:margin-y-6" />
-    <section aria-labelledby="contribute">
-      <h2 class="font-heading-xl margin-top-0 margin-bottom-2" id="contribute">
+    <hr class="cods-divider" />
+    <section class="padding-y-3" aria-labelledby="contribute">
+      <h2
+        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
+        id="contribute"
+      >
         Contribute
       </h2>
       <p>{draft}</p>
     </section>
-    <hr class="cods-divider margin-y-5 desktop:margin-y-6" />
-    <section aria-labelledby="policies">
-      <h2 class="font-heading-xl margin-top-0 margin-bottom-2" id="policies">
+    <hr class="cods-divider" />
+    <section class="padding-y-3" aria-labelledby="policies">
+      <h2
+        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
+        id="policies"
+      >
         Policies &amp; Attributions
       </h2>
       <p>
@@ -97,9 +109,12 @@ const draft =
         </li>
       </ul>
     </section>
-    <hr class="cods-divider margin-y-5 desktop:margin-y-6" />
-    <section aria-labelledby="principles">
-      <h2 class="font-heading-xl margin-top-0 margin-bottom-2" id="principles">
+    <hr class="cods-divider" />
+    <section class="padding-top-3" aria-labelledby="principles">
+      <h2
+        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
+        id="principles"
+      >
         Design Principles
       </h2>
       <p class="font-body-md">
