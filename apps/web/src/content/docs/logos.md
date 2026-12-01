@@ -69,8 +69,8 @@ describe the destination:
 </a>
 ```
 
-When adjacent text already names the same destination, make the image
-decorative with `alt=""` so the name is not repeated:
+When visible text inside the same link names the destination, use `alt=""` on
+the logo. The text inside the link supplies its accessible name.
 
 ```html
 <a href="/">
