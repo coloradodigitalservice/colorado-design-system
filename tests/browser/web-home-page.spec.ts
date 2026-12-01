@@ -64,7 +64,9 @@ test('Home page assembles the planned sections and image-free highlights', async
     'href',
     /figma.com/,
   );
-  await expect(main.getByRole('link', { name: /Github/ })).toHaveAttribute(
+  await expect(
+    main.getByRole('link', { name: 'GitHub', exact: true }),
+  ).toHaveAttribute(
     'href',
     'https://github.com/coloradodigitalservice/colorado-design-system',
   );
