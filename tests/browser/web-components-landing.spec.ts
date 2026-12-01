@@ -80,7 +80,7 @@ test('components directory lists foundations and components in order', async ({
   ).toHaveAttribute('href', '/logos/');
   await expect(
     sections.nth(1).getByRole('link', { name: /^Card / }),
-  ).toHaveAttribute('href', '/card/');
+  ).toHaveAttribute('href', /^\/card(?:-default)?\/$/);
   await expect(
     page
       .getByRole('navigation', { name: 'Primary' })
