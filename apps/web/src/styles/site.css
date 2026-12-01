@@ -73,6 +73,10 @@ a:where(:not(.cods-link, .cods-breadcrumbs__link)):focus-visible {
   cursor: pointer;
 }
 
+.cods-docs-sidebar--desktop {
+  display: none;
+}
+
 main {
   min-width: 0;
 }
@@ -102,13 +106,49 @@ main h1 {
   height: auto;
 }
 
+.cods-docs-toc {
+  order: 0;
+}
+
+@media (width < 40rem) {
+  .cods-docs-toc {
+    display: none;
+  }
+}
+
 @media (width >= 48rem) {
   .cods-docs-grid {
     grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
   }
 
+  .cods-docs-sidebar--mobile {
+    display: none;
+  }
+
+  .cods-docs-sidebar--desktop {
+    display: block;
+  }
+
   .cods-docs-nav-browse {
     display: none;
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .cods-docs-grid--with-toc {
+    grid-template-rows: auto 1fr;
+  }
+
+  .cods-docs-grid--with-toc > .cods-docs-nav {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .cods-docs-toc {
+    grid-area: 1 / 2;
+  }
+
+  .cods-docs-grid--with-toc > .cods-docs-main {
+    grid-area: 2 / 2;
   }
 }
 
@@ -121,7 +161,12 @@ main h1 {
     align-items: start;
   }
 
+  .cods-docs-grid--with-toc > .cods-docs-main {
+    grid-area: 1 / 2;
+  }
+
   .cods-docs-toc {
+    grid-area: 1 / 3;
     position: sticky;
     top: 1rem;
   }
