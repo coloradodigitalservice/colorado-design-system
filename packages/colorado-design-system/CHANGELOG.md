@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.1
+
+### Patch Changes
+
+- 6516368: Add the Elevation foundation page with token-backed examples, recommended uses, accessibility guidance, and responsive in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.1
+
 ## 0.3.0
 
 ### Minor Changes
