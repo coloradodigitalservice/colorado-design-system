@@ -14,7 +14,9 @@ test('Typography page documents and renders mobile and desktop token specimens',
   ).toBeVisible();
   for (const name of [
     'Optional Museo Slab headings',
-    'Typography guidance',
+    'Top tips',
+    'Writing for headings',
+    'Writing for accessibility',
     'Type specimens',
   ])
     await expect(main.getByRole('heading', { name, level: 2 })).toBeVisible();
@@ -38,7 +40,7 @@ test('Typography page documents and renders mobile and desktop token specimens',
     'body-sm',
     'code',
   ];
-  await expect(samples).toHaveCount(names.length);
+  await expect(samples).toHaveCount(names.length + 8);
   for (const [width, variant] of [
     [320, 'mobile'],
     [1280, 'desktop'],
@@ -61,6 +63,45 @@ test('Typography page documents and renders mobile and desktop token specimens',
         line,
       );
     }
+  }
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  await expect(toc.getByRole('link')).toHaveText(
+    await main.getByRole('heading', { level: 2 }).allTextContents(),
+  );
+  const lastLink = toc.getByRole('link', { name: 'Type specimens' });
+  await lastLink.click();
+  await expect(page).toHaveURL(/#type-specimens$/);
+  await expect(lastLink).toHaveAttribute('aria-current', 'location');
+  for (const [index, width] of ['785px', '570px', '500px'].entries()) {
+    const paragraph = samples.nth(index + 6).locator('p');
+    await expect(paragraph).toHaveCSS('max-inline-size', width);
+    const lines = await paragraph.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getClientRects().length;
+    });
+    expect(lines).toBeGreaterThan(1);
+  }
+  await expect(
+    main.getByRole('link', { name: 'getting started guide', exact: true }),
+  ).toHaveCount(3);
+  await expect(
+    main.getByRole('link', { name: 'Getting started', exact: true }),
+  ).toHaveCount(2);
+  await expect(
+    main.getByRole('button', { name: 'Save details' }),
+  ).toBeVisible();
+  await expect(
+    main.getByText('Contact information', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    main.getByText('Saved a moment ago', { exact: true }),
+  ).toBeVisible();
+  for (const specimen of await samples.all()) {
+    await expect(specimen.locator('.specimen-details')).toHaveText([
+      /Mobile:.*weight.*size.*line height/,
+      /Desktop:.*weight.*size.*line height/,
+    ]);
   }
   await expectAccessible(page, testInfo, 'main');
 });

@@ -7,32 +7,82 @@ const samples = [
   ['h4', 'Minor heading'],
   ['h5', 'Detail heading'],
   ['h6', 'Fine-print heading'],
-  ['body-lg', 'Large body text helps introduce a topic.'],
-  ['body', 'Standard body text should remain clear and easy to read.'],
-  ['body-sm', 'Small body text provides supporting detail.'],
+  ['body-lg', 'Large body', 'paragraph', '785px'],
+  ['body', 'Standard body', 'paragraph', '570px'],
+  ['body-sm', 'Small body', 'paragraph', '500px'],
   ['code', 'const example = "Source Code Pro";'],
+  ['body-lg', 'Large inline link', 'inline', 'cods-link--large'],
+  ['body', 'Standard inline link', 'inline', ''],
+  ['body-sm', 'Small inline link', 'inline', 'cods-link--small'],
+  ['ui', 'Standard standalone link', 'standalone', ''],
+  ['ui-sm', 'Small standalone link', 'standalone', 'cods-link--small'],
+  ['ui', 'Standard button label', 'button', ''],
+  ['ui-sm', 'Small label', 'label', ''],
+  ['ui', 'Supporting UI text', 'support', ''],
 ] as const;
+const paragraph =
+  'You can update your contact information before submitting your application. Review the details you entered and check that the email address is one you can access. We use it to send your confirmation and let you know if we need anything else.';
 ---
 
 <ul class="specimens" aria-label="Typography token specimens">
-  {samples.map(([name, sample]) => (
+  {samples.map(([name, sample, kind, option]) => (
     <li>
-      <strong>{name.toUpperCase()}</strong>
-      <span
+      <strong>{kind ? sample : name.toUpperCase()}</strong>
+      <div
         class:list={[
           'specimen',
           name === 'h1' && 'specimen--heading',
           name === 'code' && 'specimen--code',
+          kind === 'support' && 'specimen--support',
         ]}
         style={`--sample-family-mobile: var(--cods-font-family-mobile-${name}); --sample-family-desktop: var(--cods-font-family-desktop-${name}); --sample-size-mobile: var(--cods-font-size-mobile-${name}); --sample-size-desktop: var(--cods-font-size-desktop-${name}); --sample-line-mobile: var(--cods-line-height-mobile-${name}); --sample-line-desktop: var(--cods-line-height-desktop-${name}); --sample-weight-mobile: var(--cods-font-weight-mobile-${name}); --sample-weight-desktop: var(--cods-font-weight-desktop-${name})`}
       >
-        {sample}
-      </span>
+        {kind === 'paragraph' && (
+          <p style={`max-inline-size: ${option}`}>{paragraph}</p>
+        )}
+        {kind === 'inline' && (
+          <p>
+            Read the{' '}
+            <a
+              class:list={['usa-link cods-link', option]}
+              href="../getting-started/"
+            >
+              getting started guide
+            </a>
+            .
+          </p>
+        )}
+        {kind === 'standalone' && (
+          <a
+            class:list={['usa-link cods-link cods-link--standalone', option]}
+            href="../getting-started/"
+          >
+            Getting started
+          </a>
+        )}
+        {kind === 'button' && (
+          <button type="button" class="usa-button cods-button">
+            Save details
+          </button>
+        )}
+        {kind === 'label' && <span>Contact information</span>}
+        {kind === 'support' && <span>Saved a moment ago</span>}
+        {!kind && sample}
+      </div>
       <span>
-        Mobile: {tokens[`font-size-mobile-${name}`]} /{' '}
-        {tokens[`line-height-mobile-${name}`]}; desktop:{' '}
-        {tokens[`font-size-desktop-${name}`]} /{' '}
-        {tokens[`line-height-desktop-${name}`]} (size / line height)
+        {(['mobile', 'desktop'] as const).map((viewport) => (
+          <span class="specimen-details">
+            {viewport === 'mobile' ? 'Mobile' : 'Desktop'}:
+            {tokens[`font-family-${viewport}-${name}`]}, weight
+            {
+              tokens[
+                `font-weight-${viewport}-${kind === 'support' ? 'body' : name}`
+              ]
+            }
+            ,{tokens[`font-size-${viewport}-${name}`]} size,
+            {tokens[`line-height-${viewport}-${name}`]} line height
+          </span>
+        ))}
       </span>
     </li>
   ))}
@@ -55,6 +105,16 @@ const samples = [
     font-weight: var(--sample-weight-mobile);
     overflow-wrap: anywhere;
   }
+  .specimen p {
+    margin: 0;
+  }
+  .specimen .cods-link {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .specimen-details {
+    display: block;
+  }
   .specimen--heading {
     --fallback: 'Trebuchet MS', Georgia, 'Times New Roman', serif;
   }
@@ -71,5 +131,8 @@ const samples = [
       line-height: var(--sample-line-desktop);
       font-weight: var(--sample-weight-desktop);
     }
+  }
+  .specimen--support {
+    font-weight: var(--cods-font-weight-desktop-body);
   }
 </style>
