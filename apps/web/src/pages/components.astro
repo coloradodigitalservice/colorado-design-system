@@ -65,9 +65,12 @@ const sections: [string, string[][]][] = [
   <div class="cods-docs-container padding-top-6 desktop:padding-top-8 padding-bottom-6">
     {sections.map(([heading, items], index) => (
       <section aria-labelledby={index === 0 ? 'foundations' : 'components'}>
-        {index === 1 && <hr class="cods-divider margin-y-5" />}
+        {index === 1 && <hr class="cods-divider" />}
         <h2
-          class="font-heading-xl margin-top-0 margin-bottom-3"
+          class:list={[
+            'font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-3',
+            { 'padding-top-3': index === 1 },
+          ]}
           id={index === 0 ? 'foundations' : 'components'}
         >
           {heading}
