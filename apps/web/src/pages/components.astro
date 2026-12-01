@@ -62,17 +62,22 @@ const sections: [string, string[][]][] = [
       <h1 class="cods-hero__heading">Components</h1>
     </div>
   </div>
-  <div class="cods-docs-container padding-y-4">
+  <div class="cods-docs-container padding-top-6 desktop:padding-top-8 padding-bottom-6">
     {sections.map(([heading, items], index) => (
       <section aria-labelledby={index === 0 ? 'foundations' : 'components'}>
-        {index === 1 && <hr class="cods-divider" />}
-        <h2 id={index === 0 ? 'foundations' : 'components'}>{heading}</h2>
+        {index === 1 && <hr class="cods-divider margin-y-5" />}
+        <h2
+          class="font-heading-xl margin-top-0 margin-bottom-3"
+          id={index === 0 ? 'foundations' : 'components'}
+        >
+          {heading}
+        </h2>
         <ul class="usa-list--unstyled grid-row grid-gap">
           {items.map(([label, slug]) => (
-            <li class="usa-card cods-card padding-bottom-2 tablet:grid-col-6 desktop:grid-col-3">
+            <li class="usa-card cods-card padding-bottom-4 tablet:grid-col-6 desktop:grid-col-3">
               {descriptions.has(slug) ? (
                 <a
-                  class="usa-card__container cods-card__container cods-card__link"
+                  class="usa-card__container cods-card__container cods-card__link height-auto"
                   href={`${base}${slug}/`}
                 >
                   <div class="usa-card__header cods-card__header">
@@ -85,7 +90,7 @@ const sections: [string, string[][]][] = [
                   </div>
                 </a>
               ) : (
-                <div class="usa-card__container cods-card__container">
+                <div class="usa-card__container cods-card__container height-auto">
                   <div class="usa-card__header cods-card__header">
                     <h3 class="usa-card__heading cods-card__heading">
                       {label}

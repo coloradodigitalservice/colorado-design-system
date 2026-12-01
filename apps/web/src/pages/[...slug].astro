@@ -20,7 +20,6 @@ import ComponentStatus from '../components/ComponentStatus.astro';
 import accordionMetadata from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
 import checkboxMetadata from '@coloradodigitalservice/colorado-design-system/metadata/checkbox.json';
 import IconExamples from '../components/IconExamples.astro';
-import IconCatalog from '../components/IconCatalog.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
 import InputExamples from '../components/InputExamples.astro';
@@ -51,12 +50,28 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
+const sectionHeadings = headings.filter((heading) => heading.depth === 2);
+if (entry.id === 'icon') {
+  sectionHeadings.push({
+    depth: 2,
+    slug: 'icon-examples',
+    text: 'Icon examples',
+  });
+}
+if (entry.id === 'accordion') {
+  sectionHeadings.unshift(
+    { depth: 2, slug: 'component-preview', text: 'Component preview' },
+    { depth: 2, slug: 'component-code', text: 'Component code' },
+    { depth: 2, slug: 'component-status', text: 'Component status' },
+  );
+}
 ---
 
 <BaseLayout
   title={entry.data.title}
   description={entry.data.description}
-  headings={headings.filter((heading) => heading.depth === 2)}
+  headings={sectionHeadings}
+  showPageSections={entry.id === 'icon' || entry.id === 'typography'}
 >
   <article class="cods-docs-content">
     <h1>{entry.data.title}</h1>
@@ -200,10 +215,10 @@ const { Content, headings } = await render(entry);
     {entry.id === 'select' && <SelectExamples />}
     {entry.id === 'in-page-alert' && <InPageAlertExamples mode="remaining" />}
     {entry.id === 'icon' && (
-      <>
+      <section id="icon-examples" aria-labelledby="icon-examples-heading">
+        <h2 id="icon-examples-heading">Icon examples</h2>
         <IconExamples />
-        <IconCatalog />
-      </>
+      </section>
     )}
     {entry.id === 'site-alert' && <SiteAlertExamples mode="remaining" />}
   </article>

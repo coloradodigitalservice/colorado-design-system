@@ -40,8 +40,20 @@ test('Grids and Spacing documents shipped tokens and reflows in order', async ({
     .locator('li');
   await expect(items).toHaveText(['First item', 'Second item', 'Third item']);
   await expectAccessible(page, testInfo, 'main');
-  for (const width of [320, 768, 1280]) {
+  for (const [width, columns] of [
+    [320, 1],
+    [375, 1],
+    [639, 1],
+    [640, 2],
+    [768, 2],
+    [1023, 2],
+    [1024, 3],
+    [1280, 3],
+  ] as const) {
     await page.setViewportSize({ width, height: 800 });
+    const halfGutter = width < 640 ? '8px' : '16px';
+    await expect(items.first()).toHaveCSS('padding-left', halfGutter);
+    await expect(items.first()).toHaveCSS('padding-right', halfGutter);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
@@ -50,6 +62,9 @@ test('Grids and Spacing documents shipped tokens and reflows in order', async ({
         const r = node.getBoundingClientRect();
         return { x: r.x, y: r.y };
       }),
+    );
+    expect(positions.filter(({ y }) => y === positions[0]!.y)).toHaveLength(
+      columns,
     );
     expect(
       positions.every(
