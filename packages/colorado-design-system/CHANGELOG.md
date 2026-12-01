@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.2
+
+### Patch Changes
+
+- 628ab3f: Add the Focus States foundation page with keyboard-operable CoDS examples and in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.2
+
 ## 0.3.1
 
 ### Patch Changes

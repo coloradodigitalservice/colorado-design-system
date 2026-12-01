@@ -34,7 +34,8 @@ const sectionDocs = section
       .sort((a, b) => a.data.navLabel.localeCompare(b.data.navLabel))
   : docs;
 const inPageHeadings =
-  section === 'component' || ['elevation', 'radius'].includes(currentId)
+  section === 'component' ||
+  ['elevation', 'focus-states', 'radius'].includes(currentId)
     ? headings
     : [];
 ---
