@@ -54,6 +54,12 @@ test('Home page assembles the planned sections and image-free highlights', async
   await expect(
     main.getByRole('heading', { name: 'For Designers' }),
   ).toBeVisible();
+  await expect(
+    main.getByRole('link', { name: 'Getting Started guide' }),
+  ).toHaveAttribute('href', '/getting-started/');
+  await expect(
+    main.getByRole('link', { name: 'Colorado Design System in Figma' }),
+  ).toHaveAttribute('href', /figma.com/);
   await expect(main.getByRole('link', { name: /Figma Kit/ })).toHaveAttribute(
     'href',
     /figma.com/,

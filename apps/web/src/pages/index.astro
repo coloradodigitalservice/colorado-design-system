@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
-const draft =
-  'Eu tellus adipiscing risus ultrices sit justo in congue ante amet morbi leo in facilisis egestas at diam nec porttitor sed at augue semper lectus sed adipiscing tristique sagittis convallis ultricies facilisi amet malesuada tellus molestie aenean sit pharetra nulla ac nunc purus eu lectus id quam amet eu etiam tellus cum quis massa consectetur vitae gravida risus magna tempus.';
+const gettingStartedUrl = `${import.meta.env.BASE_URL}getting-started/`;
+const figmaKitUrl =
+  'https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System';
 const highlights = [
   {
     title: 'Colorado Department of Revenue',
@@ -35,7 +36,7 @@ const highlights = [
       <span class="display-flex flex-align-center">
         <a
           class="usa-link cods-link cods-link--standalone margin-right-2"
-          href="https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System"
+          href={figmaKitUrl}
         >
           Figma Kit{' '}
           <svg
@@ -121,13 +122,20 @@ const highlights = [
           <h3 class="font-heading-lg desktop:font-heading-xl margin-top-0 margin-bottom-2">
             For Developers
           </h3>
-          <p>{draft}</p>
+          <p>
+            Read the <a href={gettingStartedUrl}>Getting Started guide</a> to
+            install the development release, load the styles, and try your first
+            component.
+          </p>
         </div>
         <div class="tablet:grid-col-6">
           <h3 class="font-heading-lg desktop:font-heading-xl margin-top-0 margin-bottom-2">
             For Designers
           </h3>
-          <p>{draft}</p>
+          <p>
+            Open the <a href={figmaKitUrl}>Colorado Design System in Figma</a>
+            and start with the Get Started page.
+          </p>
         </div>
       </div>
     </section>
