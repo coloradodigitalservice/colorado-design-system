@@ -4,12 +4,12 @@ import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/spri
 const contacts = [
   {
     href: 'mailto:oit@state.co.us',
-    icon: 'envelope-simple',
+    iconHref: `${spriteUrl}#envelope-simple`,
     label: 'Email us',
   },
   {
     href: 'https://chat.google.com/room/AAQALCYl7ZY?cls=7',
-    icon: 'arrow-square-out',
+    iconHref: `${spriteUrl}#arrow-square-out`,
     label: 'State contractor or employee? Join the CoDS Google Space',
   },
 ];
@@ -45,7 +45,7 @@ const draft =
         Contact Us
       </h2>
       <ul class="usa-card-group cods-card-group">
-        {contacts.map(({ href, icon, label }) => (
+        {contacts.map(({ href, iconHref, label }) => (
           <li class="usa-card cods-card cods-card--icon">
             <a
               class="usa-card__container cods-card__container cods-card__link"
@@ -60,7 +60,7 @@ const draft =
                   height="24"
                   viewBox="0 0 256 256"
                 >
-                  <use href={`${spriteUrl}#${icon}`}></use>
+                  <use href={iconHref}></use>
                 </svg>
               </span>
               <span class="cods-card__icon-title">{label}</span>
