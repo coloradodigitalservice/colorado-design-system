@@ -13,15 +13,31 @@ test('Elevation page documents and renders the shipped shadow levels', async ({
   await expect(
     main.getByRole('heading', { name: 'Elevation', level: 1 }),
   ).toBeVisible();
-  for (const heading of [
-    'Guidelines',
-    'Accessibility and dark backgrounds',
-    'Use the tokens',
-    'Elevation examples',
-  ]) {
+  const sections = [
+    ['Guidelines', 'guidelines'],
+    [
+      'Accessibility and dark backgrounds',
+      'accessibility-and-dark-backgrounds',
+    ],
+    ['Use the tokens', 'use-the-tokens'],
+    ['Elevation examples', 'elevation-examples'],
+  ] as const;
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  await expect(toc).toBeVisible();
+  await expect(toc.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  const mainBox = (await main.boundingBox())!;
+  const tocBox = (await toc.boundingBox())!;
+  expect(tocBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width);
+  for (const [name, id] of sections) {
+    const link = toc.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
     await expect(
-      main.getByRole('heading', { name: heading, level: 2 }),
-    ).toBeVisible();
+      main.getByRole('heading', { name, level: 2 }),
+    ).toBeInViewport();
   }
   await expect(
     page
@@ -59,6 +75,7 @@ test('Elevation page documents and renders the shipped shadow levels', async ({
   }
   await expectAccessible(page, testInfo, 'main');
   await page.setViewportSize({ width: 320, height: 800 });
+  await expect(toc).toBeHidden();
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
