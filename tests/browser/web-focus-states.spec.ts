@@ -9,11 +9,34 @@ test('Focus States page demonstrates focus across different controls', async ({
   await expect(
     main.getByRole('heading', { name: 'Focus States', level: 1 }),
   ).toBeVisible();
-  for (const heading of ['When to use it', 'Focus styles', 'Try it']) {
+  const sections = [
+    ['When to use it', 'when-to-use-it'],
+    ['Focus styles', 'focus-styles'],
+    ['Try it', 'try-it'],
+  ] as const;
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  await expect(toc.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  const mainBox = (await main.boundingBox())!;
+  const tocBox = (await toc.boundingBox())!;
+  expect(tocBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width);
+  await expect(
+    toc.getByRole('link', { name: 'When to use it' }),
+  ).toHaveAttribute('aria-current', 'location');
+  for (const [name, id] of sections) {
+    const link = toc.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
     await expect(
-      main.getByRole('heading', { name: heading, level: 2 }),
-    ).toBeVisible();
+      main.getByRole('heading', { name, level: 2 }),
+    ).toBeInViewport();
   }
+  await expect(toc.getByRole('link', { name: 'Try it' })).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
   await expect(
     page
       .getByRole('navigation', { name: 'Documentation' })
@@ -62,6 +85,7 @@ test('Focus States page demonstrates focus across different controls', async ({
   expect(contrast).toBeGreaterThanOrEqual(3);
   await expectAccessible(page, testInfo, 'main');
   await page.setViewportSize({ width: 320, height: 800 });
+  await expect(toc).toBeHidden();
   await page.emulateMedia({ forcedColors: 'active' });
   await button.focus();
   await expect(button).toHaveCSS('outline-style', 'solid');
