@@ -1,0 +1,30 @@
+---
+// Markdown tables scroll at narrow widths and need to be reachable by keyboard.
+const html = (await Astro.slots.render('default')) ?? '';
+---
+
+<Fragment set:html={html.replaceAll('<table>', '<table tabindex="0">')} />
+
+<script>
+  for (const table of document.querySelectorAll<HTMLTableElement>(
+    '.cods-docs-content table[tabindex="0"]',
+  )) {
+    // WebKit does not scroll a focused table with the arrow keys.
+    table.addEventListener('keydown', (event) => {
+      if (
+        event.target !== table ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        table.scrollWidth <= table.clientWidth ||
+        (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      table.scrollBy(event.key === 'ArrowLeft' ? -40 : 40, 0);
+    });
+  }
+</script>
