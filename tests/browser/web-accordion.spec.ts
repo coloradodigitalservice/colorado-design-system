@@ -165,6 +165,16 @@ test('keyboard, exclusive state, focus, and bubbling events', async ({
   await expectAccessible(page, testInfo);
 });
 
+test('clicking an unfocused Accordion trigger does not show the USWDS outline', async ({
+  page,
+}) => {
+  await page.goto('/accordion/');
+  const trigger = page.locator(defaultRoot).getByRole('button').first();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger).toHaveCSS('outline-style', 'none');
+});
+
 test('focused trigger shows the Colorado focus ring', async ({
   page,
 }, testInfo) => {
