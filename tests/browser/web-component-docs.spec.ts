@@ -126,3 +126,42 @@ test('getting started documents installation and both style imports', async ({
     await accordion.evaluate((link) => (link as HTMLAnchorElement).href),
   ).toBe(new URL('../accordion/', page.url()).href);
 });
+
+test('guidance tables keep short labels readable and contain overflow at 320px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto('/button/');
+  const buttonTypes = page.getByRole('table').filter({
+    has: page.getByRole('columnheader', { name: 'Type', exact: true }),
+  });
+  const secondary = buttonTypes.getByRole('cell', { name: 'Secondary' });
+  expect(
+    await secondary.evaluate((cell) => {
+      const label = document.createRange();
+      label.selectNodeContents(cell);
+      return label.getClientRects().length;
+    }),
+  ).toBe(1);
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/checkbox/');
+  const comparison = page.getByRole('table').filter({
+    has: page.getByRole('columnheader', { name: 'Selection type' }),
+  });
+  await expect(comparison).toBeVisible();
+  await expect(comparison).toHaveAttribute('tabindex', '0');
+  await comparison.focus();
+  await expect(comparison).toBeFocused();
+  await comparison.press('ArrowRight');
+  await expect
+    .poll(() => comparison.evaluate((table) => table.scrollLeft))
+    .toBeGreaterThan(0);
+  expect(
+    await comparison.evaluate(
+      (table) =>
+        table.scrollWidth > table.clientWidth &&
+        document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

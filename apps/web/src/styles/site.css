@@ -194,7 +194,12 @@ main h1 {
   width: 100%;
   margin-block: var(--cods-space-lg);
   border-collapse: collapse;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+.cods-docs-content table:focus-visible {
+  outline: var(--cods-focus-ring-width) solid var(--cods-color-bg-action-focus);
+  outline-offset: var(--cods-focus-ring-offset);
 }
 
 .cods-docs-content th,
@@ -203,6 +208,10 @@ main h1 {
   border-block-end: 1px solid var(--cods-color-border-subtle);
   text-align: start;
   vertical-align: top;
+}
+
+.cods-docs-content :is(th, td):first-child {
+  min-inline-size: 12ch;
 }
 
 .cods-docs-content th {

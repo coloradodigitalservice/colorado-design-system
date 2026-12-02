@@ -18,17 +18,30 @@ test('Button documents the supported examples with accessible names and rendered
     'Guidance',
     'Specifications',
   ]);
-  await expect(page.locator('[data-cods-docs-preview-state]')).toHaveCount(7);
+  await expect(page.locator('[data-cods-docs-preview-state]')).toHaveCount(9);
   await expect(
     page.locator(state('icon-only')).getByRole('button'),
   ).toHaveAccessibleName('Add application');
+  const upload = page
+    .locator(state('primary-medium-icon-start'))
+    .getByRole('button');
+  await expect(upload).toHaveAccessibleName('Upload');
+  await expect(upload.locator('svg')).toHaveCount(1);
+  const getStarted = page
+    .locator(state('primary-medium-icon-end'))
+    .getByRole('button', { name: 'Get started' });
+  await expect(getStarted.locator('span + svg')).toHaveCount(1);
   await expect(
-    page.locator(state('primary-medium-icon-both')).getByRole('button'),
-  ).toHaveAccessibleName('Upload');
-  await expect(page.locator(state('link')).getByRole('link')).toHaveAttribute(
-    'href',
-    /(?:^|\/)getting-started\/$/,
-  );
+    page
+      .locator(state('disabled'))
+      .getByRole('button', { name: 'Continue', exact: true })
+      .first(),
+  ).toBeDisabled();
+  await expect(
+    page
+      .locator(state('link'))
+      .getByRole('link', { name: 'Start application' }),
+  ).toHaveAttribute('href', '#guidance');
   for (const icon of await page.locator('[data-cods-docs-preview] svg').all()) {
     await expect(icon).toHaveAttribute('aria-hidden', 'true');
     await expect(icon).toHaveAttribute('focusable', 'false');
@@ -74,6 +87,15 @@ test('Button preview supports native keyboard activation and visible focus', asy
   await expect(
     page.locator(state('secondary')).getByRole('button'),
   ).toBeFocused();
+});
+
+test('clicking an unfocused Button does not show the USWDS outline', async ({
+  page,
+}) => {
+  await page.goto('/button/');
+  const primary = page.locator(state('default')).getByRole('button');
+  await primary.click();
+  await expect(primary).toHaveCSS('outline-style', 'none');
 });
 
 test('preview controls use the real hover and active palettes', async ({
@@ -148,6 +170,6 @@ test.describe('without enhancement', () => {
     ).toContainText('usa-button cods-button');
     await page.locator(state('link')).getByRole('link').focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/getting-started\/$/);
+    await expect(page).toHaveURL(/\/button\/#guidance$/);
   });
 });

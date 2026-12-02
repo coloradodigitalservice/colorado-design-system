@@ -6,6 +6,7 @@ import SiteAlertExamples from '../components/SiteAlertExamples.astro';
 import CheckboxExamples from '../components/CheckboxExamples.astro';
 import buttonMetadata from '@coloradodigitalservice/colorado-design-system/metadata/button.json';
 import ButtonExamples from '../components/ButtonExamples.astro';
+import DocsMarkdown from '../components/DocsMarkdown.astro';
 import AccordionExamples from '../components/AccordionExamples.astro';
 import BreadcrumbsExamples from '../components/BreadcrumbsExamples.astro';
 import SelectExamples from '../components/SelectExamples.astro';
@@ -164,7 +165,11 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'checkbox' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
+        <p class="cods-docs-lead">
+          {entry.data.description} Compare with{' '}
+          <a href="../radio/">Radio Buttons</a>, which allow users to select
+          exactly one choice from a group.
+        </p>
         <CheckboxExamples />
         <ComponentStatus
           metadata={checkboxMetadata}
@@ -197,7 +202,9 @@ if (entry.id === 'icon') {
         <ComponentSummary component="in-page-alert" figma={entry.data.figma} />
       </>
     )}
-    <Content />
+    <DocsMarkdown>
+      <Content />
+    </DocsMarkdown>
     {entry.id === 'color' && <ColorExamples />}
     {entry.id === 'grids-spacing' && <GridSpacingExamples />}
     {entry.id === 'focus-states' && (

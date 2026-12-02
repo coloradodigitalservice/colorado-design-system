@@ -31,4 +31,24 @@ import '@coloradodigitalservice/colorado-design-system/styles.css';
     .forEach((input) => {
       input.indeterminate = true;
     });
+
+  const input = document.querySelector<HTMLInputElement>('#checkbox-error');
+  const error = document.querySelector<HTMLElement>('#checkbox-error-message');
+
+  if (input && error) {
+    input.addEventListener('change', () => {
+      if (!input.checked) return;
+
+      error.hidden = true;
+      input.removeAttribute('aria-invalid');
+      const descriptions = (input.getAttribute('aria-describedby') ?? '')
+        .split(/\s+/)
+        .filter((id) => id && id !== error.id);
+      if (descriptions.length) {
+        input.setAttribute('aria-describedby', descriptions.join(' '));
+      } else {
+        input.removeAttribute('aria-describedby');
+      }
+    });
+  }
 </script>
