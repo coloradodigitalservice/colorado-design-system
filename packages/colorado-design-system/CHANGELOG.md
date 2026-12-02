@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.6
+
+### Patch Changes
+
+- d679e39: Add “On this page” navigation to the Logos foundation page and clarify when a linked logo can use empty alternative text.
+- @coloradodigitalservice/colorado-design-tokens@0.3.6
+
 ## 0.3.5
 
 ### Patch Changes
