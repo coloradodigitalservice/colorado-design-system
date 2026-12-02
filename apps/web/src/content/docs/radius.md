@@ -4,24 +4,22 @@ description: Corner-radius tokens for Colorado digital services.
 navLabel: Radius
 section: foundation
 order: 32
-figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1700-11746
 ---
 
 Radius controls how rounded an element's corners appear. The Colorado Design System provides five radius tokens, from square corners to a fully rounded shape.
 
 ## Guidelines
 
-Use square or low-radius corners for structural elements where a more formal appearance is appropriate. Subtle rounding can make interactive elements feel approachable. Choose a radius that suits the component and use its existing styles where available; a token does not change a component's supported variants.
+Use corner radii to communicate visual hierarchy and help state services feel both authoritative and approachable.
 
-The [Radius design reference](https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1700-11746) describes suggested uses for each size. For built-in components, use their existing styles rather than applying a token separately.
+- Use square or slightly rounded corners on structural elements such as headers, sidebars, and data tables to convey stability and precision.
+- Use the medium radius for a subtle, approachable rounding on interactive elements such as buttons and form inputs.
 
-- **None (0px):** square corners, such as the site header.
-- **Small (2px):** subtle rounding, as used by Tags.
-- **Medium (4px):** buttons, text inputs, accordions, and cards.
-- **Large (8px):** larger rounding, as used by Modal.
-- **Full (9999px):** fully rounded shapes such as pills and circles.
+Follow the recommended design uses in the examples below. When using a built-in component, keep its shipped styles.
 
 ## Use the tokens
+
+### CSS
 
 Use the generated CSS custom properties when styling a custom element. For example:
 
@@ -31,8 +29,12 @@ Use the generated CSS custom properties when styling a custom element. For examp
 }
 ```
 
-The values below come from the design system's generated token output. `radius-full` uses a large value to create a pill or circle; its visible shape also depends on the element's dimensions.
+### Figma
+
+1. Select the layer you want to round.
+2. In the Design panel, click the variable icon in the corner radius field.
+3. Choose the radius variable from the design system variables.
 
 ## Radius examples
 
-Each example is labeled with its token name and value so the options remain identifiable without relying only on shape.
+Each swatch shows the CSS token name, its generated value, and its recommended design use.

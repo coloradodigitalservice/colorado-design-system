@@ -27,18 +27,24 @@ test('About page assembles the planned content and principles', async ({
   await expect(main.getByRole('heading', { level: 2 })).toHaveText([
     'Who We Are',
     'Contact Us',
+    'Design Principles',
     'Contribute',
     'Policies',
-    'Design Principles',
   ]);
   await expect(main.getByRole('separator')).toHaveCount(0);
   await expect(main.getByRole('link', { name: 'Email Us' })).toHaveAttribute(
     'href',
     'mailto:designsystem@state.co.us',
   );
-  await expect(
-    main.getByRole('link', { name: 'Join Community' }),
-  ).toHaveAttribute('href', 'https://chat.google.com/room/AAQALCYl7ZY?cls=7');
+  const community = main.getByRole('link', { name: /Join Community/ });
+  await expect(community).toHaveAttribute(
+    'href',
+    'https://chat.google.com/room/AAQALCYl7ZY?cls=7',
+  );
+  await expect(community).toHaveAttribute('target', '_blank');
+  await expect(community).toHaveAccessibleName(
+    'Join Community (opens in a new tab)',
+  );
   for (const [name, href] of [
     [
       'Colorado Digital Service',
@@ -70,10 +76,11 @@ test('About page assembles the planned content and principles', async ({
       'https://github.com/coloradodigitalservice/colorado-design-system/tree/main',
     ],
   ]) {
-    await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute(
-      'href',
-      href,
-    );
+    const link = main.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', href);
+    expect(
+      await link.evaluate((element) => element.previousSibling?.textContent),
+    ).toMatch(/\s$/);
   }
   await expect(
     main.getByText(/abides by the Colorado OIT Open Source Policy/),

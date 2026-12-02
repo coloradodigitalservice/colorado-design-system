@@ -11,7 +11,7 @@ const groups = [
 ] as const;
 ---
 
-<h2>Core color ramps</h2>
+<h2 id="core-color-ramps">Core color ramps</h2>
 <p>
   The base palette groups related colors into blue, plum, red, green, teal,
   yellow, and gray ramps. Each swatch is labeled with its shipped token and
@@ -24,7 +24,22 @@ const groups = [
       ([name]) =>
         name.startsWith(`color-co-${group}-`) && !name.includes('alpha'),
     )
-    .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }));
+    .sort(([a], [b]) => {
+      const aShade = a.match(/-(\d+)(v|-brand)?$/);
+      const bShade = b.match(/-(\d+)(v|-brand)?$/);
+      if (!aShade || !bShade)
+        return a.localeCompare(b, 'en', { numeric: true });
+
+      const shadeDifference = Number(aShade[1]) - Number(bShade[1]);
+      if (shadeDifference !== 0) return shadeDifference;
+
+      const variantOrder = (variant: string | undefined) =>
+        variant === 'v' ? 1 : variant === '-brand' ? 2 : 0;
+      return (
+        variantOrder(aShade[2]) - variantOrder(bShade[2]) ||
+        a.localeCompare(b, 'en', { numeric: true })
+      );
+    });
   if (group === 'gray') colors.unshift(['color-white', tokens['color-white']]);
   return (
     <section aria-label={`Colorado ${group} colors`}>
@@ -48,7 +63,7 @@ const groups = [
     </section>
   );
 })}
-<h2>Semantic tokens</h2>
+<h2 id="semantic-tokens">Semantic tokens</h2>
 <p>
   Semantic tokens name a color's purpose, such as an action background or
   default text. Prefer a role that matches its use instead of selecting a base

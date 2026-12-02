@@ -13,26 +13,51 @@ test('Elevation page documents and renders the shipped shadow levels', async ({
   await expect(
     main.getByRole('heading', { name: 'Elevation', level: 1 }),
   ).toBeVisible();
-  for (const heading of [
-    'Guidelines',
-    'Accessibility and dark backgrounds',
-    'Use the tokens',
-    'Elevation examples',
-  ]) {
+  const sections = [
+    ['Guidelines', 'guidelines'],
+    [
+      'Accessibility and dark backgrounds',
+      'accessibility-and-dark-backgrounds',
+    ],
+    ['Use the tokens', 'use-the-tokens'],
+    ['Elevation examples', 'elevation-examples'],
+  ] as const;
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  await expect(toc).toBeVisible();
+  await expect(toc.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  const articleBox = (await main.getByRole('article').boundingBox())!;
+  const tocBox = (await toc.boundingBox())!;
+  expect(tocBox.x).toBeGreaterThanOrEqual(articleBox.x + articleBox.width);
+  for (const [name, id] of sections) {
+    const link = toc.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
     await expect(
-      main.getByRole('heading', { name: heading, level: 2 }),
-    ).toBeVisible();
+      main.getByRole('heading', { name, level: 2 }),
+    ).toBeInViewport();
   }
   await expect(
     page
       .getByRole('navigation', { name: 'Documentation' })
       .getByRole('link', { name: 'Elevation' }),
   ).toHaveAttribute('aria-current', 'page');
+  await expect(
+    main.getByText('at least 3:1 contrast', { exact: false }),
+  ).toBeVisible();
   const examples = main
     .getByRole('list', { name: 'Elevation token examples' })
     .locator('li');
   await expect(examples).toHaveCount(4);
-  for (const [index, level] of ['flat', 'low', 'mid', 'high'].entries()) {
+  const recommendedUses = [
+    ['flat', 'Backgrounds and inputs'],
+    ['low', 'Cards and small buttons'],
+    ['mid', 'Tooltips, dropdown menus, and card hover states'],
+    ['high', 'Modals, dialogs, and overlays'],
+  ] as const;
+  for (const [index, [level, use]] of recommendedUses.entries()) {
     const example = examples.nth(index);
     await expect(example).toContainText(`elevation-${level}`);
     for (const dimension of ['x', 'y', 'blur', 'spread']) {
@@ -41,6 +66,7 @@ test('Elevation page documents and renders the shipped shadow levels', async ({
         throw new Error(`Missing token: elevation-${level}-${dimension}`);
       await expect(example).toContainText(`${dimension}: ${value}`);
     }
+    await expect(example).toContainText(`Recommended use: ${use}`);
     const shadow = await example
       .locator('.elevation-example')
       .evaluate((el) => getComputedStyle(el).boxShadow);
@@ -49,6 +75,7 @@ test('Elevation page documents and renders the shipped shadow levels', async ({
   }
   await expectAccessible(page, testInfo, 'main');
   await page.setViewportSize({ width: 320, height: 800 });
+  await expect(toc).toBeHidden();
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),

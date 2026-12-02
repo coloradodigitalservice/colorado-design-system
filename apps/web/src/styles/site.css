@@ -73,12 +73,20 @@ a:where(:not(.cods-link, .cods-breadcrumbs__link)):focus-visible {
   cursor: pointer;
 }
 
+.cods-docs-sidebar--desktop {
+  display: none;
+}
+
 main {
   min-width: 0;
 }
 
 main h1 {
   margin-block-start: 0;
+}
+
+.cods-docs-page-content {
+  min-width: 0;
 }
 
 .cods-docs-content {
@@ -117,6 +125,14 @@ main h1 {
     grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
   }
 
+  .cods-docs-sidebar--mobile {
+    display: none;
+  }
+
+  .cods-docs-sidebar--desktop {
+    display: block;
+  }
+
   .cods-docs-nav-browse {
     display: none;
   }
@@ -135,7 +151,7 @@ main h1 {
     grid-area: 1 / 2;
   }
 
-  .cods-docs-grid--with-toc > .cods-docs-main {
+  .cods-docs-grid--with-toc > .cods-docs-page-content {
     grid-area: 2 / 2;
   }
 }
@@ -149,7 +165,7 @@ main h1 {
     align-items: start;
   }
 
-  .cods-docs-grid--with-toc > .cods-docs-main {
+  .cods-docs-grid--with-toc > .cods-docs-page-content {
     grid-area: 1 / 2;
   }
 
