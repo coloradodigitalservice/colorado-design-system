@@ -11,6 +11,7 @@ const contacts = [
     href: 'https://chat.google.com/room/AAQALCYl7ZY?cls=7',
     iconHref: `${spriteUrl}#chat`,
     label: 'Join Community',
+    target: '_blank',
   },
 ];
 ---
@@ -36,14 +37,14 @@ const contacts = [
       <p>
         The Colorado Design System is built by a community of designers,
         developers, product managers, and more from across the State of
-        Colorado. It is administered by the
+        Colorado. It is administered by the{' '}
         <a href="https://oit.colorado.gov/about-us/programs-initiatives/colorado-digital-service">
           Colorado Digital Service
         </a>
-        , and built using the Department of Personnel and Administration’s
+        , and built using the Department of Personnel and Administration’s{' '}
         <a href="https://dcs.colorado.gov/ids/digital-guidelines-and-design-system">
           State of Colorado Digital Guidelines
-        </a>
+        </a>{' '}
         and{' '}
         <a href="https://dcs.colorado.gov/ids/state-branding">
           State Branding Guidelines
@@ -59,11 +60,13 @@ const contacts = [
         Contact Us
       </h2>
       <ul class="usa-list--unstyled grid-row grid-gap-3">
-        {contacts.map(({ href, iconHref, label }) => (
+        {contacts.map(({ href, iconHref, label, target }) => (
           <li class="usa-card cods-card cods-card--icon margin-top-1 margin-bottom-1 tablet:grid-col-6 desktop:grid-col-3">
             <a
               class="usa-card__container cods-card__container cods-card__link"
               href={href}
+              target={target}
+              rel={target ? 'noopener' : undefined}
             >
               <span class="cods-card__icon">
                 <svg
@@ -77,61 +80,18 @@ const contacts = [
                   <use href={iconHref}></use>
                 </svg>
               </span>
-              <span class="cods-card__icon-title">{label}</span>
+              <span class="cods-card__icon-title">
+                {label}
+                {target && (
+                  <span class="usa-sr-only"> (opens in a new tab)</span>
+                )}
+              </span>
             </a>
           </li>
         ))}
       </ul>
     </section>
-    <section class="padding-y-3" aria-labelledby="contribute">
-      <h2
-        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
-        id="contribute"
-      >
-        Contribute
-      </h2>
-      <p>
-        The Colorado Design system enthusiastically welcomes contributions to
-        our codebase, Figma kit, tooling, and more. If you are interested in
-        contributing, please email us at
-        <a href="mailto:designsystem@state.co.us">designsystem@state.co.us</a>,
-        then check out our
-        <a href="https://github.com/coloradodigitalservice/colorado-design-system#contributor-setup">
-          contributor setup instructions
-        </a>
-        and{' '}
-        <a href="https://github.com/coloradodigitalservice/colorado-design-system/issues">
-          open issues
-        </a>
-        .
-      </p>
-    </section>
-    <section class="padding-y-3" aria-labelledby="policies">
-      <h2
-        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
-        id="policies"
-      >
-        Policies
-      </h2>
-      <p>
-        The Colorado Design System abides by the Colorado OIT Open Source Policy
-        and all other relevant
-        <a href="https://oit.colorado.gov/standards-policies-guides">
-          State of Colorado policies
-        </a>
-        .
-      </p>
-      <p>
-        The Colorado Design System could not exist without many open source
-        projects and contributors. These projects and accompanying licenses are
-        documented in our
-        <a href="https://github.com/coloradodigitalservice/colorado-design-system/tree/main">
-          Github repository
-        </a>
-        .
-      </p>
-    </section>
-    <section class="padding-top-3" aria-labelledby="principles">
+    <section class="padding-y-3" aria-labelledby="principles">
       <h2
         class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
         id="principles"
@@ -181,6 +141,54 @@ const contacts = [
           </ul>
         </li>
       </ul>
+    </section>
+    <section class="padding-y-3" aria-labelledby="contribute">
+      <h2
+        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
+        id="contribute"
+      >
+        Contribute
+      </h2>
+      <p>
+        The Colorado Design system enthusiastically welcomes contributions to
+        our codebase, Figma kit, tooling, and more. If you are interested in
+        contributing, please email us at{' '}
+        <a href="mailto:designsystem@state.co.us">designsystem@state.co.us</a>,
+        then check out our{' '}
+        <a href="https://github.com/coloradodigitalservice/colorado-design-system#contributor-setup">
+          contributor setup instructions
+        </a>{' '}
+        and{' '}
+        <a href="https://github.com/coloradodigitalservice/colorado-design-system/issues">
+          open issues
+        </a>
+        .
+      </p>
+    </section>
+    <section class="padding-top-3" aria-labelledby="policies">
+      <h2
+        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-2"
+        id="policies"
+      >
+        Policies
+      </h2>
+      <p>
+        The Colorado Design System abides by the Colorado OIT Open Source Policy
+        and all other relevant{' '}
+        <a href="https://oit.colorado.gov/standards-policies-guides">
+          State of Colorado policies
+        </a>
+        .
+      </p>
+      <p>
+        The Colorado Design System could not exist without many open source
+        projects and contributors. These projects and accompanying licenses are
+        documented in our{' '}
+        <a href="https://github.com/coloradodigitalservice/colorado-design-system/tree/main">
+          Github repository
+        </a>
+        .
+      </p>
     </section>
   </div>
 </BaseLayout>

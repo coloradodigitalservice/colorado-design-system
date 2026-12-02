@@ -1,16 +1,19 @@
 import { test, expect, expectAccessible } from './fixtures.js';
 
-test('Home page assembles the planned sections and image-free highlights', async ({
+test('Home page assembles the planned sections and live site image cards', async ({
   page,
 }, testInfo) => {
   await page.goto('/');
   const main = page.getByRole('main');
   await expect(
     main.getByRole('heading', {
-      name: 'Colorado State Design System',
+      name: 'Colorado Design System',
       level: 1,
     }),
   ).toBeVisible();
+  await expect(main.locator('.cods-hero__intro')).toContainText(
+    'The Colorado Design System is an ecosystem of tools',
+  );
   await expect(main.getByRole('heading', { level: 2 })).toHaveText([
     'Sites Built with Colorado Design System',
     'Getting Started',
@@ -20,21 +23,22 @@ test('Home page assembles the planned sections and image-free highlights', async
   await page.setViewportSize({ width: 1440, height: 1000 });
   for (const card of await cards.all())
     expect((await card.boundingBox())!.width).toBeGreaterThan(250);
-  for (const [index, title, status] of [
-    [0, 'Colorado Department of Revenue', 'Now Live'],
-    [1, 'Colorado Tax Division', 'Launching Soon'],
-    [2, 'Colorado DMV', 'Launching Soon'],
+  for (const [index, title, href] of [
+    [0, 'Colorado Department of Revenue', 'https://cdor.colorado.gov/'],
+    [1, 'Colorado Tax Division', 'https://tax.colorado.gov/'],
+    [2, 'Colorado DMV', 'https://dmv.colorado.gov/'],
   ] as const) {
-    await expect(cards.nth(index)).toContainText(title);
-    await expect(cards.nth(index)).toContainText(status);
-    await expect(cards.nth(index).locator('img')).toHaveCount(0);
+    const card = cards.nth(index);
+    await expect(card.getByRole('heading', { name: title })).toBeVisible();
+    await expect(card).toContainText('Now Live');
+    await expect(card.getByRole('link')).toHaveAttribute('href', href);
+    const screenshot = card.locator('img');
+    await expect(screenshot).toHaveAttribute('alt', '');
+    await screenshot.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => screenshot.evaluate((image) => image.naturalWidth))
+      .toBeGreaterThan(0);
   }
-  await expect(cards.nth(0).getByRole('link')).toHaveAttribute(
-    'href',
-    'https://cdor.colorado.gov/',
-  );
-  await expect(cards.nth(1).getByRole('link')).toHaveCount(0);
-  await expect(cards.nth(2).getByRole('link')).toHaveCount(0);
   const nav = page
     .getByRole('banner')
     .getByRole('navigation', { name: 'Primary' });

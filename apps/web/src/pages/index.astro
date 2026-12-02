@@ -1,32 +1,43 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import revenueScreenshot from '../assets/site-showcase/revenue.webp';
+import taxScreenshot from '../assets/site-showcase/tax.webp';
+import dmvScreenshot from '../assets/site-showcase/dmv.webp';
 const gettingStartedUrl = `${import.meta.env.BASE_URL}getting-started/`;
 const figmaKitUrl =
   'https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System';
 const highlights = [
   {
     title: 'Colorado Department of Revenue',
-    status: 'Now Live',
     href: 'https://cdor.colorado.gov/',
+    screenshot: revenueScreenshot,
   },
-  { title: 'Colorado Tax Division', status: 'Launching Soon' },
-  { title: 'Colorado DMV', status: 'Launching Soon' },
+  {
+    title: 'Colorado Tax Division',
+    href: 'https://tax.colorado.gov/',
+    screenshot: taxScreenshot,
+  },
+  {
+    title: 'Colorado DMV',
+    href: 'https://dmv.colorado.gov/',
+    screenshot: dmvScreenshot,
+  },
 ];
 ---
 
 <BaseLayout
   landing
   title="Home"
-  description="The Colorado State Design System helps agencies build consistent digital services."
+  description="The Colorado Design System helps agencies build consistent digital services."
 >
   <div class="cods-hero">
     <div class="cods-hero__content">
-      <h1 class="cods-hero__heading">Colorado State Design System</h1>
+      <h1 class="cods-hero__heading">Colorado Design System</h1>
       <p class="cods-hero__intro">
-        The Colorado State Design System is an ecosystem of tools that empower
-        state agencies to build simple, accessible, and consistent digital
-        services for all Coloradans.
+        The Colorado Design System is an ecosystem of tools that empower state
+        agencies to build simple, accessible, and consistent digital services
+        for all Coloradans.
       </p>
     </div>
   </div>
@@ -77,34 +88,30 @@ const highlights = [
         Sites Built with Colorado Design System
       </h2>
       <ul class="usa-list--unstyled grid-row grid-gap-3">
-        {highlights.map((item) => (
+        {highlights.map(({ title, href, screenshot }) => (
           <li class="usa-card cods-card margin-bottom-3 tablet:grid-col-6 desktop:grid-col-4">
-            {item.href ? (
-              <a
-                class="usa-card__container cods-card__container cods-card__link"
-                href={item.href}
-              >
-                <div class="usa-card__header cods-card__header">
-                  <h3 class="usa-card__heading cods-card__heading">
-                    {item.title}
-                  </h3>
-                </div>
-                <div class="usa-card__body cods-card__body">
-                  <p>{item.status}</p>
-                </div>
-              </a>
-            ) : (
-              <div class="usa-card__container cods-card__container">
-                <div class="usa-card__header cods-card__header">
-                  <h3 class="usa-card__heading cods-card__heading">
-                    {item.title}
-                  </h3>
-                </div>
-                <div class="usa-card__body cods-card__body">
-                  <p>{item.status}</p>
+            <a
+              class="usa-card__container cods-card__container cods-card__link"
+              href={href}
+            >
+              <div class="usa-card__header cods-card__header">
+                <h3 class="usa-card__heading cods-card__heading">{title}</h3>
+              </div>
+              <div class="usa-card__media cods-card__media">
+                <div class="usa-card__img cods-card__image">
+                  <img
+                    src={screenshot.src}
+                    width={screenshot.width}
+                    height={screenshot.height}
+                    loading="lazy"
+                    alt=""
+                  />
                 </div>
               </div>
-            )}
+              <div class="usa-card__body cods-card__body">
+                <p>Now Live</p>
+              </div>
+            </a>
           </li>
         ))}
       </ul>
