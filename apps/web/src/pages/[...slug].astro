@@ -165,7 +165,11 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'checkbox' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
+        <p class="cods-docs-lead">
+          {entry.data.description} Compare with{' '}
+          <a href="../radio/">Radio Buttons</a>, which allow users to select
+          exactly one choice from a group.
+        </p>
         <CheckboxExamples />
         <ComponentStatus
           metadata={checkboxMetadata}

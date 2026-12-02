@@ -119,6 +119,32 @@ test('native label, keyboard, disabled, group, validation, and mixed semantics',
   await expectAccessible(page, testInfo);
 });
 
+test('checking the example clears its error and keeps its hint', async ({
+  page,
+}) => {
+  await expect(
+    page
+      .locator('.cods-docs-lead')
+      .getByRole('link', { name: 'Radio Buttons' }),
+  ).toHaveAttribute('href', '../radio/');
+  const input = page.locator('#checkbox-error');
+  await input.evaluate((element) => {
+    const hint = document.createElement('p');
+    hint.id = 'checkbox-test-hint';
+    hint.textContent = 'Read the terms first.';
+    element.after(hint);
+    element.setAttribute(
+      'aria-describedby',
+      'checkbox-test-hint checkbox-error-message',
+    );
+  });
+  await page.getByText('I agree to the terms', { exact: true }).click();
+  await expect(input).toBeChecked();
+  await expect(input).not.toHaveAttribute('aria-invalid');
+  await expect(input).toHaveAccessibleDescription('Read the terms first.');
+  await expect(page.locator('#checkbox-error-message')).toBeHidden();
+});
+
 test('focus, token defaults, and reduced motion', async ({ page }) => {
   const input = page.locator('#checkbox-default');
   await input.focus();
