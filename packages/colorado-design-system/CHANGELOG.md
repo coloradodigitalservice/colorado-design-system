@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.4
+
+### Patch Changes
+
+- 0a7e3a6: Add a Color foundation page with labeled palette swatches, verified text and non-text contrast examples, and in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.4
+
 ## 0.3.3
 
 ### Patch Changes

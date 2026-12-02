@@ -36,6 +36,7 @@ import InPageNavigationExamples from '../components/InPageNavigationExamples.ast
 import LogoExample from '../components/LogoExample.astro';
 import RadiusExamples from '../components/RadiusExamples.astro';
 import ToastExamples from '../components/ToastExamples.astro';
+import ColorExamples from '../components/ColorExamples.astro';
 import GridSpacingExamples from '../components/GridSpacingExamples.astro';
 
 export async function getStaticPaths() {
@@ -54,6 +55,12 @@ if (entry.id === 'accordion') {
     { depth: 2, slug: 'component-preview', text: 'Component preview' },
     { depth: 2, slug: 'component-code', text: 'Component code' },
     { depth: 2, slug: 'component-status', text: 'Component status' },
+  );
+}
+if (entry.id === 'color') {
+  sectionHeadings.push(
+    { depth: 2, slug: 'core-color-ramps', text: 'Core color ramps' },
+    { depth: 2, slug: 'semantic-tokens', text: 'Semantic tokens' },
   );
 }
 ---
@@ -184,6 +191,7 @@ if (entry.id === 'accordion') {
       </>
     )}
     <Content />
+    {entry.id === 'color' && <ColorExamples />}
     {entry.id === 'grids-spacing' && <GridSpacingExamples />}
     {entry.id === 'focus-states' && (
       <div class="cods-docs-focus-example">
