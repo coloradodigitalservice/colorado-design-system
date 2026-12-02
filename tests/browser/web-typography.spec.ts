@@ -99,8 +99,8 @@ test('Typography page documents and renders mobile and desktop token specimens',
   ).toBeVisible();
   for (const specimen of await samples.all()) {
     await expect(specimen.locator('.specimen-details')).toHaveText([
-      /Mobile:.*weight.*size.*line height/,
-      /Desktop:.*weight.*size.*line height/,
+      /^Mobile: .+, weight \d+, \d+px size, \d+px line height$/,
+      /^Desktop: .+, weight \d+, \d+px size, \d+px line height$/,
     ]);
   }
   await expectAccessible(page, testInfo, 'main');

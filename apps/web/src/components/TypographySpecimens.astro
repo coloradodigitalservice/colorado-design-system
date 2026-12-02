@@ -72,15 +72,15 @@ const paragraph =
       <span>
         {(['mobile', 'desktop'] as const).map((viewport) => (
           <span class="specimen-details">
-            {viewport === 'mobile' ? 'Mobile' : 'Desktop'}:
-            {tokens[`font-family-${viewport}-${name}`]}, weight
-            {
+            {`${
+              viewport === 'mobile' ? 'Mobile' : 'Desktop'
+            }: ${tokens[`font-family-${viewport}-${name}`]}, weight ${
               tokens[
                 `font-weight-${viewport}-${kind === 'support' ? 'body' : name}`
               ]
-            }
-            ,{tokens[`font-size-${viewport}-${name}`]} size,
-            {tokens[`line-height-${viewport}-${name}`]} line height
+            }, ${tokens[`font-size-${viewport}-${name}`]} size, ${
+              tokens[`line-height-${viewport}-${name}`]
+            } line height`}
           </span>
         ))}
       </span>
