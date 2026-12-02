@@ -36,7 +36,9 @@ test('Home page assembles the planned sections and live site image cards', async
     await expect(screenshot).toHaveAttribute('alt', '');
     await screenshot.scrollIntoViewIfNeeded();
     await expect
-      .poll(() => screenshot.evaluate((image) => image.naturalWidth))
+      .poll(() =>
+        screenshot.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
       .toBeGreaterThan(0);
   }
   const nav = page
