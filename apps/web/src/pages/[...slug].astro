@@ -63,6 +63,13 @@ if (entry.id === 'color') {
     { depth: 2, slug: 'semantic-tokens', text: 'Semantic tokens' },
   );
 }
+if (entry.id === 'icon') {
+  sectionHeadings.push({
+    depth: 2,
+    slug: 'icon-examples',
+    text: 'Icon examples',
+  });
+}
 ---
 
 <BaseLayout
@@ -245,7 +252,12 @@ if (entry.id === 'color') {
     {entry.id === 'process-list' && <ProcessListExamples />}
     {entry.id === 'select' && <SelectExamples />}
     {entry.id === 'in-page-alert' && <InPageAlertExamples mode="remaining" />}
-    {entry.id === 'icon' && <IconExamples />}
+    {entry.id === 'icon' && (
+      <section id="icon-examples" aria-labelledby="icon-examples-heading">
+        <h2 id="icon-examples-heading">Icon examples</h2>
+        <IconExamples />
+      </section>
+    )}
     {entry.id === 'site-alert' && <SiteAlertExamples mode="remaining" />}
   </article>
 </BaseLayout>

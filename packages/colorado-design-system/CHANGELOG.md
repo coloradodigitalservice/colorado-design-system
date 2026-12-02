@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.5
+
+### Patch Changes
+
+- 87284a8: Add “On this page” navigation to the Icons foundation page, including a link to the live examples. Keep the existing usage guidance and direct readers to Phosphor for the full icon catalog.
+- @coloradodigitalservice/colorado-design-tokens@0.3.5
+
 ## 0.3.4
 
 ### Patch Changes

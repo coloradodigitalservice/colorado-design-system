@@ -35,9 +35,14 @@ const sectionDocs = section
   : docs;
 const inPageHeadings =
   section === 'component' ||
-  ['color', 'elevation', 'focus-states', 'grids-spacing', 'radius'].includes(
-    currentId,
-  )
+  [
+    'color',
+    'elevation',
+    'focus-states',
+    'grids-spacing',
+    'icon',
+    'radius',
+  ].includes(currentId)
     ? headings
     : [];
 ---
