@@ -28,9 +28,9 @@ test('Grids and Spacing documents shipped tokens and reflows in order', async ({
   await expect(toc.getByRole('link')).toHaveText(
     sections.map(([name]) => name),
   );
-  const mainBox = (await main.boundingBox())!;
+  const articleBox = (await main.getByRole('article').boundingBox())!;
   const tocBox = (await toc.boundingBox())!;
-  expect(tocBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width);
+  expect(tocBox.x).toBeGreaterThanOrEqual(articleBox.x + articleBox.width);
   for (const [name, id] of sections) {
     const link = toc.getByRole('link', { name, exact: true });
     await expect(link).toHaveAttribute('href', `#${id}`);

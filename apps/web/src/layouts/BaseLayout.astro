@@ -9,10 +9,11 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description: string;
+  landing?: boolean;
   headings?: { depth: number; slug: string; text: string }[];
 }
 
-const { title, description, headings = [] } = Astro.props;
+const { title, description, headings = [], landing = false } = Astro.props;
 const docs = (await getCollection('docs')).sort(
   (a, b) =>
     a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
@@ -33,6 +34,17 @@ const sectionDocs = section
       )
       .sort((a, b) => a.data.navLabel.localeCompare(b.data.navLabel))
   : docs;
+const breadcrumbParent =
+  section === 'component'
+    ? { label: 'Components', href: `${baseUrl}components/` }
+    : section === 'foundation'
+      ? {
+          label: 'Design System Foundations',
+          href: `${baseUrl}components/#foundations`,
+        }
+      : currentId
+        ? { label: 'Home', href: baseUrl }
+        : undefined;
 const inPageHeadings =
   section === 'component' ||
   [
@@ -62,87 +74,115 @@ const inPageHeadings =
       Skip to main content
     </a>
     <SiteHeader pathname={pathname} />
-    <div
-      class:list={[
-        'cods-docs-container',
-        'cods-docs-grid',
-        { 'cods-docs-grid--with-toc': inPageHeadings.length >= 2 },
-      ]}
-    >
-      <nav class="cods-docs-nav" aria-label="Documentation">
-        {['mobile', 'desktop'].map((viewport) => (
-          <details
-            class={`cods-docs-sidebar--${viewport}`}
-            open={viewport === 'desktop'}
-            data-cods-docs-sidebar
-          >
-            <summary class="cods-docs-nav-title">
-              <span class="cods-docs-nav-browse">Browse </span>
-              <span>
-                {section === 'foundation'
-                  ? 'Foundations'
-                  : section === 'component'
-                    ? 'Components'
-                    : 'Documentation'}
-              </span>
-            </summary>
-            <ul class="usa-sidenav">
-              {!section && (
-                <li>
-                  <a
-                    href={baseUrl}
-                    aria-current={pathname === '/' ? 'page' : undefined}
-                  >
-                    Overview
-                  </a>
-                </li>
-              )}
-              {sectionDocs.map((entry) => (
-                <li class="usa-sidenav__item">
-                  <a
-                    href={`${baseUrl}${entry.id}/`}
-                    class:list={[
-                      { 'usa-current': pathname === `/${entry.id}/` },
-                    ]}
-                    aria-current={
-                      pathname === `/${entry.id}/` ? 'page' : undefined
-                    }
-                  >
-                    {entry.data.navLabel}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ))}
-      </nav>
-      {inPageHeadings.length >= 2 && (
-        <nav
-          class="usa-in-page-nav cods-in-page-navigation cods-docs-toc"
-          aria-label="Page sections"
-          data-cods-in-page-navigation
-        >
-          <p class="usa-in-page-nav__heading cods-in-page-navigation__heading">
-            On this page
-          </p>
-          <ul class="usa-in-page-nav__list cods-in-page-navigation__list">
-            {inPageHeadings.map((heading) => (
-              <li class="usa-in-page-nav__item cods-in-page-navigation__item">
-                <a
-                  class="usa-in-page-nav__link cods-in-page-navigation__link"
-                  href={`#${heading.slug}`}
-                >
-                  {heading.text}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-      <main id="main-content" class="cods-docs-main" tabindex="-1">
+    <main id="main-content" class="cods-docs-main" tabindex="-1">
+      {landing ? (
         <slot />
-      </main>
-    </div>
+      ) : (
+        <>
+          <div class="cods-hero">
+            <div class="cods-hero__content">
+              <nav class="cods-hero__breadcrumbs" aria-label="Breadcrumb">
+                <ol class="cods-hero__breadcrumb-list">
+                  {breadcrumbParent && (
+                    <li class="cods-hero__breadcrumb-item">
+                      <a href={breadcrumbParent.href}>
+                        {breadcrumbParent.label}
+                      </a>
+                    </li>
+                  )}
+                  <li class="cods-hero__breadcrumb-item" aria-current="page">
+                    {title}
+                  </li>
+                </ol>
+              </nav>
+              <h1 class="cods-hero__heading">{title}</h1>
+              <p class="cods-hero__intro">{description}</p>
+            </div>
+          </div>
+          <div
+            class:list={[
+              'cods-docs-container',
+              'cods-docs-grid',
+              { 'cods-docs-grid--with-toc': inPageHeadings.length >= 2 },
+            ]}
+          >
+            <nav class="cods-docs-nav" aria-label="Documentation">
+              {['mobile', 'desktop'].map((viewport) => (
+                <details
+                  class={`cods-docs-sidebar--${viewport}`}
+                  open={viewport === 'desktop'}
+                  data-cods-docs-sidebar
+                >
+                  <summary class="cods-docs-nav-title">
+                    <span class="cods-docs-nav-browse">Browse </span>
+                    <span>
+                      {section === 'foundation'
+                        ? 'Foundations'
+                        : section === 'component'
+                          ? 'Components'
+                          : 'Documentation'}
+                    </span>
+                  </summary>
+                  <ul class="usa-sidenav">
+                    {!section && (
+                      <li>
+                        <a
+                          href={baseUrl}
+                          aria-current={pathname === '/' ? 'page' : undefined}
+                        >
+                          Overview
+                        </a>
+                      </li>
+                    )}
+                    {sectionDocs.map((entry) => (
+                      <li class="usa-sidenav__item">
+                        <a
+                          href={`${baseUrl}${entry.id}/`}
+                          class:list={[
+                            { 'usa-current': pathname === `/${entry.id}/` },
+                          ]}
+                          aria-current={
+                            pathname === `/${entry.id}/` ? 'page' : undefined
+                          }
+                        >
+                          {entry.data.navLabel}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </nav>
+            {inPageHeadings.length >= 2 && (
+              <nav
+                class="usa-in-page-nav cods-in-page-navigation cods-docs-toc"
+                aria-label="Page sections"
+                data-cods-in-page-navigation
+              >
+                <p class="usa-in-page-nav__heading cods-in-page-navigation__heading">
+                  On this page
+                </p>
+                <ul class="usa-in-page-nav__list cods-in-page-navigation__list">
+                  {inPageHeadings.map((heading) => (
+                    <li class="usa-in-page-nav__item cods-in-page-navigation__item">
+                      <a
+                        class="usa-in-page-nav__link cods-in-page-navigation__link"
+                        href={`#${heading.slug}`}
+                      >
+                        {heading.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            <div class="cods-docs-page-content">
+              <slot />
+            </div>
+          </div>
+        </>
+      )}
+    </main>
     <SiteFooter />
   </body>
 </html>

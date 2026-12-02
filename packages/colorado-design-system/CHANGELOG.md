@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.8
+
+### Patch Changes
+
+- aab0c77: Add a Components directory for browsing foundations and components, and add a shared Hero to documentation pages while keeping in-page navigation beside the article on desktop.
+- @coloradodigitalservice/colorado-design-tokens@0.3.8
+
 ## 0.3.7
 
 ### Patch Changes

@@ -44,7 +44,7 @@ test('site footer uses Compact on overview and component pages', async ({
     );
     await expect(
       footer.getByRole('link', { name: 'CoDS Google Space' }),
-    ).toHaveCount(0);
+    ).toHaveAttribute('href', 'https://chat.google.com/room/AAQALCYl7ZY?cls=7');
     await expect(
       footer
         .getByRole('navigation', { name: 'Site policies' })
@@ -90,9 +90,9 @@ test('header, content, and footer share a wider desktop container', async ({
     expect(box!.width).toBe(1280);
     expect(box!.x).toBe(160);
   }
-  const main = await page.locator('main').boundingBox();
-  const content = await page.locator('.cods-docs-content').boundingBox();
-  expect(content!.width).toBe(main!.width);
+  const column = await page.locator('.cods-docs-page-content').boundingBox();
+  const content = await page.getByRole('article').boundingBox();
+  expect(content!.width).toBe(column!.width);
   expect(content!.width).toBeGreaterThan(600);
   expect(content!.width).toBeLessThan(900);
   const nav = await page

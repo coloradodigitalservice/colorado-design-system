@@ -22,8 +22,8 @@ test('Color page shows the shipped palette and semantic colors', async ({
     sections.map(([name]) => name),
   );
   const tocBox = (await toc.boundingBox())!;
-  const mainBox = (await main.boundingBox())!;
-  expect(tocBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width);
+  const articleBox = (await main.getByRole('article').boundingBox())!;
+  expect(tocBox.x).toBeGreaterThanOrEqual(articleBox.x + articleBox.width);
   for (const [name, id] of sections) {
     const link = toc.getByRole('link', { name, exact: true });
     await expect(link).toHaveAttribute('href', `#${id}`);

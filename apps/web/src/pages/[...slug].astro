@@ -79,21 +79,18 @@ if (entry.id === 'icon') {
   headings={sectionHeadings}
 >
   <article class="cods-docs-content">
-    <h1>{entry.data.title}</h1>
     {entry.id === 'logos' && <LogoExample />}
     {entry.id === 'site-alert' && (
       <>
         <p>
-          Site Alert communicates a sitewide service update or emergency. Its
-          maturity is <strong>experimental</strong> in the <code>0.x</code>{' '}
-          development series.
+          Site Alert maturity is <strong>experimental</strong> in the{' '}
+          <code>0.x</code> development series.
         </p>
         <SiteAlertExamples mode="default" />
       </>
     )}
     {entry.id === 'button' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <ButtonExamples />
         <ComponentStatus
           metadata={buttonMetadata}
@@ -104,7 +101,6 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'accordion' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <AccordionExamples />
         <ComponentStatus
           metadata={accordionMetadata}
@@ -116,9 +112,8 @@ if (entry.id === 'icon') {
     {entry.id === 'footer' && (
       <>
         <p>
-          Footer provides full and compact Colorado-themed site navigation. Its
-          maturity is <strong>experimental</strong> in the <code>0.x</code>{' '}
-          development series.
+          Footer maturity is <strong>experimental</strong> in the{' '}
+          <code>0.x</code> development series.
         </p>
         <FooterExamples />
       </>
@@ -126,9 +121,8 @@ if (entry.id === 'icon') {
     {entry.id === 'header' && (
       <>
         <p>
-          Header identifies the site and provides its primary navigation. Its
-          maturity is <strong>experimental</strong> in the <code>0.x</code>{' '}
-          development series.
+          Header maturity is <strong>experimental</strong> in the{' '}
+          <code>0.x</code> development series.
         </p>
         <HeaderExamples />
       </>
@@ -148,7 +142,7 @@ if (entry.id === 'icon') {
     {entry.id === 'input' && (
       <>
         {' '}
-        <h2>Examples</h2>
+        <h2 id="examples">Examples</h2>
         <InputExamples />
         <ComponentSummary component="input" figma={entry.data.figma} />
       </>
@@ -165,7 +159,6 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'checkbox' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <CheckboxExamples />
         <ComponentStatus
           metadata={checkboxMetadata}
