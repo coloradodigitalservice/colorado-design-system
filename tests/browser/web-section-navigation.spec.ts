@@ -65,7 +65,7 @@ test('foundation and component pages show their own navigation and section links
   ).toBeLessThanOrEqual(320);
 });
 
-test('page sections are hidden on phones and precede the article on tablets', async ({
+test('page sections move from hidden on phones to above the article on tablets to its right on desktop', async ({
   page,
 }) => {
   await page.goto('/accordion/');
@@ -82,6 +82,18 @@ test('page sections are hidden on phones and precede the article on tablets', as
       articleBox.y,
     );
   }
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto('/color/');
+  await expect(toc).toBeVisible();
+  const tocBox = (await toc.boundingBox())!;
+  const articleBox = (await article.boundingBox())!;
+  const sidebarBox = (await page
+    .getByRole('navigation', { name: 'Documentation' })
+    .boundingBox())!;
+  expect(sidebarBox.x + sidebarBox.width).toBeLessThan(articleBox.x);
+  expect(articleBox.x + articleBox.width).toBeLessThan(tocBox.x);
+  expect(tocBox.y).toBeLessThan(articleBox.y + articleBox.height);
+  expect(tocBox.y + tocBox.height).toBeGreaterThan(articleBox.y);
 });
 
 test('desktop sidebar and in-page links work without JavaScript', async ({
@@ -138,18 +150,17 @@ test('mobile sidebar does not shift the article when scripts load', async ({
       ].every((link) => link.sheet),
     );
     const sidebar = page.getByRole('navigation', { name: 'Documentation' });
+    const article = page.getByRole('article');
     await expect(sidebar.locator('details:visible')).not.toHaveAttribute(
       'open',
       '',
     );
     const before =
-      (await page.locator('main').boundingBox())!.y -
-      (await sidebar.boundingBox())!.y;
+      (await article.boundingBox())!.y - (await sidebar.boundingBox())!.y;
     releaseScripts();
     await page.waitForLoadState('load');
     const after =
-      (await page.locator('main').boundingBox())!.y -
-      (await sidebar.boundingBox())!.y;
+      (await article.boundingBox())!.y - (await sidebar.boundingBox())!.y;
     expect(Math.abs(after - before)).toBeLessThan(1);
   } finally {
     releaseScripts();
