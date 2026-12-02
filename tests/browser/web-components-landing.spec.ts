@@ -105,6 +105,15 @@ test('components directory lists foundations and components in order', async ({
     const first = await cards.nth(0).boundingBox();
     expect(first?.width).toBeGreaterThan(150);
     if (width === 1440) {
+      for (const name of ['Foundations', 'Components']) {
+        const heading = page.getByRole('heading', { level: 2, name });
+        await expect(heading).toHaveCSS('font-weight', '600');
+        const lineHeight = await heading.evaluate((el) =>
+          Number.parseFloat(getComputedStyle(el).lineHeight),
+        );
+        expect(Math.abs(lineHeight - 48)).toBeLessThan(1);
+      }
+
       const fourth = await cards.nth(3).boundingBox();
       const fifth = await cards.nth(4).boundingBox();
       expect(fourth?.y).toBe(first?.y);
