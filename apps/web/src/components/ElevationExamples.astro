@@ -1,12 +1,17 @@
 ---
 import tokens from '@coloradodigitalservice/colorado-design-tokens/tokens.json';
 
-const levels = ['flat', 'low', 'mid', 'high'] as const;
+const levels = [
+  { level: 'flat', use: 'Backgrounds and inputs' },
+  { level: 'low', use: 'Cards and small buttons' },
+  { level: 'mid', use: 'Tooltips, dropdown menus, and card hover states' },
+  { level: 'high', use: 'Modals, dialogs, and overlays' },
+] as const;
 const dimensions = ['x', 'y', 'blur', 'spread'] as const;
 ---
 
 <ul class="elevation-examples" aria-label="Elevation token examples">
-  {levels.map((level) => (
+  {levels.map(({ level, use }) => (
     <li>
       <span
         class="elevation-example"
@@ -22,6 +27,8 @@ const dimensions = ['x', 'y', 'blur', 'spread'] as const;
             {dimension}: {tokens[`elevation-${level}-${dimension}`]}
           </>
         ))}
+        <br />
+        Recommended use: {use}
       </span>
     </li>
   ))}

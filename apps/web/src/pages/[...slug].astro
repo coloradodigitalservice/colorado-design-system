@@ -15,6 +15,7 @@ import LanguageSelectorExamples from '../components/LanguageSelectorExamples.ast
 import CardExamples from '../components/CardExamples.astro';
 import LinkExamples from '../components/LinkExamples.astro';
 import DividerExamples from '../components/DividerExamples.astro';
+import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import accordionMetadata from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
@@ -37,7 +38,6 @@ import RadiusExamples from '../components/RadiusExamples.astro';
 import ToastExamples from '../components/ToastExamples.astro';
 import ColorExamples from '../components/ColorExamples.astro';
 import GridSpacingExamples from '../components/GridSpacingExamples.astro';
-import ElevationExamples from '../components/ElevationExamples.astro';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
@@ -49,12 +49,26 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
+const sectionHeadings = headings.filter((heading) => heading.depth === 2);
+if (entry.id === 'accordion') {
+  sectionHeadings.unshift(
+    { depth: 2, slug: 'component-preview', text: 'Component preview' },
+    { depth: 2, slug: 'component-code', text: 'Component code' },
+    { depth: 2, slug: 'component-status', text: 'Component status' },
+  );
+}
+if (entry.id === 'color') {
+  sectionHeadings.push(
+    { depth: 2, slug: 'core-color-ramps', text: 'Core color ramps' },
+    { depth: 2, slug: 'semantic-tokens', text: 'Semantic tokens' },
+  );
+}
 ---
 
 <BaseLayout
   title={entry.data.title}
   description={entry.data.description}
-  headings={headings.filter((heading) => heading.depth === 2)}
+  headings={sectionHeadings}
 >
   <article class="cods-docs-content">
     <h1>{entry.data.title}</h1>
@@ -184,6 +198,41 @@ const { Content, headings } = await render(entry);
         <button type="button" class="usa-button cods-button">
           Example button
         </button>
+        <p>
+          Read the{' '}
+          <a class="usa-link cods-link" href="../getting-started/">
+            getting started guide
+          </a>
+          .
+        </p>
+        <div class="usa-form-group cods-input">
+          <label class="usa-label cods-input__label" for="focus-example-city">
+            Example text input
+          </label>
+          <input
+            class="usa-input cods-input__control"
+            id="focus-example-city"
+            type="text"
+          />
+        </div>
+        <nav
+          class="usa-breadcrumb cods-breadcrumbs"
+          aria-label="Example breadcrumb"
+        >
+          <ol class="usa-breadcrumb__list cods-breadcrumbs__list">
+            <li class="usa-breadcrumb__list-item cods-breadcrumbs__item">
+              <a class="usa-breadcrumb__link cods-breadcrumbs__link" href="../">
+                <span>Design system home</span>
+              </a>
+            </li>
+            <li
+              class="usa-breadcrumb__list-item cods-breadcrumbs__item usa-current"
+              aria-current="page"
+            >
+              <span>Focus States</span>
+            </li>
+          </ol>
+        </nav>
       </div>
     )}
     {entry.id === 'elevation' && <ElevationExamples />}
