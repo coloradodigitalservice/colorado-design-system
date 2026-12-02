@@ -8,15 +8,28 @@ test('Logos page presents usage guidance and approved asset destinations', async
   await expect(
     main.getByRole('heading', { name: 'Logos', level: 1 }),
   ).toBeVisible();
-  for (const heading of [
-    'Ownership and asset inventory',
-    'Use the asset',
-    'State brand guidance',
-    'Accessible use',
-  ]) {
+  const sections = [
+    ['Ownership and asset inventory', 'ownership-and-asset-inventory'],
+    ['Use the asset', 'use-the-asset'],
+    ['State brand guidance', 'state-brand-guidance'],
+    ['Accessible use', 'accessible-use'],
+  ] as const;
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  await expect(toc).toBeVisible();
+  await expect(toc.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  const mainBox = (await main.boundingBox())!;
+  const tocBox = (await toc.boundingBox())!;
+  expect(tocBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width);
+  for (const [name, id] of sections) {
+    const link = toc.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
     await expect(
-      main.getByRole('heading', { name: heading, level: 2 }),
-    ).toBeVisible();
+      main.getByRole('heading', { name, level: 2, exact: true }),
+    ).toBeInViewport();
   }
   await expect(
     page
@@ -41,5 +54,5 @@ test('Logos page presents usage guidance and approved asset destinations', async
   await expect(
     main.getByRole('link', { name: 'trademark notice' }),
   ).toHaveAttribute('download', 'NOTICE.md');
-  await expectAccessible(page, testInfo, 'main');
+  await expectAccessible(page, testInfo, '.cods-docs-grid');
 });
