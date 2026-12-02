@@ -118,15 +118,11 @@
   }
 
   .cods-card__heading {
-    color: var(--cods-color-text-primary);
+    color: var(--cods-color-text-action-link);
     font-family: var(--cods-font-family-desktop-h5);
     font-size: var(--cods-font-size-desktop-h5);
     font-weight: var(--cods-font-weight-desktop-h5);
     line-height: var(--cods-line-height-desktop-h5);
-  }
-
-  .cods-card__link .cods-card__heading {
-    color: var(--cods-color-text-action-link);
   }
 
   .cods-card__image {
@@ -174,7 +170,7 @@
 
     .cods-card__icon,
     .cods-card__icon-title,
-    .cods-card__link .cods-card__heading {
+    .cods-card__heading {
       color: LinkText;
     }
   }
