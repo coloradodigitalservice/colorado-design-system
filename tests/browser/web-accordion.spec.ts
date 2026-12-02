@@ -34,10 +34,18 @@ test('accordion page follows the component page outline', async ({
 
   const figures = page.locator('[data-cods-docs-preview-state]');
   await expect(figures).toHaveCount(3);
-  for (const state of ['default', 'borderless', 'white'])
-    await expect(
-      page.locator(`${preview(state)} [data-cods-accordion]`),
-    ).toHaveAttribute('data-cods-accordion-enhanced', '');
+  for (const state of ['default', 'borderless', 'white']) {
+    const root = page.locator(`${preview(state)} [data-cods-accordion]`);
+    await expect(root).toHaveAttribute('data-cods-accordion-enhanced', '');
+    await expect(root.getByRole('button')).toHaveCount(4);
+    const panels = root.locator('[data-cods-accordion-panel]');
+    await expect(panels).toHaveCount(4);
+    await expect(panels.first()).toBeVisible();
+    await expect(panels.last()).toBeHidden();
+    await root.getByRole('button').last().click();
+    await expect(panels.last()).toBeVisible();
+    await expect(panels.first()).toBeHidden();
+  }
   await expect(page.locator('[data-cods-docs-preview-code]')).toContainText(
     'cods-accordion--white',
   );
@@ -76,14 +84,14 @@ test('preview panels remain readable without CSS or JavaScript', async ({
   if (process.env.CODS_BUILT_FILES === '1') await routeBuiltFiles(page, 'web');
   await page.goto('http://127.0.0.1:4321/accordion/');
   const panels = page.locator('[data-cods-accordion-panel]:visible');
-  await expect(panels).toHaveCount(4);
+  await expect(panels).toHaveCount(12);
   await expect(page.locator('[data-cods-accordion-enhanced]')).toHaveCount(0);
   await page.evaluate(() =>
     document
       .querySelectorAll('style,link[rel="stylesheet"]')
       .forEach((element) => element.remove()),
   );
-  await expect(panels).toHaveCount(4);
+  await expect(panels).toHaveCount(12);
   await testInfo.attach('accordion-unenhanced', {
     body: await page.screenshot({ fullPage: true }),
     contentType: 'image/png',

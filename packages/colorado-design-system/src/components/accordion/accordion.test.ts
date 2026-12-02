@@ -41,17 +41,27 @@ describe('USWDS accordion lifecycle', () => {
       events.push((event as CustomEvent).detail);
       expect(
         buttons(root).map((button) => button.getAttribute('aria-expanded')),
-      ).toEqual(['false', 'true']);
+      ).toEqual(['false', 'true', 'false', 'false']);
     };
     document.body.addEventListener('cods-accordion:change', onChange);
     init(root);
-    expect(panels(root).map((panel) => panel.hidden)).toEqual([false, true]);
+    expect(panels(root).map((panel) => panel.hidden)).toEqual([
+      false,
+      true,
+      true,
+      true,
+    ]);
     buttons(root)[1].click();
     expect(events).toEqual([
       { panelId: 'accordion-default-1', expanded: false },
       { panelId: 'accordion-default-2', expanded: true },
     ]);
-    expect(panels(root).map((panel) => panel.hidden)).toEqual([true, false]);
+    expect(panels(root).map((panel) => panel.hidden)).toEqual([
+      true,
+      false,
+      true,
+      true,
+    ]);
     document.body.removeEventListener('cods-accordion:change', onChange);
   });
   it('does not bind twice and does not emit on initialization or redundant calls', () => {
@@ -119,7 +129,12 @@ describe('USWDS accordion lifecycle', () => {
     const link = root.querySelector('a')!;
     link.focus();
     init(root);
-    expect(panels(root).map((panel) => panel.hidden)).toEqual([true, false]);
+    expect(panels(root).map((panel) => panel.hidden)).toEqual([
+      true,
+      false,
+      true,
+      true,
+    ]);
     expect(document.activeElement).toBe(link);
   });
   it('restores focus when single-open initialization closes an initially open panel', () => {
@@ -128,7 +143,12 @@ describe('USWDS accordion lifecycle', () => {
     panels(root)[0].tabIndex = -1;
     panels(root)[0].focus();
     init(root);
-    expect(panels(root).map((panel) => panel.hidden)).toEqual([true, false]);
+    expect(panels(root).map((panel) => panel.hidden)).toEqual([
+      true,
+      false,
+      true,
+      true,
+    ]);
     expect(document.activeElement).toBe(buttons(root)[0]);
   });
   it('restores exactly the authored markup and removes listeners', () => {
@@ -142,7 +162,12 @@ describe('USWDS accordion lifecycle', () => {
     buttons(root)[0].click();
     expect(root.outerHTML).toBe(original);
     init(root);
-    expect(panels(root).map((panel) => panel.hidden)).toEqual([false, true]);
+    expect(panels(root).map((panel) => panel.hidden)).toEqual([
+      false,
+      true,
+      true,
+      true,
+    ]);
   });
   it('restores pre-existing hidden and integration attributes', () => {
     const root = rootFor();
@@ -234,7 +259,12 @@ describe('USWDS accordion lifecycle', () => {
     uswdsAccordion.toggle(buttons(root)[1], true);
     await Promise.resolve();
     expect(listener).toHaveBeenCalledTimes(2);
-    expect(panels(root).map((panel) => panel.hidden)).toEqual([true, false]);
+    expect(panels(root).map((panel) => panel.hidden)).toEqual([
+      true,
+      false,
+      true,
+      true,
+    ]);
     destroy(root);
     await Promise.resolve();
     expect(listener).toHaveBeenCalledTimes(2);
