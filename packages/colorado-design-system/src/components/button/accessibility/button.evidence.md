@@ -89,7 +89,7 @@ screen-reader pairing, or observation details were included in that confirmation
   | Hover, active, focus examples            | button            | Same visible action text as each variant                          |
   | Disabled variants                        | button (disabled) | Same visible action text; native disabled state                   |
   | Icon-only, including disabled icon       | button            | `aria-label="Add application"`; SVG is decorative                 |
-  | Navigation example                       | link              | Visible text “Start an application”                               |
+  | Navigation example                       | link              | Visible text “Start application”                                  |
   | Expanded English, Spanish, Arabic labels | button            | Visible localized text; Spanish/Arabic `lang`, Arabic `dir="rtl"` |
 
 - [x] Accessible name/role documented for each state variation. Visual and size variants retain native roles; no toggle or pressed state is implied. Disabled state is native `disabled`, not `aria-disabled`.

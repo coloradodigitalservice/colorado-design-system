@@ -98,6 +98,10 @@
     flex-shrink: 0;
   }
 
+  .cods-button:focus:not(:focus-visible) {
+    outline: none;
+  }
+
   .cods-button:focus-visible {
     outline: var(--cods-focus-ring-width) solid
       var(--cods-color-bg-action-focus);
