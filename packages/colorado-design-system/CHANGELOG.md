@@ -1,5 +1,65 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.7
+
+### Patch Changes
+
+- 11da4d5: Expand the Typography documentation with writing guidance, responsive type specimens, and in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.7
+
+## 0.3.6
+
+### Patch Changes
+
+- d679e39: Add “On this page” navigation to the Logos foundation page and clarify when a linked logo can use empty alternative text.
+- @coloradodigitalservice/colorado-design-tokens@0.3.6
+
+## 0.3.5
+
+### Patch Changes
+
+- 87284a8: Add “On this page” navigation to the Icons foundation page, including a link to the live examples. Keep the existing usage guidance and direct readers to Phosphor for the full icon catalog.
+- @coloradodigitalservice/colorado-design-tokens@0.3.5
+
+## 0.3.4
+
+### Patch Changes
+
+- 0a7e3a6: Add a Color foundation page with labeled palette swatches, verified text and non-text contrast examples, and in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.4
+
+## 0.3.3
+
+### Patch Changes
+
+- baefce8: Add the Grids & Spacing foundation page with USWDS guidance, spacing token examples, copyable grid markup, and right-side in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.3
+
+## 0.3.2
+
+### Patch Changes
+
+- 628ab3f: Add the Focus States foundation page with keyboard-operable CoDS examples and in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.2
+
+## 0.3.1
+
+### Patch Changes
+
+- 6516368: Add the Elevation foundation page with token-backed examples, recommended uses, accessibility guidance, and responsive in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.1
+
+## 0.3.0
+
+### Minor Changes
+
+- 9d33a69: Mark the Phase 3 development milestone. Add Radius foundation documentation with labeled token examples, usage guidance, CSS and Figma instructions, and responsive in-page navigation.
+
+### Patch Changes
+
+- Updated dependencies [9d33a69]
+  - @coloradodigitalservice/colorado-design-tokens@0.3.0
+
 ## 0.2.34
 
 ### Patch Changes
