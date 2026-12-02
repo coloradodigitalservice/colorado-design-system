@@ -69,7 +69,7 @@ test('About page assembles the planned content and principles', async ({
       'Github repository',
       'https://github.com/coloradodigitalservice/colorado-design-system/tree/main',
     ],
-  ]) {
+  ] as const) {
     await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute(
       'href',
       href,
