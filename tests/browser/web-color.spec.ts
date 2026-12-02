@@ -12,12 +12,26 @@ test('Color page shows the shipped palette and semantic colors', async ({
   await expect(
     main.getByRole('heading', { name: 'Color', level: 1 }),
   ).toBeVisible();
-  for (const name of [
-    'Core color ramps',
-    'Semantic tokens',
-    'Contrast and accessibility',
-  ])
-    await expect(main.getByRole('heading', { name, level: 2 })).toBeVisible();
+  const sections = [
+    ['Contrast and accessibility', 'contrast-and-accessibility'],
+    ['Core color ramps', 'core-color-ramps'],
+    ['Semantic tokens', 'semantic-tokens'],
+  ] as const;
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  await expect(toc.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  const tocBox = (await toc.boundingBox())!;
+  const mainBox = (await main.boundingBox())!;
+  expect(tocBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width);
+  for (const [name, id] of sections) {
+    const link = toc.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(main.locator(`section#${id} > h2`)).toHaveText(name);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await expect(link).toHaveAttribute('aria-current', 'location');
+  }
   await expect(
     page
       .getByRole('navigation', { name: 'Documentation' })
@@ -35,24 +49,20 @@ test('Color page shows the shipped palette and semantic colors', async ({
     const region = main.getByRole('region', {
       name: `Colorado ${group} colors`,
     });
-    const names = Object.keys(tokens)
-      .filter(
-        (name) =>
-          name.startsWith(`color-co-${group}-`) && !name.includes('alpha'),
-      )
-      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    const names = Object.keys(tokens).filter(
+      (name) =>
+        name.startsWith(`color-co-${group}-`) && !name.includes('alpha'),
+    );
     if (group === 'gray') names.unshift('color-white');
-    if (group === 'blue')
-      expect(names.slice(0, 4)).toEqual(
-        [5, 10, 20, 30].map((shade) => `color-co-blue-${shade}`),
-      );
     const rows = region.locator('li');
     await expect(rows).toHaveCount(names.length);
-    for (const [index, name] of names.entries()) {
-      await expect(rows.nth(index)).toContainText(`--cods-${name}`);
-      await expect(rows.nth(index)).toContainText(tokens[name]!);
-      const rendered = await rows
-        .nth(index)
+    const displayedNames = await rows.locator('code').allTextContents();
+    for (const name of names) {
+      const index = displayedNames.indexOf(`--cods-${name}`);
+      expect(index).toBeGreaterThanOrEqual(0);
+      const row = rows.nth(index);
+      await expect(row).toContainText(tokens[name]!);
+      const rendered = await row
         .locator('.color-swatch')
         .evaluate((el) => getComputedStyle(el).backgroundColor);
       const expected = tokens[name]!.match(/[\da-f]{2}/gi)!.map((part) =>
@@ -60,6 +70,17 @@ test('Color page shows the shipped palette and semantic colors', async ({
       );
       expect(rendered).toBe(`rgb(${expected.join(', ')})`);
     }
+    if (group === 'blue')
+      expect(displayedNames.slice(0, 4)).toEqual(
+        [5, 10, 20, 30].map((shade) => `--cods-color-co-blue-${shade}`),
+      );
+    const expectedSixtyVariants = [
+      `--cods-color-co-${group}-60v`,
+      `--cods-color-co-${group}-60-brand`,
+    ].filter((name) => tokens[name.replace(/^--cods-/, '')] !== undefined);
+    expect(
+      displayedNames.filter((name) => expectedSixtyVariants.includes(name)),
+    ).toEqual(expectedSixtyVariants);
   }
   const white = main
     .getByRole('region', { name: 'Colorado gray colors' })
@@ -99,6 +120,7 @@ test('Color page shows the shipped palette and semantic colors', async ({
   }
   await expectAccessible(page, testInfo, 'main');
   await page.setViewportSize({ width: 320, height: 800 });
+  await expect(toc).toBeHidden();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);

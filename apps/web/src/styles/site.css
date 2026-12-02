@@ -73,6 +73,10 @@ a:where(:not(.cods-link, .cods-breadcrumbs__link)):focus-visible {
   cursor: pointer;
 }
 
+.cods-docs-sidebar--desktop {
+  display: none;
+}
+
 main {
   min-width: 0;
 }
@@ -115,6 +119,14 @@ main h1 {
 @media (width >= 48rem) {
   .cods-docs-grid {
     grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  }
+
+  .cods-docs-sidebar--mobile {
+    display: none;
+  }
+
+  .cods-docs-sidebar--desktop {
+    display: block;
   }
 
   .cods-docs-nav-browse {

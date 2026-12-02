@@ -11,6 +11,17 @@ const spaces = [
   '3xl',
   '4xl',
 ] as const;
+const gridExample = `<ol class="grid-row grid-gap-2 tablet:grid-gap-4 usa-list--unstyled" aria-label="Responsive grid example">
+  <li class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4">
+    <div class="padding-2 margin-bottom-2 border-solid border-width-1px">First item</div>
+  </li>
+  <li class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4">
+    <div class="padding-2 margin-bottom-2 border-solid border-width-1px">Second item</div>
+  </li>
+  <li class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4">
+    <div class="padding-2 margin-bottom-2 border-solid border-width-1px">Third item</div>
+  </li>
+</ol>`;
 ---
 
 <h3>Spacing tokens</h3>
@@ -27,16 +38,15 @@ const spaces = [
   ))}
 </ul>
 <h3>Responsive grid</h3>
-<ol
-  class="grid-row grid-gap-2 tablet:grid-gap-4 grid-example"
-  aria-label="Responsive grid example"
->
-  {['First item', 'Second item', 'Third item'].map((item) => (
-    <li class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4">
-      <div class="grid-example-item">{item}</div>
-    </li>
-  ))}
-</ol>
+<Fragment set:html={gridExample} />
+<details class="cods-docs-example-source">
+  <summary>View and copy grid HTML</summary>
+  <pre
+    tabindex="0"
+    role="region"
+    aria-label="Responsive grid HTML"
+  ><code>{gridExample}</code></pre>
+</details>
 
 <style>
   .spacing-examples {
@@ -54,14 +64,5 @@ const spaces = [
     display: inline-block;
     block-size: var(--cods-space-xs);
     background: var(--cods-color-bg-action-primary);
-  }
-  .grid-example {
-    padding: 0;
-    list-style: none;
-  }
-  .grid-example-item {
-    margin-block-end: var(--cods-space-md);
-    padding: var(--cods-space-md);
-    border: 1px solid currentColor;
   }
 </style>

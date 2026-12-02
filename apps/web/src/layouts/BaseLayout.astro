@@ -9,16 +9,10 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description: string;
-  showPageSections?: boolean;
   headings?: { depth: number; slug: string; text: string }[];
 }
 
-const {
-  title,
-  description,
-  headings = [],
-  showPageSections = false,
-} = Astro.props;
+const { title, description, headings = [] } = Astro.props;
 const docs = (await getCollection('docs')).sort(
   (a, b) =>
     a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
@@ -40,7 +34,19 @@ const sectionDocs = section
       .sort((a, b) => a.data.navLabel.localeCompare(b.data.navLabel))
   : docs;
 const inPageHeadings =
-  section === 'component' || showPageSections ? headings : [];
+  section === 'component' ||
+  [
+    'color',
+    'elevation',
+    'focus-states',
+    'grids-spacing',
+    'icon',
+    'logos',
+    'radius',
+    'typography',
+  ].includes(currentId)
+    ? headings
+    : [];
 ---
 
 <!doctype html>
@@ -64,43 +70,51 @@ const inPageHeadings =
       ]}
     >
       <nav class="cods-docs-nav" aria-label="Documentation">
-        <details open data-cods-docs-sidebar>
-          <summary class="cods-docs-nav-title">
-            <span class="cods-docs-nav-browse">Browse </span>
-            <span>
-              {section === 'foundation'
-                ? 'Foundations'
-                : section === 'component'
-                  ? 'Components'
-                  : 'Documentation'}
-            </span>
-          </summary>
-          <ul class="usa-sidenav">
-            {!section && (
-              <li>
-                <a
-                  href={baseUrl}
-                  aria-current={pathname === '/' ? 'page' : undefined}
-                >
-                  Overview
-                </a>
-              </li>
-            )}
-            {sectionDocs.map((entry) => (
-              <li class="usa-sidenav__item">
-                <a
-                  href={`${baseUrl}${entry.id}/`}
-                  class:list={[{ 'usa-current': pathname === `/${entry.id}/` }]}
-                  aria-current={
-                    pathname === `/${entry.id}/` ? 'page' : undefined
-                  }
-                >
-                  {entry.data.navLabel}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
+        {['mobile', 'desktop'].map((viewport) => (
+          <details
+            class={`cods-docs-sidebar--${viewport}`}
+            open={viewport === 'desktop'}
+            data-cods-docs-sidebar
+          >
+            <summary class="cods-docs-nav-title">
+              <span class="cods-docs-nav-browse">Browse </span>
+              <span>
+                {section === 'foundation'
+                  ? 'Foundations'
+                  : section === 'component'
+                    ? 'Components'
+                    : 'Documentation'}
+              </span>
+            </summary>
+            <ul class="usa-sidenav">
+              {!section && (
+                <li>
+                  <a
+                    href={baseUrl}
+                    aria-current={pathname === '/' ? 'page' : undefined}
+                  >
+                    Overview
+                  </a>
+                </li>
+              )}
+              {sectionDocs.map((entry) => (
+                <li class="usa-sidenav__item">
+                  <a
+                    href={`${baseUrl}${entry.id}/`}
+                    class:list={[
+                      { 'usa-current': pathname === `/${entry.id}/` },
+                    ]}
+                    aria-current={
+                      pathname === `/${entry.id}/` ? 'page' : undefined
+                    }
+                  >
+                    {entry.data.navLabel}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
       </nav>
       {inPageHeadings.length >= 2 && (
         <nav
@@ -135,17 +149,6 @@ const inPageHeadings =
 
 <script>
   import { initInPageNavigation } from '@coloradodigitalservice/colorado-design-system';
-  const sidebar = document.querySelector<HTMLDetailsElement>(
-    '[data-cods-docs-sidebar]',
-  );
-  const desktop = window.matchMedia('(min-width: 48rem)');
-  if (sidebar) {
-    const setSidebar = () => {
-      sidebar.open = desktop.matches;
-    };
-    setSidebar();
-    desktop.addEventListener('change', setSidebar);
-  }
   const navigation = document.querySelector<HTMLElement>('.cods-docs-toc');
   if (navigation) {
     for (const link of navigation.querySelectorAll<HTMLAnchorElement>(
