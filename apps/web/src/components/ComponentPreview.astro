@@ -14,16 +14,22 @@ interface Example {
 interface Props {
   displayName: string;
   spriteUrl?: string;
+  cardImageUrl?: string;
   examples: Example[];
   variants: { state: string; label: string }[];
 }
 
-const { displayName, examples, variants, spriteUrl } = Astro.props;
+const { displayName, examples, variants, spriteUrl, cardImageUrl } =
+  Astro.props;
 
 const items = variants.map(({ state, label }) => {
   const example = examples.find((candidate) => candidate.state === state);
   if (!example) throw new Error(`Missing ${displayName} example: ${state}`);
-  return { state, label, markup: componentMarkup(example.code, spriteUrl) };
+  return {
+    state,
+    label,
+    markup: componentMarkup(example.code, spriteUrl, cardImageUrl),
+  };
 });
 const code = previewCode(items);
 ---
@@ -34,6 +40,7 @@ const code = previewCode(items);
   aria-labelledby="component-preview-heading"
   data-cods-docs-preview
   data-cods-docs-preview-sprite={spriteUrl}
+  data-cods-docs-preview-card-image={cardImageUrl}
 >
   <h2 id="component-preview-heading">Component preview</h2>
   {items.map(({ state, label, markup }) => (
