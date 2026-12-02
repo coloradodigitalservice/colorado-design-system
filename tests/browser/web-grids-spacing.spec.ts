@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { routeBuiltFiles } from './built-files.js';
 import { test, expect, expectAccessible } from './fixtures.js';
 const tokens = JSON.parse(
   readFileSync('packages/colorado-design-tokens/generated/tokens.json', 'utf8'),
@@ -12,10 +13,33 @@ test('Grids and Spacing documents shipped tokens and reflows in order', async ({
   await expect(
     main.getByRole('heading', { name: 'Grids & Spacing', level: 1 }),
   ).toBeVisible();
-  for (const heading of ['Spacing scale', 'Responsive grids', 'Examples'])
+  await expect(page.locator('a[href*="figma.com"]')).toHaveCount(0);
+  const sections = [
+    ['Spacing scale', 'spacing-scale'],
+    ['Responsive grids', 'responsive-grids'],
+    ['Examples', 'examples'],
+  ] as const;
+  for (const [heading] of sections)
     await expect(
       main.getByRole('heading', { name: heading, level: 2 }),
     ).toBeVisible();
+  const toc = page.locator('.cods-docs-toc');
+  await expect(toc).toBeVisible();
+  await expect(toc.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  const mainBox = (await main.boundingBox())!;
+  const tocBox = (await toc.boundingBox())!;
+  expect(tocBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width);
+  for (const [name, id] of sections) {
+    const link = toc.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await expect(
+      main.getByRole('heading', { name, level: 2 }),
+    ).toBeInViewport();
+  }
   await expect(
     page
       .getByRole('navigation', { name: 'Documentation' })
@@ -39,6 +63,22 @@ test('Grids and Spacing documents shipped tokens and reflows in order', async ({
     .getByRole('list', { name: 'Responsive grid example' })
     .locator('li');
   await expect(items).toHaveText(['First item', 'Second item', 'Third item']);
+  await main.getByText('View and copy grid HTML').click();
+  const exampleCode = main
+    .getByRole('region', { name: 'Responsive grid HTML' })
+    .locator('code');
+  await expect(exampleCode).toBeVisible();
+  const markupMatches = await main
+    .getByRole('list', { name: 'Responsive grid example' })
+    .evaluate(
+      (element, markup) => {
+        const template = document.createElement('template');
+        template.innerHTML = markup;
+        return element.isEqualNode(template.content.firstElementChild);
+      },
+      await exampleCode.innerText(),
+    );
+  expect(markupMatches).toBe(true);
   await expectAccessible(page, testInfo, 'main');
   for (const [width, columns] of [
     [320, 1],
@@ -51,6 +91,8 @@ test('Grids and Spacing documents shipped tokens and reflows in order', async ({
     [1280, 3],
   ] as const) {
     await page.setViewportSize({ width, height: 800 });
+    if (width < 640) await expect(toc).toBeHidden();
+    else await expect(toc).toBeVisible();
     const halfGutter = width < 640 ? '8px' : '16px';
     await expect(items.first()).toHaveCSS('padding-left', halfGutter);
     await expect(items.first()).toHaveCSS('padding-right', halfGutter);
@@ -75,5 +117,26 @@ test('Grids and Spacing documents shipped tokens and reflows in order', async ({
             position.x > positions[i - 1]!.x),
       ),
     ).toBe(true);
+  }
+});
+
+test('Grids and Spacing section links work without JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 1280, height: 800 },
+  });
+  try {
+    const page = await context.newPage();
+    if (process.env.CODS_BUILT_FILES === '1')
+      await routeBuiltFiles(page, 'web');
+    await page.goto('http://127.0.0.1:4321/grids-spacing/');
+    const toc = page.getByRole('navigation', { name: 'Page sections' });
+    await toc.getByRole('link', { name: 'Responsive grids' }).click();
+    await expect(page).toHaveURL(/#responsive-grids$/);
+    await expect(page.locator('h2#responsive-grids')).toBeInViewport();
+  } finally {
+    await context.close();
   }
 });
