@@ -22,9 +22,11 @@ test('Button documents the supported examples with accessible names and rendered
   await expect(
     page.locator(state('icon-only')).getByRole('button'),
   ).toHaveAccessibleName('Add application');
-  await expect(
-    page.locator(state('primary-medium-icon-both')).getByRole('button'),
-  ).toHaveAccessibleName('Upload');
+  const upload = page
+    .locator(state('primary-medium-icon-start'))
+    .getByRole('button');
+  await expect(upload).toHaveAccessibleName('Upload');
+  await expect(upload.locator('svg')).toHaveCount(1);
   await expect(page.locator(state('link')).getByRole('link')).toHaveAttribute(
     'href',
     /(?:^|\/)getting-started\/$/,
