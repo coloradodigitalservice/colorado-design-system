@@ -51,9 +51,13 @@ function checkPage(component, slug, page) {
     // Hardened pages show a curated preview instead of every fixture state.
     // Each previewed state must match its canonical fixture exactly, and the
     // code block must be exactly the markup that renders the preview.
-    const spriteUrl = dom.window.document
-      .querySelector('[data-cods-docs-preview]')
-      ?.getAttribute('data-cods-docs-preview-sprite');
+    const preview = dom.window.document.querySelector(
+      '[data-cods-docs-preview]',
+    );
+    const spriteUrl = preview?.getAttribute('data-cods-docs-preview-sprite');
+    const cardImageUrl = preview?.getAttribute(
+      'data-cods-docs-preview-card-image',
+    );
     const items = [];
     for (const figure of dom.window.document.querySelectorAll(
       '[data-cods-docs-preview-state]',
@@ -66,7 +70,11 @@ function checkPage(component, slug, page) {
         failures.push(`${slug}/${state}: unknown preview state`);
         continue;
       }
-      const markup = componentMarkup(example.code, spriteUrl ?? undefined);
+      const markup = componentMarkup(
+        example.code,
+        spriteUrl ?? undefined,
+        cardImageUrl ?? undefined,
+      );
       const template = dom.window.document.createElement('template');
       template.innerHTML = markup;
       const rendered = figure.cloneNode(true);

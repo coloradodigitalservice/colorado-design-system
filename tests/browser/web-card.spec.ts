@@ -58,7 +58,9 @@ for (const card of pages)
       'Specifications',
     ]);
     expect(
-      await main.locator('.cods-docs-content > h3').allTextContents(),
+      await main
+        .locator('.cods-docs-content h3:not([data-cods-docs-preview] h3)')
+        .allTextContents(),
     ).toEqual(card.subheadings);
     expect(
       await page
@@ -150,6 +152,32 @@ test('card links and responsive grid work on the documentation page', async ({
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
+});
+
+test('Default Card photo loads and fills the desktop and mobile media layouts', async ({
+  page,
+}) => {
+  await page.goto('/card-default/');
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const state of ['with-media', 'flag', 'media-only']) {
+      const image = page.locator(`${preview(state)} img`);
+      const metrics = await image.evaluate(
+        async (element: HTMLImageElement) => {
+          await element.decode();
+          const { width, height } = element.getBoundingClientRect();
+          return { width, height, naturalWidth: element.naturalWidth };
+        },
+      );
+      expect(metrics.naturalWidth).toBe(1183);
+      expect(metrics.width).toBeGreaterThan(0);
+      expect(metrics.height).toBeGreaterThan(0);
+      await expect(image).toHaveCSS('object-fit', 'cover');
+      if (state !== 'flag' || width === 375) {
+        expect(metrics.width / metrics.height).toBeCloseTo(16 / 9, 2);
+      }
+    }
+  }
 });
 
 test('with-media card content and image stay in place on hover', async ({
