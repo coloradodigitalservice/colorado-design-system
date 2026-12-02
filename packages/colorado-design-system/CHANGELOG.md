@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.3
+
+### Patch Changes
+
+- baefce8: Add the Grids & Spacing foundation page with USWDS guidance, spacing token examples, copyable grid markup, and right-side in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.3
+
 ## 0.3.2
 
 ### Patch Changes
