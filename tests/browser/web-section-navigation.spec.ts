@@ -14,8 +14,10 @@ test('foundation and component pages show their own navigation and section links
   ).toHaveAttribute('aria-current', 'page');
   await expect(sidebar.getByRole('link', { name: 'Accordion' })).toHaveCount(0);
   await expect(
-    page.getByRole('navigation', { name: 'Page sections' }),
-  ).toHaveCount(0);
+    page.getByRole('navigation', { name: 'Page sections' }).getByRole('link', {
+      name: 'Type specimens',
+    }),
+  ).toHaveAttribute('href', '#type-specimens');
 
   await page.goto('/accordion/');
   await expect(

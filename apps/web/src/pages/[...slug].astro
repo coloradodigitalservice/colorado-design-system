@@ -36,6 +36,7 @@ import InPageNavigationExamples from '../components/InPageNavigationExamples.ast
 import LogoExample from '../components/LogoExample.astro';
 import RadiusExamples from '../components/RadiusExamples.astro';
 import ToastExamples from '../components/ToastExamples.astro';
+import TypographySpecimens from '../components/TypographySpecimens.astro';
 import ColorExamples from '../components/ColorExamples.astro';
 import GridSpacingExamples from '../components/GridSpacingExamples.astro';
 
@@ -198,6 +199,7 @@ if (entry.id === 'icon') {
       </>
     )}
     <Content />
+    {entry.id === 'typography' && <TypographySpecimens />}
     {entry.id === 'color' && <ColorExamples />}
     {entry.id === 'grids-spacing' && <GridSpacingExamples />}
     {entry.id === 'focus-states' && (

@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.7
+
+### Patch Changes
+
+- 11da4d5: Expand the Typography documentation with writing guidance, responsive type specimens, and in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.7
+
 ## 0.3.6
 
 ### Patch Changes
