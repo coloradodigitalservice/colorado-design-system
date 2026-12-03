@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.9
+
+### Patch Changes
+
+- Updated dependencies
+  - @coloradodigitalservice/colorado-design-tokens@0.3.9
+
 ## 0.3.8
 
 ### Patch Changes
