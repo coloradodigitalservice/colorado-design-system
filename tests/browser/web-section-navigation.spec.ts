@@ -3,20 +3,21 @@ import { test, expect, expectAccessible } from './fixtures.js';
 test('foundation and component pages show their own navigation and section links', async ({
   page,
 }, testInfo) => {
-  await page.goto('/logos/');
+  await page.goto('/typography/');
   const sidebar = page.getByRole('navigation', { name: 'Documentation' });
   const sidebarMenu = sidebar.locator('details:visible');
   await expect(
     sidebarMenu.getByText('Foundations', { exact: true }),
   ).toBeVisible();
-  await expect(sidebar.getByRole('link', { name: 'Logos' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
+  await expect(
+    sidebar.getByRole('link', { name: 'Typography' }),
+  ).toHaveAttribute('aria-current', 'page');
   await expect(sidebar.getByRole('link', { name: 'Accordion' })).toHaveCount(0);
   await expect(
-    page.getByRole('navigation', { name: 'Page sections' }),
-  ).toHaveCount(0);
+    page.getByRole('navigation', { name: 'Page sections' }).getByRole('link', {
+      name: 'Type specimens',
+    }),
+  ).toHaveAttribute('href', '#type-specimens');
 
   await page.goto('/accordion/');
   await expect(
@@ -26,7 +27,9 @@ test('foundation and component pages show their own navigation and section links
     sidebar.getByRole('link', { name: 'Accordion' }),
   ).toHaveAttribute('aria-current', 'page');
   await expectAccessible(page, testInfo, '.cods-docs-nav');
-  await expect(sidebar.getByRole('link', { name: 'Logos' })).toHaveCount(0);
+  await expect(sidebar.getByRole('link', { name: 'Typography' })).toHaveCount(
+    0,
+  );
   const toc = page.getByRole('navigation', { name: 'Page sections' });
   const sections = [
     ['Component preview', 'component-preview'],
@@ -62,7 +65,7 @@ test('foundation and component pages show their own navigation and section links
   ).toBeLessThanOrEqual(320);
 });
 
-test('page sections are hidden on phones and precede the article on tablets', async ({
+test('page sections move from hidden on phones to above the article on tablets to its right on desktop', async ({
   page,
 }) => {
   await page.goto('/accordion/');
@@ -79,6 +82,18 @@ test('page sections are hidden on phones and precede the article on tablets', as
       articleBox.y,
     );
   }
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto('/color/');
+  await expect(toc).toBeVisible();
+  const tocBox = (await toc.boundingBox())!;
+  const articleBox = (await article.boundingBox())!;
+  const sidebarBox = (await page
+    .getByRole('navigation', { name: 'Documentation' })
+    .boundingBox())!;
+  expect(sidebarBox.x + sidebarBox.width).toBeLessThan(articleBox.x);
+  expect(articleBox.x + articleBox.width).toBeLessThan(tocBox.x);
+  expect(tocBox.y).toBeLessThan(articleBox.y + articleBox.height);
+  expect(tocBox.y + tocBox.height).toBeGreaterThan(articleBox.y);
 });
 
 test('desktop sidebar and in-page links work without JavaScript', async ({
@@ -135,18 +150,17 @@ test('mobile sidebar does not shift the article when scripts load', async ({
       ].every((link) => link.sheet),
     );
     const sidebar = page.getByRole('navigation', { name: 'Documentation' });
+    const article = page.getByRole('article');
     await expect(sidebar.locator('details:visible')).not.toHaveAttribute(
       'open',
       '',
     );
     const before =
-      (await page.locator('main').boundingBox())!.y -
-      (await sidebar.boundingBox())!.y;
+      (await article.boundingBox())!.y - (await sidebar.boundingBox())!.y;
     releaseScripts();
     await page.waitForLoadState('load');
     const after =
-      (await page.locator('main').boundingBox())!.y -
-      (await sidebar.boundingBox())!.y;
+      (await article.boundingBox())!.y - (await sidebar.boundingBox())!.y;
     expect(Math.abs(after - before)).toBeLessThan(1);
   } finally {
     releaseScripts();

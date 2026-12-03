@@ -18,9 +18,9 @@ test('Focus States page demonstrates focus across different controls', async ({
   await expect(toc.getByRole('link')).toHaveText(
     sections.map(([name]) => name),
   );
-  const mainBox = (await main.boundingBox())!;
+  const articleBox = (await main.getByRole('article').boundingBox())!;
   const tocBox = (await toc.boundingBox())!;
-  expect(tocBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width);
+  expect(tocBox.x).toBeGreaterThanOrEqual(articleBox.x + articleBox.width);
   await expect(
     toc.getByRole('link', { name: 'When to use it' }),
   ).toHaveAttribute('aria-current', 'location');

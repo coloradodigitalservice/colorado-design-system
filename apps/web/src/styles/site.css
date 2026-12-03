@@ -85,6 +85,10 @@ main h1 {
   margin-block-start: 0;
 }
 
+.cods-docs-page-content {
+  min-width: 0;
+}
+
 .cods-docs-content {
   max-width: 100%;
 }
@@ -147,7 +151,7 @@ main h1 {
     grid-area: 1 / 2;
   }
 
-  .cods-docs-grid--with-toc > .cods-docs-main {
+  .cods-docs-grid--with-toc > .cods-docs-page-content {
     grid-area: 2 / 2;
   }
 }
@@ -161,7 +165,7 @@ main h1 {
     align-items: start;
   }
 
-  .cods-docs-grid--with-toc > .cods-docs-main {
+  .cods-docs-grid--with-toc > .cods-docs-page-content {
     grid-area: 1 / 2;
   }
 
