@@ -11,6 +11,9 @@ test('Home page assembles the planned sections and live site image cards', async
       level: 1,
     }),
   ).toBeVisible();
+  await expect(
+    main.getByRole('navigation', { name: 'Breadcrumb' }),
+  ).toHaveCount(0);
   await expect(main.locator('.cods-hero__intro')).toContainText(
     'The Colorado Design System is an ecosystem of tools',
   );
