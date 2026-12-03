@@ -1,37 +1,150 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import revenueScreenshot from '../assets/site-showcase/revenue.webp';
+import taxScreenshot from '../assets/site-showcase/tax.webp';
+import dmvScreenshot from '../assets/site-showcase/dmv.webp';
+const gettingStartedUrl = `${import.meta.env.BASE_URL}getting-started/`;
+const figmaKitUrl =
+  'https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System';
+const highlights = [
+  {
+    title: 'Colorado Department of Revenue',
+    href: 'https://cdor.colorado.gov/',
+    screenshot: revenueScreenshot,
+  },
+  {
+    title: 'Colorado Tax Division',
+    href: 'https://tax.colorado.gov/',
+    screenshot: taxScreenshot,
+  },
+  {
+    title: 'Colorado DMV',
+    href: 'https://dmv.colorado.gov/',
+    screenshot: dmvScreenshot,
+  },
+];
 ---
 
 <BaseLayout
-  title="Colorado Design System"
-  description="Documentation for the Colorado Design System."
+  landing
+  title="Home"
+  description="The Colorado Design System helps agencies build consistent digital services."
 >
-  <p>
-    Guidance and examples for building consistent, accessible Colorado digital
-    services.
-  </p>
-  <p>
-    <a href={`${import.meta.env.BASE_URL}getting-started/`}>
-      Explore the getting started page.
-    </a>
-  </p>
-  <h2 id="components">Components</h2>
-  <ul>
-    <li>
-      <a href={`${import.meta.env.BASE_URL}accordion/`}>Accordion</a>: related
-      collapsible sections.
-    </li>
-    <li>
-      <a href={`${import.meta.env.BASE_URL}site-alert/`}>Site Alert</a>: a
-      static sitewide notice.
-    </li>
-    <li>
-      <a href={`${import.meta.env.BASE_URL}footer/`}>Footer</a>: full or compact
-      site navigation.
-    </li>
-    <li>
-      <a href={`${import.meta.env.BASE_URL}icon/`}>Icon</a>: Phosphor Regular
-      icons and usage guidance.
-    </li>
-  </ul>
+  <div class="cods-hero">
+    <div class="cods-hero__content">
+      <h1 class="cods-hero__heading">Colorado Design System</h1>
+      <p class="cods-hero__intro">
+        The Colorado Design System is an ecosystem of tools that empower state
+        agencies to build simple, accessible, and consistent digital services
+        for all Coloradans.
+      </p>
+    </div>
+  </div>
+  <div class="cods-docs-container padding-y-4">
+    <p class="display-flex flex-wrap flex-align-center margin-top-0 padding-bottom-3">
+      <strong class="margin-right-2">Key resources:</strong>
+      <span class="display-flex flex-align-center">
+        <a
+          class="usa-link cods-link cods-link--standalone margin-right-2"
+          href={figmaKitUrl}
+        >
+          Figma Kit{' '}
+          <svg
+            class="cods-icon cods-icon--small"
+            aria-hidden="true"
+            focusable="false"
+            width="16"
+            height="16"
+            viewBox="0 0 256 256"
+          >
+            <use href={`${spriteUrl}#arrow-right`}></use>
+          </svg>
+        </a>
+        <a
+          class="usa-link cods-link cods-link--standalone"
+          href="https://github.com/coloradodigitalservice/colorado-design-system"
+        >
+          GitHub{' '}
+          <svg
+            class="cods-icon cods-icon--small"
+            aria-hidden="true"
+            focusable="false"
+            width="16"
+            height="16"
+            viewBox="0 0 256 256"
+          >
+            <use href={`${spriteUrl}#arrow-right`}></use>
+          </svg>
+        </a>
+      </span>
+    </p>
+    <hr class="cods-divider" />
+    <section class="padding-y-3" aria-labelledby="sites-built">
+      <h2
+        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-3"
+        id="sites-built"
+      >
+        Sites Built with Colorado Design System
+      </h2>
+      <ul class="usa-list--unstyled grid-row grid-gap-3">
+        {highlights.map(({ title, href, screenshot }) => (
+          <li class="usa-card cods-card margin-bottom-3 tablet:grid-col-6 desktop:grid-col-4">
+            <a
+              class="usa-card__container cods-card__container cods-card__link"
+              href={href}
+            >
+              <div class="usa-card__header cods-card__header">
+                <h3 class="usa-card__heading cods-card__heading">{title}</h3>
+              </div>
+              <div class="usa-card__media cods-card__media">
+                <div class="usa-card__img cods-card__image">
+                  <img
+                    src={screenshot.src}
+                    width={screenshot.width}
+                    height={screenshot.height}
+                    loading="lazy"
+                    alt=""
+                  />
+                </div>
+              </div>
+              <div class="usa-card__body cods-card__body">
+                <p>Now Live</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <hr class="cods-divider" />
+    <section class="padding-top-3" aria-labelledby="getting-started">
+      <h2
+        class="font-heading-xl desktop:font-heading-2xl margin-top-0 margin-bottom-3"
+        id="getting-started"
+      >
+        Getting Started
+      </h2>
+      <div class="grid-row grid-gap">
+        <div class="tablet:grid-col-6">
+          <h3 class="font-heading-lg desktop:font-heading-xl margin-top-0 margin-bottom-2">
+            For Developers
+          </h3>
+          <p>
+            Read the <a href={gettingStartedUrl}>Getting Started guide</a> to
+            install the development release, load the styles, and try your first
+            component.
+          </p>
+        </div>
+        <div class="tablet:grid-col-6">
+          <h3 class="font-heading-lg desktop:font-heading-xl margin-top-0 margin-bottom-2">
+            For Designers
+          </h3>
+          <p>
+            Open the <a href={figmaKitUrl}>Colorado Design System in Figma</a>
+            and start with the Get Started page.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
