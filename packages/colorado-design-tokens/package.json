@@ -1,6 +1,6 @@
 {
   "name": "@coloradodigitalservice/colorado-design-tokens",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "license": "MIT",
   "private": true,
   "repository": {
@@ -17,7 +17,7 @@
   "devDependencies": {
     "ajv": "8.20.0",
     "jsonc-parser": "3.3.1",
-    "style-dictionary": "5.7.0"
+    "style-dictionary": "5.8.0"
   },
   "type": "module",
   "files": [

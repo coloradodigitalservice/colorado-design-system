@@ -1,5 +1,11 @@
 # @coloradodigitalservice/colorado-design-tokens
 
+## 0.3.9
+
+### Patch Changes
+
+- Update the development toolchain, including the token build dependencies.
+
 ## 0.3.8
 
 No changes in this release.

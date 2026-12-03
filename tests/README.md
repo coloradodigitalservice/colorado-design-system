@@ -27,11 +27,14 @@ The install script provisions Chromium, Firefox, and WebKit. On Linux use
 system libraries (this may require sudo). Re-run installation after a Playwright
 upgrade. Local binaries live in Playwright's OS-specific cache outside the repo;
 repeat installations reuse the matching browser revisions.
+Keep the root `playwright-core` pin aligned with `@playwright/test` so Axe's
+Playwright peer dependency uses the same types as the test runner.
 
 `pnpm check` builds both sites before running browser tests. `pnpm test:browser`
 expects those builds to exist and starts/stops local static previews itself.
 It never targets a deployed environment. Ports 4321 and 6006 must be free; multi-page previews return real 404s for missing routes. Strict
-ports and disabled server reuse prevent accidentally testing a development server.
+ports and disabled server reuse prevent accidentally testing a development server. The two
+previews bypass Vite's project-wide process lock so they can serve their separate builds together.
 
 For a faster scoped run:
 
