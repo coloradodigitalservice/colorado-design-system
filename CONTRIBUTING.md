@@ -38,17 +38,17 @@ We encourage the use of [Conventional Commits](https://www.conventionalcommits.o
 
 Some important notes regarding the summary line:
 
-* Describe what was done; not the result
+- Describe what was done; not the result
 
-* Use the active voice
+- Use the active voice
 
-* Use the present tense
+- Use the present tense
 
-* Capitalize properly
+- Capitalize properly
 
-* Do not end in a period — this is a title/subject
+- Do not end in a period — this is a title/subject
 
-* Prefix the subject with its scope. See our [Pull Request Template](./.github/pull_request_template.md) for more examples.
+- Prefix the subject with its scope. See our [Pull Request Template](./.github/pull_request_template.md) for more examples.
 
 ## Documentation
 
