@@ -33,7 +33,7 @@ See the [Default Card design in Figma](https://www.figma.com/design/jQ3EiYqe3uEv
 - Never put links, buttons, or other interactive controls inside a whole-card link. Nested interactive elements are not accessible.
 - A whole-card link's accessible name is its content, so give it a meaningful title. A media-only card has no text, so give its link an `aria-label`. Each link inside a card must describe its own destination.
 - Choose the heading level that fits the surrounding page outline. The examples use `h3`, but it is not required.
-- Give an image alt text when it conveys information not already in the text. Use `alt=""` for a decorative image, including one that only repeats the linked title.
+- Put descriptive alt text in the image’s `alt` attribute when it adds information. The With Media example shows a description. Use `alt=""` for decorative images, like the Flag example.
 - The external indicator icon is hidden from assistive technology. Keep the visually hidden "(external site)" text so the link name announces it.
 - Hover borders are decorative. The visible focus outline is separate and doesn't depend on the border.
 

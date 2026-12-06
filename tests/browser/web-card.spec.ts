@@ -134,6 +134,14 @@ test('card links and responsive grid work on the documentation page', async ({
   const mediaCard = page.locator(`${preview('with-media')} .cods-card__link`);
   const heading = mediaCard.locator('.cods-card__header');
   const media = mediaCard.locator('.cods-card__media');
+  await expect(media.locator('img')).toHaveAttribute(
+    'alt',
+    'Colorado mountains reflected in a lake',
+  );
+  await expect(page.locator(`${preview('flag')} img`)).toHaveAttribute(
+    'alt',
+    '',
+  );
   expect(
     await heading.evaluate((el) =>
       el.nextElementSibling?.classList.contains('cods-card__media'),
