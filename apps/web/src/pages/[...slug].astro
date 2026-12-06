@@ -37,6 +37,9 @@ import InPageNavigationExamples from '../components/InPageNavigationExamples.ast
 import LogoExample from '../components/LogoExample.astro';
 import RadiusExamples from '../components/RadiusExamples.astro';
 import ToastExamples from '../components/ToastExamples.astro';
+import TypographySpecimens from '../components/TypographySpecimens.astro';
+import ColorExamples from '../components/ColorExamples.astro';
+import GridSpacingExamples from '../components/GridSpacingExamples.astro';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
@@ -56,6 +59,19 @@ if (entry.id === 'accordion') {
     { depth: 2, slug: 'component-status', text: 'Component status' },
   );
 }
+if (entry.id === 'color') {
+  sectionHeadings.push(
+    { depth: 2, slug: 'core-color-ramps', text: 'Core color ramps' },
+    { depth: 2, slug: 'semantic-tokens', text: 'Semantic tokens' },
+  );
+}
+if (entry.id === 'icon') {
+  sectionHeadings.push({
+    depth: 2,
+    slug: 'icon-examples',
+    text: 'Icon examples',
+  });
+}
 ---
 
 <BaseLayout
@@ -64,21 +80,18 @@ if (entry.id === 'accordion') {
   headings={sectionHeadings}
 >
   <article class="cods-docs-content">
-    <h1>{entry.data.title}</h1>
     {entry.id === 'logos' && <LogoExample />}
     {entry.id === 'site-alert' && (
       <>
         <p>
-          Site Alert communicates a sitewide service update or emergency. Its
-          maturity is <strong>experimental</strong> in the <code>0.x</code>{' '}
-          development series.
+          Site Alert maturity is <strong>experimental</strong> in the{' '}
+          <code>0.x</code> development series.
         </p>
         <SiteAlertExamples mode="default" />
       </>
     )}
     {entry.id === 'button' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <ButtonExamples />
         <ComponentStatus
           metadata={buttonMetadata}
@@ -89,7 +102,6 @@ if (entry.id === 'accordion') {
     )}
     {entry.id === 'accordion' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <AccordionExamples />
         <ComponentStatus
           metadata={accordionMetadata}
@@ -101,9 +113,8 @@ if (entry.id === 'accordion') {
     {entry.id === 'footer' && (
       <>
         <p>
-          Footer provides full and compact Colorado-themed site navigation. Its
-          maturity is <strong>experimental</strong> in the <code>0.x</code>{' '}
-          development series.
+          Footer maturity is <strong>experimental</strong> in the{' '}
+          <code>0.x</code> development series.
         </p>
         <FooterExamples />
       </>
@@ -111,9 +122,8 @@ if (entry.id === 'accordion') {
     {entry.id === 'header' && (
       <>
         <p>
-          Header identifies the site and provides its primary navigation. Its
-          maturity is <strong>experimental</strong> in the <code>0.x</code>{' '}
-          development series.
+          Header maturity is <strong>experimental</strong> in the{' '}
+          <code>0.x</code> development series.
         </p>
         <HeaderExamples />
       </>
@@ -133,7 +143,7 @@ if (entry.id === 'accordion') {
     {entry.id === 'input' && (
       <>
         {' '}
-        <h2>Examples</h2>
+        <h2 id="examples">Examples</h2>
         <InputExamples />
         <ComponentSummary component="input" figma={entry.data.figma} />
       </>
@@ -158,7 +168,6 @@ if (entry.id === 'accordion') {
     )}
     {entry.id === 'checkbox' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <CheckboxExamples />
         <ComponentStatus
           metadata={checkboxMetadata}
@@ -191,6 +200,9 @@ if (entry.id === 'accordion') {
       </>
     )}
     <Content />
+    {entry.id === 'typography' && <TypographySpecimens />}
+    {entry.id === 'color' && <ColorExamples />}
+    {entry.id === 'grids-spacing' && <GridSpacingExamples />}
     {entry.id === 'focus-states' && (
       <div class="cods-docs-focus-example">
         <button type="button" class="usa-button cods-button">
@@ -243,7 +255,12 @@ if (entry.id === 'accordion') {
     {entry.id === 'process-list' && <ProcessListExamples />}
     {entry.id === 'select' && <SelectExamples />}
     {entry.id === 'in-page-alert' && <InPageAlertExamples mode="remaining" />}
-    {entry.id === 'icon' && <IconExamples />}
+    {entry.id === 'icon' && (
+      <section id="icon-examples" aria-labelledby="icon-examples-heading">
+        <h2 id="icon-examples-heading">Icon examples</h2>
+        <IconExamples />
+      </section>
+    )}
     {entry.id === 'site-alert' && <SiteAlertExamples mode="remaining" />}
   </article>
 </BaseLayout>

@@ -1,5 +1,54 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.9
+
+### Patch Changes
+
+- Updated dependencies
+  - @coloradodigitalservice/colorado-design-tokens@0.3.9
+
+## 0.3.8
+
+### Patch Changes
+
+- aab0c77: Add a Components directory for browsing foundations and components, and add a shared Hero to documentation pages while keeping in-page navigation beside the article on desktop.
+- @coloradodigitalservice/colorado-design-tokens@0.3.8
+
+## 0.3.7
+
+### Patch Changes
+
+- 11da4d5: Expand the Typography documentation with writing guidance, responsive type specimens, and in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.7
+
+## 0.3.6
+
+### Patch Changes
+
+- d679e39: Add “On this page” navigation to the Logos foundation page and clarify when a linked logo can use empty alternative text.
+- @coloradodigitalservice/colorado-design-tokens@0.3.6
+
+## 0.3.5
+
+### Patch Changes
+
+- 87284a8: Add “On this page” navigation to the Icons foundation page, including a link to the live examples. Keep the existing usage guidance and direct readers to Phosphor for the full icon catalog.
+- @coloradodigitalservice/colorado-design-tokens@0.3.5
+
+## 0.3.4
+
+### Patch Changes
+
+- 0a7e3a6: Add a Color foundation page with labeled palette swatches, verified text and non-text contrast examples, and in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.4
+
+## 0.3.3
+
+### Patch Changes
+
+- baefce8: Add the Grids & Spacing foundation page with USWDS guidance, spacing token examples, copyable grid markup, and right-side in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.3
+
 ## 0.3.2
 
 ### Patch Changes
