@@ -100,12 +100,12 @@ for (const card of pages)
 test('the card pages link to each other', async ({ page }) => {
   await page.goto('/card-default/');
   await page
-    .locator('main')
+    .locator('#guidance')
     .getByRole('link', { name: 'Icon Card', exact: true })
     .click();
   await expect(page).toHaveURL(/\/card-icon\/$/);
   await page
-    .locator('main')
+    .locator('#guidance')
     .getByRole('link', { name: 'Default Card', exact: true })
     .click();
   await expect(page).toHaveURL(/\/card-default\/$/);
