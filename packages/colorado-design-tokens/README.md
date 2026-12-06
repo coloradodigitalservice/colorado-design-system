@@ -4,7 +4,7 @@ Reviewed DTCG files in Git are the release authority. The supplied State workboo
 
 ## Edit and generate
 
-Edit `src/*.tokens.json`, then run `pnpm tokens:validate`, `pnpm tokens:build`, and `pnpm check` from the repository root. Commit sources and all four generated files together. Never edit generated files directly. Style Dictionary is pinned to 5.5.5.
+Edit `src/*.tokens.json`, then run `pnpm tokens:validate`, `pnpm tokens:build`, and `pnpm check` from the repository root. Commit sources and all four generated files together. Never edit generated files directly. Style Dictionary is pinned to 5.8.0.
 
 `pnpm tokens:check` validates and regenerates into a temporary directory, comparing the entire file set and bytes with `generated/`. Missing, modified, and unexpected files fail. It is uncached in Turbo and runs before build in `pnpm check` and CI, so regeneration cannot conceal drift. Explicit `tokens:build` intentionally updates committed outputs. Turbo builds tokens before dependent packages and caches `generated/**`.
 

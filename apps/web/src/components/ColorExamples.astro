@@ -1,0 +1,122 @@
+---
+import tokens from '@coloradodigitalservice/colorado-design-tokens/tokens.json';
+const groups = [
+  'blue',
+  'plum',
+  'red',
+  'green',
+  'teal',
+  'yellow',
+  'gray',
+] as const;
+---
+
+<h2 id="core-color-ramps">Core color ramps</h2>
+<p>
+  The base palette groups related colors into blue, plum, red, green, teal,
+  yellow, and gray ramps. Each swatch is labeled with its shipped token and
+  value. A color's presence in the palette does not mean it is suitable for
+  every foreground and background combination.
+</p>
+{groups.map((group) => {
+  const colors = Object.entries(tokens)
+    .filter(
+      ([name]) =>
+        name.startsWith(`color-co-${group}-`) && !name.includes('alpha'),
+    )
+    .sort(([a], [b]) => {
+      const aShade = a.match(/-(\d+)(v|-brand)?$/);
+      const bShade = b.match(/-(\d+)(v|-brand)?$/);
+      if (!aShade || !bShade)
+        return a.localeCompare(b, 'en', { numeric: true });
+
+      const shadeDifference = Number(aShade[1]) - Number(bShade[1]);
+      if (shadeDifference !== 0) return shadeDifference;
+
+      const variantOrder = (variant: string | undefined) =>
+        variant === 'v' ? 1 : variant === '-brand' ? 2 : 0;
+      return (
+        variantOrder(aShade[2]) - variantOrder(bShade[2]) ||
+        a.localeCompare(b, 'en', { numeric: true })
+      );
+    });
+  if (group === 'gray') colors.unshift(['color-white', tokens['color-white']]);
+  return (
+    <section aria-label={`Colorado ${group} colors`}>
+      <h3>Colorado {group}</h3>
+      <ul class="color-list">
+        {colors.map(([name, value]) => (
+          <li>
+            <span
+              class="color-swatch"
+              style={`background-color: var(--cods-${name})`}
+              aria-hidden="true"
+            ></span>
+            <span>
+              <code>--cods-{name}</code>
+              <br />
+              {value}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+})}
+<h2 id="semantic-tokens">Semantic tokens</h2>
+<p>
+  Semantic tokens name a color's purpose, such as an action background or
+  default text. Prefer a role that matches its use instead of selecting a base
+  color solely by appearance. Existing components provide their own supported
+  colors and states.
+</p>
+<h3>Text contrast</h3>
+<p class="text-contrast">Primary action text</p>
+<p>
+  <code>--cods-color-text-action-primary</code> on{' '}
+  <code>--cods-color-bg-action-primary</code> (15.29:1).
+</p>
+
+<h3>Non-text contrast</h3>
+<div class="border-contrast" aria-hidden="true"></div>
+<p>
+  <code>--cods-color-border-form-default</code> against{' '}
+  <code>--cods-color-surface-form</code> (6.74:1).
+</p>
+
+<style>
+  .text-contrast {
+    color: var(--cods-color-text-action-primary);
+    background: var(--cods-color-bg-action-primary);
+    padding: var(--cods-space-sm);
+  }
+  .border-contrast {
+    background: var(--cods-color-surface-form);
+    border: 2px solid var(--cods-color-border-form-default);
+    inline-size: 5rem;
+    block-size: 2rem;
+  }
+  code {
+    overflow-wrap: anywhere;
+  }
+  .color-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--cods-space-sm);
+    padding: 0;
+    list-style: none;
+  }
+  .color-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--cods-space-sm);
+    overflow-wrap: anywhere;
+  }
+  .color-swatch {
+    display: block;
+    flex: none;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border: 1px solid currentColor;
+  }
+</style>
