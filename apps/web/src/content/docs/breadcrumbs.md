@@ -29,7 +29,7 @@ Use breadcrumbs on pages within a hierarchy to help people reach ancestor pages.
 - Mark the last item with `aria-current="page"` and leave it unlinked. The current page is not a tab stop.
 - Tab and Shift+Tab move through the ancestor links in order, and Enter follows a link.
 - Separators are decorative CSS and aren't announced by screen readers.
-- On narrow screens only the immediate parent is shown, labeled "Previous level: _parent name_". Keep the parent name in the link so it stays part of the accessible name, and translate "Previous level".
+- On narrow screens, the link shows “Previous level:” and points to the immediate parent. Keep the parent name in the link markup so the accessible name reads “Previous level: _parent name_”. Translate “Previous level” along with the other labels.
 - All links and the current page remain readable without CSS or JavaScript.
 
 ## Specifications
