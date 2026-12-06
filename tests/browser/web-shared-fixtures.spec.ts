@@ -30,9 +30,13 @@ for (const component of loadComponents()) {
             })),
           );
         expect(figures.length).toBeGreaterThan(0);
-        const spriteUrl = await page
-          .locator('[data-cods-docs-preview]')
-          .getAttribute('data-cods-docs-preview-sprite');
+        const preview = page.locator('[data-cods-docs-preview]');
+        const spriteUrl = await preview.getAttribute(
+          'data-cods-docs-preview-sprite',
+        );
+        const cardImageUrl = await preview.getAttribute(
+          'data-cods-docs-preview-card-image',
+        );
         const items = figures.map(({ state, label }) => {
           const example = component.examples.examples.find(
             (candidate) => candidate.state === state,
@@ -43,7 +47,11 @@ for (const component of loadComponents()) {
           ).toBeDefined();
           return {
             label,
-            markup: componentMarkup(example!.code, spriteUrl ?? undefined),
+            markup: componentMarkup(
+              example!.code,
+              spriteUrl ?? undefined,
+              cardImageUrl ?? undefined,
+            ),
           };
         });
         expect(await previewCodeBlock.textContent()).toBe(previewCode(items));
