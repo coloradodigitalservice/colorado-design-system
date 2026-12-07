@@ -1,5 +1,13 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.15
+
+### Patch Changes
+
+- Enable public npm publication of the development packages.
+- Updated dependencies
+  - @coloradodigitalservice/colorado-design-tokens@0.3.15
+
 ## 0.3.14
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @coloradodigitalservice/colorado-design-tokens
 
+## 0.3.15
+
+### Patch Changes
+
+- Enable public npm publication of the development packages.
+
 ## 0.3.14
 
 No changes in this release.

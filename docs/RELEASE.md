@@ -74,7 +74,20 @@ No npm token, signing key, or other secret is used by the workflow. Introducing 
 
 ## npm publication
 
-The `@coloradodigitalservice` npm scope is set up. The project's Senior Developer publishes to npm by hand until the client team takes over, using the verified tarballs from the GitHub release (`npm publish <file>.tgz`) and their own credentials, so no npm secret is stored in CI. Both packages are `private` until the first publication; removing `private` from them, and from the matching rule in `scripts/check-workspace.mjs`, is a deliberate change made at that time. Ownership of publishing moves to the client team by a recorded handoff.
+The project's Senior Developer publishes to the public `@coloradodigitalservice` scope by hand until the client team takes over. Use an npm account with permission to publish to that scope and complete npm's authentication prompts locally. No npm credential is stored in CI. Ownership of publishing moves to the client team by a recorded handoff.
+
+Download the approved GitHub release assets into a separate directory and verify `SHA256SUMS`. Check both tarball manifests for the expected name and version and confirm neither is private. The design-system tarball must depend on the exact tokens version being published. Publish tokens first and verify that version is visible before publishing the design system. Use the `dev` dist-tag for development releases, not `latest`:
+
+```sh
+version=0.3.15 # Replace with the approved release version.
+npm whoami --registry=https://registry.npmjs.org
+npm publish "./coloradodigitalservice-colorado-design-tokens-$version.tgz" --access public --tag dev --registry=https://registry.npmjs.org
+npm view "@coloradodigitalservice/colorado-design-tokens@$version" version --registry=https://registry.npmjs.org
+npm publish "./coloradodigitalservice-colorado-design-system-$version.tgz" --access public --tag dev --registry=https://registry.npmjs.org
+npm view "@coloradodigitalservice/colorado-design-system@$version" version dependencies --registry=https://registry.npmjs.org
+```
+
+To try a development release, install `@coloradodigitalservice/colorado-design-system@dev` or pin an exact version.
 
 ## Verify a release
 
