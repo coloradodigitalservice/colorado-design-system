@@ -9,6 +9,10 @@ test('combo box page follows the component page outline', async ({
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/combo-box/');
   const main = page.locator('main');
+  await expect(main.locator('.cods-hero h1')).toHaveText('Combo Box');
+  const heroDescription = await main.locator('.cods-hero__intro').innerText();
+  expect(heroDescription.trim()).not.toBe('');
+  await expect(main.locator('article')).not.toContainText(heroDescription);
   expect(await main.locator('h2').allTextContents()).toEqual([
     'Component preview',
     'Component code',
@@ -16,6 +20,23 @@ test('combo box page follows the component page outline', async ({
     'Guidance',
     'Specifications',
   ]);
+  const headingTargets = await main
+    .locator('h2')
+    .evaluateAll((headings) =>
+      headings.map((heading) => [
+        heading.textContent?.trim(),
+        `#${heading.closest('section')?.id || heading.id}`,
+      ]),
+    );
+  const navigationTargets = await page
+    .locator('.cods-docs-toc a')
+    .evaluateAll((links) =>
+      links.map((link) => [
+        link.textContent?.trim(),
+        link.getAttribute('href'),
+      ]),
+    );
+  expect(navigationTargets).toEqual(headingTargets);
   const subheadings = await main.locator('h3').allTextContents();
   for (const heading of [
     'When to use',
@@ -40,8 +61,8 @@ test('combo box page follows the component page outline', async ({
   );
 
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Combo Box maturity is experimental');
-  await expect(status).toContainText('Manual keyboard, screen-reader');
+  await expect(status).toContainText('Combo Box maturity is stable');
+  await expect(status).toContainText('Manual accessibility checks');
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Combo Box' }),
   ).toBeVisible();

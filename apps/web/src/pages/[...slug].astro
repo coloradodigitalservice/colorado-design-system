@@ -55,7 +55,13 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const sectionHeadings = headings.filter((heading) => heading.depth === 2);
 if (
-  ['accordion', 'breadcrumbs', 'card-default', 'card-icon'].includes(entry.id)
+  [
+    'accordion',
+    'breadcrumbs',
+    'card-default',
+    'card-icon',
+    'combo-box',
+  ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
     { depth: 2, slug: 'component-preview', text: 'Component preview' },
@@ -153,7 +159,6 @@ if (entry.id === 'icon') {
     {entry.id === 'radio' && <RadioExamples />}
     {entry.id === 'combo-box' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <ComboBoxExamples />
         <ComponentStatus
           metadata={comboBoxMetadata}

@@ -4,7 +4,7 @@ description: A filterable selection control with a native select fallback.
 navLabel: Combo Box
 order: 11
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=4087-4405
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state, including the open no-results list. Manual keyboard, screen-reader, zoom, and forced-colors review is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state, including the open no-results list. Manual accessibility checks and required approvals are complete; review details are recorded in the evidence.
 ---
 
 ## Guidance
