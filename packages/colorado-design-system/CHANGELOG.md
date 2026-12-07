@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.14
+
+### Patch Changes
+
+- 0a815ce: Stabilize Search and document its accessibility review.
+- @coloradodigitalservice/colorado-design-tokens@0.3.14
+
 ## 0.3.13
 
 ### Patch Changes
