@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.12
+
+### Patch Changes
+
+- 33c5ccd: Mark Card stable after completing accessibility review and approvals.
+- @coloradodigitalservice/colorado-design-tokens@0.3.12
+
 ## 0.3.11
 
 ### Patch Changes
