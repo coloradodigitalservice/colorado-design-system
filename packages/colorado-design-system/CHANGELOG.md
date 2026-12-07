@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.10
+
+### Patch Changes
+
+- 52563e7: Promote Breadcrumbs to stable and include all page sections in its in-page navigation.
+- @coloradodigitalservice/colorado-design-tokens@0.3.10
+
 ## 0.3.9
 
 ### Patch Changes
