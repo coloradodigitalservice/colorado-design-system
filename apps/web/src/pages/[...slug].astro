@@ -19,6 +19,7 @@ import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import accordionMetadata from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
+import searchMetadata from '@coloradodigitalservice/colorado-design-system/metadata/search.json';
 import radioMetadata from '@coloradodigitalservice/colorado-design-system/metadata/radio.json';
 import cardMetadata from '@coloradodigitalservice/colorado-design-system/metadata/card.json';
 import breadcrumbsMetadata from '@coloradodigitalservice/colorado-design-system/metadata/breadcrumbs.json';
@@ -63,6 +64,7 @@ if (
     'card-icon',
     'combo-box',
     'radio',
+    'search',
   ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
@@ -117,6 +119,16 @@ if (entry.id === 'icon') {
         <AccordionExamples />
         <ComponentStatus
           metadata={accordionMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'search' && (
+      <>
+        <SearchExamples />
+        <ComponentStatus
+          metadata={searchMetadata}
           accessibility={entry.data.accessibilityStatus!}
           figma={entry.data.figma}
         />
@@ -283,7 +295,6 @@ if (entry.id === 'icon') {
     {entry.id === 'elevation' && <ElevationExamples />}
     {entry.id === 'radius' && <RadiusExamples />}
     {entry.id === 'toast' && <ToastExamples />}
-    {entry.id === 'search' && <SearchExamples />}
     {entry.id === 'hero' && <HeroExamples />}
     {entry.id === 'tags' && <TagsExamples />}
     {entry.id === 'videos' && <VideosExamples />}
