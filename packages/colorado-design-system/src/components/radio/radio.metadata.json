@@ -1,7 +1,7 @@
 {
   "name": "radio",
   "displayName": "Radio Buttons",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "radio-buttons",
   "uswdsVersion": "3.14.0",

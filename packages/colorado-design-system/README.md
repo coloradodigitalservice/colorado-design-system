@@ -135,6 +135,13 @@ Checkbox uses native inputs and works without a controller. Set the native
 and the [accessibility evidence](src/components/checkbox/accessibility/checkbox.evidence.md)
 records the review.
 
+## Radio Buttons (stable)
+
+Radio Buttons use native inputs and work without a controller. The
+[Radio Buttons page](../../apps/web/src/content/docs/radio.md) documents usage,
+and the [accessibility evidence](src/components/radio/accessibility/radio.evidence.md)
+records the review.
+
 ## Icon (experimental)
 
 The package and static release ship the complete Regular sprite and an ID-only

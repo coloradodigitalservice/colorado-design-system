@@ -19,6 +19,7 @@ import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import accordionMetadata from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
+import radioMetadata from '@coloradodigitalservice/colorado-design-system/metadata/radio.json';
 import cardMetadata from '@coloradodigitalservice/colorado-design-system/metadata/card.json';
 import breadcrumbsMetadata from '@coloradodigitalservice/colorado-design-system/metadata/breadcrumbs.json';
 import checkboxMetadata from '@coloradodigitalservice/colorado-design-system/metadata/checkbox.json';
@@ -61,6 +62,7 @@ if (
     'card-default',
     'card-icon',
     'combo-box',
+    'radio',
   ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
@@ -156,7 +158,16 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'modal' && <ModalExamples />}
     {entry.id === 'in-page-navigation' && <InPageNavigationExamples />}
-    {entry.id === 'radio' && <RadioExamples />}
+    {entry.id === 'radio' && (
+      <>
+        <RadioExamples />
+        <ComponentStatus
+          metadata={radioMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'combo-box' && (
       <>
         <ComboBoxExamples />
@@ -208,7 +219,6 @@ if (entry.id === 'icon') {
     {(entry.id === 'videos' ||
       entry.id === 'tags' ||
       entry.id === 'hero' ||
-      entry.id === 'radio' ||
       entry.id === 'site-alert' ||
       entry.id === 'footer' ||
       entry.id === 'header' ||
