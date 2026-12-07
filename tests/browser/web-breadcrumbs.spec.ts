@@ -60,6 +60,9 @@ test('breadcrumbs page follows the component page outline', async ({
 }, testInfo) => {
   await page.goto('/breadcrumbs/');
   const main = page.locator('main');
+  const heroDescription = await main.locator('.cods-hero__intro').innerText();
+  expect(heroDescription.trim()).not.toBe('');
+  await expect(main.locator('article')).not.toContainText(heroDescription);
   expect(await main.locator('h2').allTextContents()).toEqual([
     'Component preview',
     'Component code',
@@ -67,6 +70,23 @@ test('breadcrumbs page follows the component page outline', async ({
     'Guidance',
     'Specifications',
   ]);
+  const headingTargets = await main
+    .locator('h2')
+    .evaluateAll((headings) =>
+      headings.map((heading) => [
+        heading.textContent?.trim(),
+        `#${heading.closest('section')?.id || heading.id}`,
+      ]),
+    );
+  const navigationTargets = await page
+    .locator('.cods-docs-toc a')
+    .evaluateAll((links) =>
+      links.map((link) => [
+        link.textContent?.trim(),
+        link.getAttribute('href'),
+      ]),
+    );
+  expect(navigationTargets).toEqual(headingTargets);
   const subheadings = await main.locator('h3').allTextContents();
   for (const heading of [
     'When to use',
@@ -92,7 +112,7 @@ test('breadcrumbs page follows the component page outline', async ({
     );
   }
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('experimental');
+  await expect(status).toContainText('stable');
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Breadcrumbs' }),
   ).toBeVisible();

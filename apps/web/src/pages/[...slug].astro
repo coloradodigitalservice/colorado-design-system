@@ -59,6 +59,13 @@ if (entry.id === 'accordion') {
     { depth: 2, slug: 'component-status', text: 'Component status' },
   );
 }
+if (entry.id === 'breadcrumbs') {
+  sectionHeadings.unshift(
+    { depth: 2, slug: 'component-preview', text: 'Component preview' },
+    { depth: 2, slug: 'component-code', text: 'Component code' },
+    { depth: 2, slug: 'component-status', text: 'Component status' },
+  );
+}
 if (entry.id === 'color') {
   sectionHeadings.push(
     { depth: 2, slug: 'core-color-ramps', text: 'Core color ramps' },
@@ -130,7 +137,6 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'breadcrumbs' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <BreadcrumbsExamples />
         <ComponentStatus
           metadata={breadcrumbsMetadata}
