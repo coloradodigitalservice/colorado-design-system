@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.12
+
+### Patch Changes
+
+- Promote Combo Box to stable following manual review and approval.
+- @coloradodigitalservice/colorado-design-tokens@0.3.12
+
 ## 0.3.11
 
 ### Patch Changes

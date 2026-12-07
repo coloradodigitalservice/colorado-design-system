@@ -22,6 +22,7 @@ import accordionMetadata from '@coloradodigitalservice/colorado-design-system/me
 import cardMetadata from '@coloradodigitalservice/colorado-design-system/metadata/card.json';
 import breadcrumbsMetadata from '@coloradodigitalservice/colorado-design-system/metadata/breadcrumbs.json';
 import checkboxMetadata from '@coloradodigitalservice/colorado-design-system/metadata/checkbox.json';
+import comboBoxMetadata from '@coloradodigitalservice/colorado-design-system/metadata/combo-box.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -54,7 +55,13 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const sectionHeadings = headings.filter((heading) => heading.depth === 2);
 if (
-  ['accordion', 'breadcrumbs', 'card-default', 'card-icon'].includes(entry.id)
+  [
+    'accordion',
+    'breadcrumbs',
+    'card-default',
+    'card-icon',
+    'combo-box',
+  ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
     { depth: 2, slug: 'component-preview', text: 'Component preview' },
@@ -150,7 +157,16 @@ if (entry.id === 'icon') {
     {entry.id === 'modal' && <ModalExamples />}
     {entry.id === 'in-page-navigation' && <InPageNavigationExamples />}
     {entry.id === 'radio' && <RadioExamples />}
-    {entry.id === 'combo-box' && <ComboBoxExamples />}
+    {entry.id === 'combo-box' && (
+      <>
+        <ComboBoxExamples />
+        <ComponentStatus
+          metadata={comboBoxMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'language-selector' && <LanguageSelectorExamples />}
     {entry.id === 'input' && (
       <>
@@ -197,7 +213,6 @@ if (entry.id === 'icon') {
       entry.id === 'footer' ||
       entry.id === 'header' ||
       entry.id === 'link' ||
-      entry.id === 'combo-box' ||
       entry.id === 'select' ||
       entry.id === 'divider' ||
       entry.id === 'process-list') && (
