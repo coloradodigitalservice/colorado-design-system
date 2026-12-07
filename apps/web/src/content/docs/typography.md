@@ -2,6 +2,7 @@
 title: Typography
 description: Use the bundled fonts and optionally supply your own licensed Museo Slab webfont.
 navLabel: Typography
+section: foundation
 order: 2
 ---
 
@@ -36,3 +37,30 @@ Keep any attribution required by your actual license. The [foundry EULA](https:/
 Use an h1 inside `.usa-prose`, the selector carrying CoDS's heading treatment. Confirm in browser developer tools that your site's font request succeeds and its rendered font is Museo Slab at weight 500. Block that request and confirm the fallback remains readable. Check long headings at narrow widths and 400% zoom: the fallback's metrics differ from Museo Slab. No heading-selector override or CoDS rebuild is needed.
 
 If you cannot obtain suitable web-use rights, leave Museo Slab unconfigured and use the existing fallback. CoDS's MIT license does not license Museo Slab, other third-party fonts, or State trademarks.
+
+## Top tips
+
+- Write in plain language and aim for a sixth-grade reading level. Choose familiar words and explain terms readers need to know.
+- Put the most important information first. Use headings, lists, and tables to make information easy to scan. Use emphasis sparingly.
+- Put answers where readers expect to find them. Treat repeated questions as a sign that information may be missing or hard to find.
+- Maintain one authoritative source. Link directly to the relevant page or section so readers can find the answer and updates stay in one place.
+
+## Writing for headings
+
+- Make headings specific and put important words first. Name the topic directly so readers can tell what the section covers.
+- Use sentence case and parallel wording for headings at the same level. Keep headings short and avoid unnecessary punctuation or underlining.
+- Use one unique H1 for the page title. Nest section headings in order with H2, H3, and deeper levels as needed. Use heading markup so readers can navigate by heading with assistive technology.
+
+## Writing for accessibility
+
+- Use plain language and organize content with meaningful headings. Apply the same guidance to downloadable documents.
+- Write useful alternative text for informative images, check contrast, and add captions to videos. Publish important text as text so people can resize and translate it.
+- Test forms with a keyboard. Use tools such as axe DevTools or the Siteimprove Accessibility Checker to catch common issues.
+- For readers who use English as an additional language, write in active voice and the present tense where practical. Address the reader directly, keep words that clarify relationships, and repeat terms when that makes the meaning clearer.
+- Define needed abbreviations and use full words when possible. Avoid slang, idioms, clichés, and double negatives.
+
+## Type specimens
+
+These labeled specimens apply the generated mobile and desktop type tokens. They illustrate token values, not additional document headings. The page switches specimens at 64em as an example; check the actual styles and breakpoints in your consuming site. Museo Slab is not bundled, so the H1 specimen uses the fallback unless you supply the licensed font.
+
+For readable line lengths, try maximum paragraph widths of 570px for standard body, 785px for large body, and 500px for small body. Adjust to the content and available space. The paragraph specimens below demonstrate these suggested limits.
