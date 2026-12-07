@@ -1,0 +1,68 @@
+---
+import tokens from '@coloradodigitalservice/colorado-design-tokens/tokens.json';
+const spaces = [
+  '2xs',
+  'xs',
+  'sm',
+  'md',
+  'lg',
+  'xl',
+  '2xl',
+  '3xl',
+  '4xl',
+] as const;
+const gridExample = `<ol class="grid-row grid-gap-2 tablet:grid-gap-4 usa-list--unstyled" aria-label="Responsive grid example">
+  <li class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4">
+    <div class="padding-2 margin-bottom-2 border-solid border-width-1px">First item</div>
+  </li>
+  <li class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4">
+    <div class="padding-2 margin-bottom-2 border-solid border-width-1px">Second item</div>
+  </li>
+  <li class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4">
+    <div class="padding-2 margin-bottom-2 border-solid border-width-1px">Third item</div>
+  </li>
+</ol>`;
+---
+
+<h3>Spacing tokens</h3>
+<ul class="spacing-examples" aria-label="Spacing token examples">
+  {spaces.map((space) => (
+    <li>
+      <code>--cods-space-{space}</code>: {tokens[`space-${space}`]}
+      <span
+        class="spacing-swatch"
+        style={`inline-size: var(--cods-space-${space})`}
+        aria-hidden="true"
+      ></span>
+    </li>
+  ))}
+</ul>
+<h3>Responsive grid</h3>
+<Fragment set:html={gridExample} />
+<details class="cods-docs-example-source">
+  <summary>View and copy grid HTML</summary>
+  <pre
+    tabindex="0"
+    role="region"
+    aria-label="Responsive grid HTML"
+  ><code>{gridExample}</code></pre>
+</details>
+
+<style>
+  .spacing-examples {
+    padding: 0;
+    list-style: none;
+  }
+  .spacing-examples li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cods-space-xs);
+    margin-block: var(--cods-space-xs);
+  }
+  .spacing-swatch {
+    display: inline-block;
+    block-size: var(--cods-space-xs);
+    background: var(--cods-color-bg-action-primary);
+  }
+</style>

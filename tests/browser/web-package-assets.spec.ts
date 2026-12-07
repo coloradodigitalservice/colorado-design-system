@@ -103,6 +103,13 @@ test('static HTML consumer loads fonts and icons relative to its copied styleshe
     return route.fulfill({ path });
   });
   await expectPackageAssets(page, '/__cods_static__/');
+  const cardPhoto = page.locator(
+    'img[alt="Colorado mountains reflected in a lake"]',
+  );
+  await expect(cardPhoto).toHaveJSProperty('complete', true);
+  expect(
+    await cardPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth),
+  ).toBeGreaterThan(0);
   const hrefs = await page
     .locator('svg use')
     .evaluateAll((uses) => uses.map((use) => use.getAttribute('href') ?? ''));

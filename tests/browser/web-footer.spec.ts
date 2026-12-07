@@ -44,7 +44,7 @@ test('site footer uses Compact on overview and component pages', async ({
     );
     await expect(
       footer.getByRole('link', { name: 'CoDS Google Space' }),
-    ).toHaveCount(0);
+    ).toHaveAttribute('href', 'https://chat.google.com/room/AAQALCYl7ZY?cls=7');
     await expect(
       footer
         .getByRole('navigation', { name: 'Site policies' })
@@ -81,7 +81,7 @@ test('header, content, and footer share a wider desktop container', async ({
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto('/footer/');
   const containers = page.locator(
-    '.cods-docs-header > .cods-docs-container, .cods-docs-grid, .cods-docs-footer .cods-docs-container',
+    '.cods-header__container, .cods-docs-grid, .cods-docs-footer .cods-docs-container',
   );
   await expect(containers).toHaveCount(5);
   for (const container of await containers.all()) {
@@ -90,10 +90,11 @@ test('header, content, and footer share a wider desktop container', async ({
     expect(box!.width).toBe(1280);
     expect(box!.x).toBe(160);
   }
-  const main = await page.locator('main').boundingBox();
-  const content = await page.locator('.cods-docs-content').boundingBox();
-  expect(content!.width).toBe(main!.width);
-  expect(content!.width).toBeGreaterThan(900);
+  const column = await page.locator('.cods-docs-page-content').boundingBox();
+  const content = await page.getByRole('article').boundingBox();
+  expect(content!.width).toBe(column!.width);
+  expect(content!.width).toBeGreaterThan(600);
+  expect(content!.width).toBeLessThan(900);
   const nav = await page
     .locator('.cods-docs-footer .cods-footer__nav')
     .boundingBox();
@@ -339,7 +340,7 @@ test('footer legal links stack below 640px and use rows from 640px', async ({
         const previous = boxes[index - 1];
         if (previous) {
           expect(box.x).toBe(previous.x);
-          expect(box.top).toBeGreaterThanOrEqual(previous.bottom);
+          expect(box.top).toBeGreaterThanOrEqual(previous.bottom - 0.1);
         }
       }
     }

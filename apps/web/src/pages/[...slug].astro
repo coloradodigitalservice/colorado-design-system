@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import InPageAlertExamples from '../components/InPageAlertExamples.astro';
 import SiteAlertExamples from '../components/SiteAlertExamples.astro';
 import CheckboxExamples from '../components/CheckboxExamples.astro';
+import buttonMetadata from '@coloradodigitalservice/colorado-design-system/metadata/button.json';
 import ButtonExamples from '../components/ButtonExamples.astro';
 import AccordionExamples from '../components/AccordionExamples.astro';
 import BreadcrumbsExamples from '../components/BreadcrumbsExamples.astro';
@@ -14,12 +15,19 @@ import LanguageSelectorExamples from '../components/LanguageSelectorExamples.ast
 import CardExamples from '../components/CardExamples.astro';
 import LinkExamples from '../components/LinkExamples.astro';
 import DividerExamples from '../components/DividerExamples.astro';
+import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import accordionMetadata from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
 import searchMetadata from '@coloradodigitalservice/colorado-design-system/metadata/search.json';
+import radioMetadata from '@coloradodigitalservice/colorado-design-system/metadata/radio.json';
+import cardMetadata from '@coloradodigitalservice/colorado-design-system/metadata/card.json';
+import breadcrumbsMetadata from '@coloradodigitalservice/colorado-design-system/metadata/breadcrumbs.json';
+import checkboxMetadata from '@coloradodigitalservice/colorado-design-system/metadata/checkbox.json';
+import comboBoxMetadata from '@coloradodigitalservice/colorado-design-system/metadata/combo-box.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
+import HeaderExamples from '../components/HeaderExamples.astro';
 import InputExamples from '../components/InputExamples.astro';
 import IconListExamples from '../components/IconListExamples.astro';
 import HeroExamples from '../components/HeroExamples.astro';
@@ -27,9 +35,15 @@ import VideosExamples from '../components/VideosExamples.astro';
 import TagsExamples from '../components/TagsExamples.astro';
 import SearchExamples from '../components/SearchExamples.astro';
 import ProcessListExamples from '../components/ProcessListExamples.astro';
+import TooltipExamples from '../components/TooltipExamples.astro';
 import ModalExamples from '../components/ModalExamples.astro';
 import InPageNavigationExamples from '../components/InPageNavigationExamples.astro';
 import LogoExample from '../components/LogoExample.astro';
+import RadiusExamples from '../components/RadiusExamples.astro';
+import ToastExamples from '../components/ToastExamples.astro';
+import TypographySpecimens from '../components/TypographySpecimens.astro';
+import ColorExamples from '../components/ColorExamples.astro';
+import GridSpacingExamples from '../components/GridSpacingExamples.astro';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
@@ -40,27 +54,67 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const sectionHeadings = headings.filter((heading) => heading.depth === 2);
+if (
+  [
+    'accordion',
+    'breadcrumbs',
+    'card-default',
+    'card-icon',
+    'combo-box',
+    'radio',
+  ].includes(entry.id)
+) {
+  sectionHeadings.unshift(
+    { depth: 2, slug: 'component-preview', text: 'Component preview' },
+    { depth: 2, slug: 'component-code', text: 'Component code' },
+    { depth: 2, slug: 'component-status', text: 'Component status' },
+  );
+}
+if (entry.id === 'color') {
+  sectionHeadings.push(
+    { depth: 2, slug: 'core-color-ramps', text: 'Core color ramps' },
+    { depth: 2, slug: 'semantic-tokens', text: 'Semantic tokens' },
+  );
+}
+if (entry.id === 'icon') {
+  sectionHeadings.push({
+    depth: 2,
+    slug: 'icon-examples',
+    text: 'Icon examples',
+  });
+}
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  headings={sectionHeadings}
+>
   <article class="cods-docs-content">
-    <h1>{entry.data.title}</h1>
     {entry.id === 'logos' && <LogoExample />}
     {entry.id === 'site-alert' && (
       <>
         <p>
-          Site Alert communicates a sitewide service update or emergency. Its
-          maturity is <strong>experimental</strong> in the <code>0.x</code>{' '}
-          development series.
+          Site Alert maturity is <strong>experimental</strong> in the{' '}
+          <code>0.x</code> development series.
         </p>
         <SiteAlertExamples mode="default" />
       </>
     )}
-    {entry.id === 'button' && <ButtonExamples mode="default" />}
+    {entry.id === 'button' && (
+      <>
+        <ButtonExamples />
+        <ComponentStatus
+          metadata={buttonMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'accordion' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <AccordionExamples />
         <ComponentStatus
           metadata={accordionMetadata}
@@ -83,30 +137,78 @@ const { Content } = await render(entry);
     {entry.id === 'footer' && (
       <>
         <p>
-          Footer provides full and compact Colorado-themed site navigation. Its
-          maturity is <strong>experimental</strong> in the <code>0.x</code>{' '}
-          development series.
+          Footer maturity is <strong>experimental</strong> in the{' '}
+          <code>0.x</code> development series.
         </p>
         <FooterExamples />
       </>
     )}
-    {entry.id === 'breadcrumbs' && <BreadcrumbsExamples />}
+    {entry.id === 'header' && (
+      <>
+        <p>
+          Header maturity is <strong>experimental</strong> in the{' '}
+          <code>0.x</code> development series.
+        </p>
+        <HeaderExamples />
+      </>
+    )}
+    {entry.id === 'breadcrumbs' && (
+      <>
+        <BreadcrumbsExamples />
+        <ComponentStatus
+          metadata={breadcrumbsMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'tooltip' && (
+      <>
+        <TooltipExamples />
+        <ComponentSummary component="tooltip" figma={entry.data.figma} />
+      </>
+    )}
     {entry.id === 'modal' && <ModalExamples />}
     {entry.id === 'in-page-navigation' && <InPageNavigationExamples />}
-    {entry.id === 'radio' && <RadioExamples />}
-    {entry.id === 'combo-box' && <ComboBoxExamples />}
+    {entry.id === 'radio' && (
+      <>
+        <RadioExamples />
+        <ComponentStatus
+          metadata={radioMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'combo-box' && (
+      <>
+        <ComboBoxExamples />
+        <ComponentStatus
+          metadata={comboBoxMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'language-selector' && <LanguageSelectorExamples />}
     {entry.id === 'input' && (
       <>
         {' '}
-        <h2>Examples</h2>
+        <h2 id="examples">Examples</h2>
         <InputExamples />
         <ComponentSummary component="input" figma={entry.data.figma} />
       </>
     )}
-    {entry.id === 'card' && <CardExamples />}
-    {entry.id === 'card-default' && <CardExamples variant="default" />}
-    {entry.id === 'card-icon' && <CardExamples variant="icon" />}
+    {(entry.id === 'card-default' || entry.id === 'card-icon') && (
+      <>
+        <CardExamples variant={entry.id === 'card-icon' ? 'icon' : 'default'} />
+        <ComponentStatus
+          metadata={cardMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'icon-list' && (
       <>
         <h2>Examples</h2>
@@ -114,20 +216,25 @@ const { Content } = await render(entry);
         <ComponentSummary component="icon-list" figma={entry.data.figma} />
       </>
     )}
-    {entry.id === 'checkbox' && <CheckboxExamples />}
+    {entry.id === 'checkbox' && (
+      <>
+        <CheckboxExamples />
+        <ComponentStatus
+          metadata={checkboxMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'link' && <LinkExamples />}
     {entry.id === 'divider' && <DividerExamples />}
     {(entry.id === 'videos' ||
       entry.id === 'tags' ||
-      entry.id === 'card' ||
       entry.id === 'hero' ||
-      entry.id === 'radio' ||
       entry.id === 'site-alert' ||
       entry.id === 'footer' ||
-      entry.id === 'breadcrumbs' ||
+      entry.id === 'header' ||
       entry.id === 'link' ||
-      entry.id === 'checkbox' ||
-      entry.id === 'combo-box' ||
       entry.id === 'select' ||
       entry.id === 'divider' ||
       entry.id === 'process-list') && (
@@ -140,14 +247,72 @@ const { Content } = await render(entry);
       </>
     )}
     <Content />
+    {entry.id === 'typography' && <TypographySpecimens />}
+    {entry.id === 'color' && <ColorExamples />}
+    {entry.id === 'grids-spacing' && <GridSpacingExamples />}
+    {entry.id === 'focus-states' && (
+      <div class="cods-docs-focus-example">
+        <button type="button" class="usa-button cods-button">
+          Example button
+        </button>
+        <p>
+          Read the{' '}
+          <a class="usa-link cods-link" href="../getting-started/">
+            getting started guide
+          </a>
+          .
+        </p>
+        <div class="usa-form-group cods-input">
+          <label class="usa-label cods-input__label" for="focus-example-city">
+            Example text input
+          </label>
+          <input
+            class="usa-input cods-input__control"
+            id="focus-example-city"
+            type="text"
+          />
+        </div>
+        <nav
+          class="usa-breadcrumb cods-breadcrumbs"
+          aria-label="Example breadcrumb"
+        >
+          <ol class="usa-breadcrumb__list cods-breadcrumbs__list">
+            <li class="usa-breadcrumb__list-item cods-breadcrumbs__item">
+              <a class="usa-breadcrumb__link cods-breadcrumbs__link" href="../">
+                <span>Design system home</span>
+              </a>
+            </li>
+            <li
+              class="usa-breadcrumb__list-item cods-breadcrumbs__item usa-current"
+              aria-current="page"
+            >
+              <span>Focus States</span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+    )}
+    {entry.id === 'elevation' && <ElevationExamples />}
+    {entry.id === 'radius' && <RadiusExamples />}
+    {entry.id === 'toast' && <ToastExamples />}
     {entry.id === 'hero' && <HeroExamples />}
     {entry.id === 'tags' && <TagsExamples />}
     {entry.id === 'videos' && <VideosExamples />}
     {entry.id === 'process-list' && <ProcessListExamples />}
     {entry.id === 'select' && <SelectExamples />}
     {entry.id === 'in-page-alert' && <InPageAlertExamples mode="remaining" />}
-    {entry.id === 'button' && <ButtonExamples mode="remaining" />}
-    {entry.id === 'icon' && <IconExamples />}
+    {entry.id === 'icon' && (
+      <section id="icon-examples" aria-labelledby="icon-examples-heading">
+        <h2 id="icon-examples-heading">Icon examples</h2>
+        <IconExamples />
+      </section>
+    )}
     {entry.id === 'site-alert' && <SiteAlertExamples mode="remaining" />}
   </article>
 </BaseLayout>
+
+<style>
+  .cods-docs-focus-example {
+    padding: var(--cods-space-md);
+  }
+</style>

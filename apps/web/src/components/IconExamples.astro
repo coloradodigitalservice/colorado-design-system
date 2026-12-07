@@ -6,6 +6,11 @@ import CodeExamples from './CodeExamples.astro';
 ---
 
 {examples.examples.map((example) => (
-  <div set:html={example.html.replaceAll('/icons/sprite.svg', spriteUrl)} />
+  <div
+    set:html={example.html
+      .replaceAll('/icons/sprite.svg', spriteUrl)
+      .replaceAll('<h2>', '<h3>')
+      .replaceAll('</h2>', '</h3>')}
+  />
 ))}
 <CodeExamples metadata={metadata} examples={examples.examples} />

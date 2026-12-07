@@ -6,8 +6,8 @@ This document describes the package build configuration and distribution strateg
 
 The monorepo uses multiple build systems tailored to each package's needs:
 
-- **colorado-design-tokens**: Custom build via [Style Dictionary 5.5.5](https://styledictionary.com/) (generates JSON, CSS, and TypeScript)
-- **colorado-design-system**: [Vite 8.3+](https://vitejs.dev/) in library mode (generates ESM, CSS, and TypeScript declarations)
+- **colorado-design-tokens**: Custom build via [Style Dictionary 5.8.0](https://styledictionary.com/) (generates JSON, CSS, and TypeScript)
+- **colorado-design-system**: [Vite 8.4](https://vitejs.dev/) in library mode (generates ESM, CSS, and TypeScript declarations)
 
 ## Design System Package (`colorado-design-system`)
 
@@ -252,10 +252,10 @@ Both build systems depend on consistent Node.js and tool versions:
 | Dependency       | Version | Used By                       |
 | ---------------- | ------- | ----------------------------- |
 | Node.js          | 24.21.0 | All                           |
-| Vite             | 8.3.0+  | colorado-design-system        |
-| Style Dictionary | 5.5.5   | colorado-design-tokens        |
-| Sass             | 1.104.1 | Both (Vite and build scripts) |
-| TypeScript       | 6.0.2   | All                           |
+| Vite             | 8.4.0   | colorado-design-system        |
+| Style Dictionary | 5.8.0   | colorado-design-tokens        |
+| Sass             | 1.108.2 | Both (Vite and build scripts) |
+| TypeScript       | 6.0.3   | All                           |
 
 Storybook and Astro configurations manage their own Vite instances; see their respective documentation for version alignment.
 
