@@ -2,6 +2,7 @@
 title: Logos
 description: Colorado Design System logo asset, State branding rules, and accessible usage.
 navLabel: Logos
+section: foundation
 order: 31
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1415-600
 ---
@@ -68,8 +69,8 @@ describe the destination:
 </a>
 ```
 
-When adjacent text already names the same destination, make the image
-decorative with `alt=""` so the name is not repeated:
+When visible text inside the same link names the destination, use `alt=""` on
+the logo. The text inside the link supplies its accessible name.
 
 ```html
 <a href="/">

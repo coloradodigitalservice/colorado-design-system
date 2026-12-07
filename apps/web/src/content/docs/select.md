@@ -22,8 +22,8 @@ Do not use Select for:
 - Multiple selections: use Checkboxes or a Multi-select Tag component.
 - Actions such as logging out or deleting: use a Menu or Button.
 
-Select is native-only. A future **Combo Box** would provide a separate searchable
-or filterable widget with its own accessibility pattern. Multi-select,
+Select is native-only. [Combo Box](../combo-box/) provides a separate filterable
+widget with its own accessibility pattern. Multi-select,
 async-loaded lists, and custom-rendered dropdown panels are outside this
 component's scope. Native type-ahead jumps to matching options; it does not
 filter the list.

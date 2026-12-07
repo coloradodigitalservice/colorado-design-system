@@ -69,15 +69,15 @@
   // values below are measured directly from the delivered font files
   // (OS/2.sCapHeight / unitsPerEm * 500px), not estimated.
   $theme-typeface-tokens: (
-      'museo-slab': (
-        display-name: 'Museo Slab',
-        cap-height: 350px,
-      ),
-      'source-code-pro': (
-        display-name: 'Source Code Pro',
-        cap-height: 330px,
-      )
+    'museo-slab': (
+      display-name: 'Museo Slab',
+      cap-height: 350px,
     ),
+    'source-code-pro': (
+      display-name: 'Source Code Pro',
+      cap-height: 330px,
+    ),
+  ),
 
   // Assign the type-based font roles. Setting $theme-font-type-* is required
   // even for built-in tokens like "open-sans": it's what makes USWDS prepend
@@ -92,22 +92,25 @@
   // Fallback stacks, used after the primary font. Trebuchet MS is a
   // system-font fallback only (not self-hosted; see ADR-003).
   $theme-font-sans-custom-stack: (
-      'Trebuchet MS',
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      Helvetica,
-      Arial,
-      sans-serif
-    ),
+    'Trebuchet MS',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif,
+  ),
   $theme-font-serif-custom-stack: (
     'Trebuchet MS',
     Georgia,
     'Times New Roman',
-    serif
+    serif,
   ),
-  $theme-font-mono-custom-stack: ('Courier New', monospace),
+  $theme-font-mono-custom-stack: (
+    'Courier New',
+    monospace,
+  ),
 
   // Colorado's design mocks only use Museo Slab at weight 500 (h1). USWDS has
   // no per-heading-level family/weight setting — $theme-font-role-heading
@@ -125,18 +128,18 @@
   // weights actually shipped are listed; unlisted weights fall back to the
   // stack rather than requesting a file that doesn't exist.
   $theme-font-sans-custom-src: (
-      dir: 'open-sans',
-      roman: (
-        400: 'OpenSans-Regular',
-        500: 'OpenSans-Medium',
-        600: 'OpenSans-SemiBold',
-      ),
-      italic: (
-        400: 'OpenSans-Italic',
-        500: 'OpenSans-MediumItalic',
-        600: 'OpenSans-SemiBoldItalic',
-      )
+    dir: 'open-sans',
+    roman: (
+      400: 'OpenSans-Regular',
+      500: 'OpenSans-Medium',
+      600: 'OpenSans-SemiBold',
     ),
+    italic: (
+      400: 'OpenSans-Italic',
+      500: 'OpenSans-MediumItalic',
+      600: 'OpenSans-SemiBoldItalic',
+    ),
+  ),
   // Museo Slab is consumer-supplied; retain its family but emit no font request.
   $theme-font-serif-custom-src: false,
   $theme-font-mono-custom-src: (
@@ -146,6 +149,6 @@
     ),
     italic: (
       400: 'SourceCodePro-Italic',
-    )
+    ),
   )
 );
