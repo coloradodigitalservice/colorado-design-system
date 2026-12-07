@@ -4,8 +4,12 @@ import metadata from '@coloradodigitalservice/colorado-design-system/metadata/ca
 import examples from '@coloradodigitalservice/colorado-design-system/examples/card.json';
 import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
 
+import cardImageUrl from '@coloradodigitalservice/colorado-design-system/fixtures/card-example-lake.jpg?url';
+
 const render = (html: string) =>
-  html.replaceAll('/icons/sprite.svg', spriteUrl);
+  html
+    .replaceAll('/icons/sprite.svg', spriteUrl)
+    .replaceAll('./card-example-lake.jpg', cardImageUrl);
 const meta = {
   title: 'Components/Card',
   render: () => render(fixture),

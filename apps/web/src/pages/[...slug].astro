@@ -19,6 +19,7 @@ import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import accordionMetadata from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
+import cardMetadata from '@coloradodigitalservice/colorado-design-system/metadata/card.json';
 import breadcrumbsMetadata from '@coloradodigitalservice/colorado-design-system/metadata/breadcrumbs.json';
 import checkboxMetadata from '@coloradodigitalservice/colorado-design-system/metadata/checkbox.json';
 import IconExamples from '../components/IconExamples.astro';
@@ -52,14 +53,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const sectionHeadings = headings.filter((heading) => heading.depth === 2);
-if (entry.id === 'accordion') {
-  sectionHeadings.unshift(
-    { depth: 2, slug: 'component-preview', text: 'Component preview' },
-    { depth: 2, slug: 'component-code', text: 'Component code' },
-    { depth: 2, slug: 'component-status', text: 'Component status' },
-  );
-}
-if (entry.id === 'breadcrumbs') {
+if (
+  ['accordion', 'breadcrumbs', 'card-default', 'card-icon'].includes(entry.id)
+) {
   sectionHeadings.unshift(
     { depth: 2, slug: 'component-preview', text: 'Component preview' },
     { depth: 2, slug: 'component-code', text: 'Component code' },
@@ -164,9 +160,16 @@ if (entry.id === 'icon') {
         <ComponentSummary component="input" figma={entry.data.figma} />
       </>
     )}
-    {entry.id === 'card' && <CardExamples />}
-    {entry.id === 'card-default' && <CardExamples variant="default" />}
-    {entry.id === 'card-icon' && <CardExamples variant="icon" />}
+    {(entry.id === 'card-default' || entry.id === 'card-icon') && (
+      <>
+        <CardExamples variant={entry.id === 'card-icon' ? 'icon' : 'default'} />
+        <ComponentStatus
+          metadata={cardMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'icon-list' && (
       <>
         <h2>Examples</h2>
@@ -188,7 +191,6 @@ if (entry.id === 'icon') {
     {entry.id === 'divider' && <DividerExamples />}
     {(entry.id === 'videos' ||
       entry.id === 'tags' ||
-      entry.id === 'card' ||
       entry.id === 'hero' ||
       entry.id === 'radio' ||
       entry.id === 'site-alert' ||

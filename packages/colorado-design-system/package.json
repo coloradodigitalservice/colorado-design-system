@@ -1,6 +1,6 @@
 {
   "name": "@coloradodigitalservice/colorado-design-system",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "license": "MIT",
   "private": true,
   "repository": {
@@ -34,6 +34,9 @@
     "./package.json": "./package.json",
     "./fixtures/*.html": {
       "default": "./dist/fixtures/*.html"
+    },
+    "./fixtures/card-example-lake.jpg": {
+      "default": "./dist/fixtures/card-example-lake.jpg"
     },
     "./metadata/*.json": {
       "default": "./dist/metadata/*.json"
