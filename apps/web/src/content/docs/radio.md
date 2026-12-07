@@ -4,7 +4,7 @@ description: Allow users to select exactly one choice from a group.
 navLabel: Radio Buttons
 order: 16
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=4054-121
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review, including screen-reader verification, is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility checks and required approvals are complete; review details are recorded in the evidence.
 ---
 
 ## Guidance

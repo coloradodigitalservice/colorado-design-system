@@ -62,6 +62,7 @@ if (
     'card-default',
     'card-icon',
     'combo-box',
+    'radio',
   ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
@@ -159,7 +160,6 @@ if (entry.id === 'icon') {
     {entry.id === 'in-page-navigation' && <InPageNavigationExamples />}
     {entry.id === 'radio' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <RadioExamples />
         <ComponentStatus
           metadata={radioMetadata}

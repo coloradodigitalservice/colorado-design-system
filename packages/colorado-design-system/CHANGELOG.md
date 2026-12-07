@@ -1,5 +1,12 @@
 # @coloradodigitalservice/colorado-design-system
 
+## 0.3.13
+
+### Patch Changes
+
+- Stabilize Radio Buttons and record completed accessibility review.
+- @coloradodigitalservice/colorado-design-tokens@0.3.13
+
 ## 0.3.12
 
 ### Patch Changes
