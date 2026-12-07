@@ -5,9 +5,32 @@ const preview = (state: string) => `[data-cods-docs-preview-state="${state}"]`;
 test('search page follows the component page outline and submits the entered query', async ({
   page,
 }, testInfo) => {
-  await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/search/');
   const main = page.locator('main');
+  const hero = main.locator('.cods-hero');
+  await expect(
+    hero.getByRole('heading', { name: 'Search', level: 1 }),
+  ).toBeVisible();
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'Let people search site content.',
+  );
+  await expect(main.locator('.cods-docs-lead')).toHaveCount(0);
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  for (const [label, id] of sections) {
+    const link = toc.getByRole('link', { name: label, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`section#${id} > h2`)).toHaveText(label);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
+  await page.setViewportSize({ width: 320, height: 800 });
   expect(await main.locator('h2').allTextContents()).toEqual([
     'Component preview',
     'Component code',
@@ -25,8 +48,10 @@ test('search page follows the component page outline and submits the entered que
   ])
     expect(subheadings).toContain(heading);
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Search maturity is experimental');
-  await expect(status).toContainText('Manual accessibility review');
+  await expect(status).toContainText('Search maturity is stable');
+  await expect(status).toContainText(
+    'Manual accessibility checks were completed for all states',
+  );
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Search' }),
   ).toBeVisible();

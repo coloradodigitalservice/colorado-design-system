@@ -4,7 +4,7 @@ description: Let people search site content.
 navLabel: Search
 order: 24
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=462-1419
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review, including screen-reader testing, is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility checks were completed for all states.
 ---
 
 ## Guidance

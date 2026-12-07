@@ -142,6 +142,13 @@ Radio Buttons use native inputs and work without a controller. The
 and the [accessibility evidence](src/components/radio/accessibility/radio.evidence.md)
 records the review.
 
+## Search (stable)
+
+Search uses native forms and works without a controller. The
+[Search page](../../apps/web/src/content/docs/search.md) documents usage,
+and the [accessibility evidence](src/components/search/accessibility/search.evidence.md)
+records the review.
+
 ## Icon (experimental)
 
 The package and static release ship the complete Regular sprite and an ID-only

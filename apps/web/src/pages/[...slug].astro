@@ -64,6 +64,7 @@ if (
     'card-icon',
     'combo-box',
     'radio',
+    'search',
   ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
@@ -125,7 +126,6 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'search' && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <SearchExamples />
         <ComponentStatus
           metadata={searchMetadata}
