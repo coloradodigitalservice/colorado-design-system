@@ -4,7 +4,7 @@ description: Link to a single destination with a short label and a supporting ic
 navLabel: Icon Card
 order: 18
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=2246-770
-accessibilityStatus: The preview is checked with axe. Manual accessibility review is pending.
+accessibilityStatus: The preview is checked with axe. Completion of human accessibility review was confirmed on December 7, 2026.
 ---
 
 ## Guidance

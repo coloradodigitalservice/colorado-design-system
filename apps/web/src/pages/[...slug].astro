@@ -53,14 +53,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const sectionHeadings = headings.filter((heading) => heading.depth === 2);
-if (entry.id === 'accordion') {
-  sectionHeadings.unshift(
-    { depth: 2, slug: 'component-preview', text: 'Component preview' },
-    { depth: 2, slug: 'component-code', text: 'Component code' },
-    { depth: 2, slug: 'component-status', text: 'Component status' },
-  );
-}
-if (entry.id === 'breadcrumbs') {
+if (
+  ['accordion', 'breadcrumbs', 'card-default', 'card-icon'].includes(entry.id)
+) {
   sectionHeadings.unshift(
     { depth: 2, slug: 'component-preview', text: 'Component preview' },
     { depth: 2, slug: 'component-code', text: 'Component code' },
@@ -167,7 +162,6 @@ if (entry.id === 'icon') {
     )}
     {(entry.id === 'card-default' || entry.id === 'card-icon') && (
       <>
-        <p class="cods-docs-lead">{entry.data.description}</p>
         <CardExamples variant={entry.id === 'card-icon' ? 'icon' : 'default'} />
         <ComponentStatus
           metadata={cardMetadata}

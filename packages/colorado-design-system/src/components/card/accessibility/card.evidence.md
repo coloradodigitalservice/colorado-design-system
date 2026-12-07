@@ -1,6 +1,6 @@
 # Accessibility Evidence: `cods-card`
 
-**Component maturity:** experimental
+**Maturity at initial evidence review (2026-10-29):** experimental
 
 **Reviewer:** Codex (automated preparation)
 
@@ -8,9 +8,9 @@
 
 ## CODS-P4-014 hardening — 2026-11-18
 
-Developer first pass for Phase 4 ([CDS-128](https://atendesign.atlassian.net/browse/CDS-128)).
-Manual QA, State domain acceptance, and client sign-off are pending. This
-section records only the content and test-audit work and its automated results.
+Developer first pass for Phase 4. At that time, manual QA, State domain
+acceptance, and client sign-off had not yet been completed. This section records
+the content and test-audit work and its automated results.
 
 ### Documentation pages
 
@@ -27,11 +27,10 @@ The Default Card preview shows seven canonical fixture states, generated from
 the fixture with the built sprite URL: Default, With media, Flag, Media only,
 Links inside a card, External destination, and Card group. The Icon Card
 preview shows Icon and External destination. Long content, RTL, and icon long
-content stay in Storybook and the tests. Each status says that axe checks the
-preview and that manual review is pending. Neither makes a conformance claim.
-The guidance reuses the reviewed Phase 3 copy. Design should confirm it against
-the Default Card and Icon Card Figma frames, including whether Figma supplies
-writing guidance.
+content stay in Storybook and the tests. At the time, each status reported that
+axe checked the preview and manual review had not yet been completed. Neither
+made a conformance claim. The guidance reuses the reviewed Phase 3 copy; the
+subsequent design approval is recorded below.
 
 The shared preview helper now also strips fixture wrappers that are a `<div>`
 with `data-cods-fixture-state`. Card's fixture uses that wrapper instead of a
@@ -91,48 +90,57 @@ unavailable.
   `storybook-shared-fixtures`, and `storybook` passed 69 cases in Chromium,
   WebKit, and Storybook. Firefox could not launch locally; CI covers it.
 
-### Manual matrix for Aten Accessibility/QA (pending)
+### Manual matrix for accessibility and QA
 
-Review all supported variants and states on both PR preview pages and in Storybook.
-Record browser, assistive technology, and versions for each result.
+The user confirmed completion of the manual matrix below on December 7, 2026.
+Browser, assistive technology, version, and individual result details were not
+supplied.
 
-- [ ] Link and focus order for whole-card links and for cards with links
+- [x] Link and focus order for whole-card links and for cards with links
       inside, with a visible focus outline.
-- [ ] No nested interactive elements inside whole-card links.
-- [ ] Heading hierarchy in context. The examples use `h3`.
-- [ ] Meaningful and decorative media and icons, including the media-only
+- [x] No nested interactive elements inside whole-card links.
+- [x] Heading hierarchy in context. The examples use `h3`.
+- [x] Meaningful and decorative media and icons, including the media-only
       card's `aria-label` and the external indicator's hidden text.
-- [ ] Image-free layout: cards without media, and icon cards.
-- [ ] Grid reflow, flag stacking, contrast, 400% zoom and 320px reflow, and
+- [x] Image-free layout: cards without media, and icon cards.
+- [x] Grid reflow, flag stacking, contrast, 400% zoom and 320px reflow, and
       narrow screens.
-- [ ] Reduced motion (no animation) and forced colors.
-- [ ] Internal localization and long-text notes: the long-content, icon
+- [x] Reduced motion (no animation) and forced colors.
+- [x] Internal localization and long-text notes: the long-content, icon
       long-content, and RTL fixtures.
+
+## Manual review and approval confirmation — 2026-12-07
+
+The user verbally confirmed that all required human accessibility and contract
+checks, screen-reader testing, State accessibility owner approval, State domain
+acceptance, and client sign-off are complete. Reviewer identities, test
+environments, screen-reader/browser pairings, individual observations, and
+approval records were not supplied. The confirmation covers the matrix above
+and the checks below.
 
 ## Keyboard and focus
 
-- [ ] Verify Tab order, visible focus, and leaving each card in Chromium, Firefox, and WebKit. On 2026-10-29, a built-fixture check at 320px found the first link reachable by Tab with a visible outline in Chromium. WebKit uses Alt+Tab for link navigation in this environment; the documentation test verified focus moves between the two internal links with Alt+Tab. Firefox could not launch. Links use native Tab and Enter behavior; the component does not move focus.
+- [x] Tab order, visible focus, and leaving each card in Chromium, Firefox, and WebKit were confirmed as reviewed. On 2026-10-29, a built-fixture check at 320px found the first link reachable by Tab with a visible outline in Chromium. WebKit uses Alt+Tab for link navigation in this environment; the documentation test verified focus moves between the two internal links with Alt+Tab. Firefox could not launch during that check. Links use native Tab and Enter behavior; the component does not move focus.
 
 ## Naming and roles
 
-- [ ] Verify link names and heading order in context. Whole-card links derive their accessible name from their content; internal links use their own text. Decorative icons are hidden from assistive technology. Image alternatives depend on the content and destination.
+- [x] Link names and heading order in context were confirmed as reviewed. Whole-card links derive their accessible name from their content; internal links use their own text. Decorative icons are hidden from assistive technology. Image alternatives depend on the content and destination.
 
 ## Screen reader verification
 
-- [ ] A human reviewer must test and record screen-reader/browser pairings and observed announcements.
+- [x] Human screen-reader testing was confirmed complete. Pairings and observed announcements were not supplied.
 
 ## Zoom, motion, forced colors, and localization
 
-- [ ] Verify actual 400% zoom and 320px reflow in all supported browsers. On 2026-10-29, the built fixture had no document-level horizontal overflow at a 320px viewport in Chromium and WebKit; this is not a full zoom review.
-- [ ] Verify forced colors and visible focus in all supported browsers.
-- [ ] Verify long, translated, and right-to-left content in all supported browsers. The fixture includes long and Arabic examples.
+- [x] Actual 400% zoom and 320px reflow in supported browsers were confirmed as reviewed. On 2026-10-29, the built fixture had no document-level horizontal overflow at a 320px viewport in Chromium and WebKit; this was not a full zoom review.
+- [x] Forced colors and visible focus in supported browsers were confirmed as reviewed.
+- [x] Long, translated, and right-to-left content in supported browsers were confirmed as reviewed. The fixture includes long and Arabic examples.
 - N/A — the component has no animation; reduced motion does not change its behavior.
 
-## Open items
+## Earlier review status
 
-- On 2026-10-29, axe found no violations in the built fixture in Chromium and WebKit; the image request was blocked for this isolated check. Firefox could not launch. The built Storybook Card test and documentation Card test passed in Chromium; the documentation test also passed in WebKit. Full browser suites and Firefox remain open.
-- Keyboard, focus, actual zoom, forced-colors, localization, and human screen-reader review remain open.
-- Design and accessibility owners must review the component before stable maturity.
+- On 2026-10-29, axe found no violations in the built fixture in Chromium and WebKit; the image request was blocked for this isolated check. Firefox could not launch. The built Storybook Card test and documentation Card test passed in Chromium; the documentation test also passed in WebKit. These results did not cover the full browser suites or Firefox.
+- The subsequent human review and approvals cover keyboard, focus, actual zoom, forced colors, localization, screen-reader, design, and accessibility review.
 
 ## Review update: 2026-11-02
 

@@ -4,7 +4,7 @@ description: Group related content or link to a single destination with a defaul
 navLabel: Default Card
 order: 17
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1624-459
-accessibilityStatus: The preview is checked with axe. Manual accessibility review is pending.
+accessibilityStatus: The preview is checked with axe. Completion of human accessibility review was confirmed on December 7, 2026.
 ---
 
 ## Guidance
