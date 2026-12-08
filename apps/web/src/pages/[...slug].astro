@@ -19,6 +19,7 @@ import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import accordionMetadata from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
+import inputMetadata from '@colorado-digital-service/colorado-design-system/metadata/input.json';
 import searchMetadata from '@colorado-digital-service/colorado-design-system/metadata/search.json';
 import radioMetadata from '@colorado-digital-service/colorado-design-system/metadata/radio.json';
 import cardMetadata from '@colorado-digital-service/colorado-design-system/metadata/card.json';
@@ -63,6 +64,7 @@ if (
     'card-default',
     'card-icon',
     'combo-box',
+    'input',
     'radio',
     'search',
   ].includes(entry.id)
@@ -193,10 +195,12 @@ if (entry.id === 'icon') {
     {entry.id === 'language-selector' && <LanguageSelectorExamples />}
     {entry.id === 'input' && (
       <>
-        {' '}
-        <h2 id="examples">Examples</h2>
         <InputExamples />
-        <ComponentSummary component="input" figma={entry.data.figma} />
+        <ComponentStatus
+          metadata={inputMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
       </>
     )}
     {(entry.id === 'card-default' || entry.id === 'card-icon') && (

@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.17
+
+### Patch Changes
+
+- Promote Input to stable after accessibility and domain review.
+- @colorado-digital-service/colorado-design-tokens@0.3.17
+
 ## 0.3.16
 
 ### Patch Changes
