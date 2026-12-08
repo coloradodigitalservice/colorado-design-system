@@ -241,19 +241,15 @@ to later phases and are not introduced by this foundation task.
 
 ## CI and failure investigation
 
-The path-selected web job provisions all three browsers and runs the Astro suite
-across them. The Storybook job provisions only Chromium for its existing suite.
-Both upload `test-results/` and `playwright-report/` for seven days even when a
-browser test fails, with console errors, axe attachments, failure screenshots,
-and retained failure traces. HTML reports never open automatically.
+CI runs the Astro suite in separate Chromium, Firefox, and WebKit jobs. The
+Storybook job runs its suite in Chromium. Each job uploads `test-results/` and
+`playwright-report/` for seven days even when a browser test fails, with console
+errors, axe attachments, failure screenshots, and retained failure traces.
+HTML reports never open automatically.
 
-CI downloads browser binaries rather than restoring a separate shared cache,
-following [Playwright's caching guidance](https://playwright.dev/docs/ci#caching-browsers):
-restore time is comparable to download time and Linux libraries still require
-installation. Scope selection avoids provisioning for docs-only changes, each
-app builds once, and the foundation suite is deliberately small. Revisit caching
-only with measured evidence; key any future cache by OS/architecture and the
-resolved Playwright version, and continue installing Linux system dependencies.
+Browser jobs use the pinned Playwright container image with browser binaries
+and system dependencies already installed. Scope selection skips browser jobs
+for docs-only changes.
 
 For failure diagnostics, open the HTML report, follow the axe rule's help URL, and
 inspect the trace and screenshot. After changing the helper or reporter, verify
