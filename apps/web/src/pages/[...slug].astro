@@ -18,6 +18,7 @@ import DividerExamples from '../components/DividerExamples.astro';
 import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
+import selectMetadata from '@colorado-digital-service/colorado-design-system/metadata/select.json';
 import accordionMetadata from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
 import inputMetadata from '@colorado-digital-service/colorado-design-system/metadata/input.json';
 import searchMetadata from '@colorado-digital-service/colorado-design-system/metadata/search.json';
@@ -67,6 +68,7 @@ if (
     'input',
     'radio',
     'search',
+    'select',
   ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
@@ -121,6 +123,16 @@ if (entry.id === 'icon') {
         <AccordionExamples />
         <ComponentStatus
           metadata={accordionMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'select' && (
+      <>
+        <SelectExamples />
+        <ComponentStatus
+          metadata={selectMetadata}
           accessibility={entry.data.accessibilityStatus!}
           figma={entry.data.figma}
         />
@@ -239,7 +251,6 @@ if (entry.id === 'icon') {
       entry.id === 'footer' ||
       entry.id === 'header' ||
       entry.id === 'link' ||
-      entry.id === 'select' ||
       entry.id === 'divider' ||
       entry.id === 'process-list') && (
       <ComponentSummary component={entry.id} figma={entry.data.figma} />
@@ -303,7 +314,6 @@ if (entry.id === 'icon') {
     {entry.id === 'tags' && <TagsExamples />}
     {entry.id === 'videos' && <VideosExamples />}
     {entry.id === 'process-list' && <ProcessListExamples />}
-    {entry.id === 'select' && <SelectExamples />}
     {entry.id === 'in-page-alert' && <InPageAlertExamples mode="remaining" />}
     {entry.id === 'icon' && (
       <section id="icon-examples" aria-labelledby="icon-examples-heading">

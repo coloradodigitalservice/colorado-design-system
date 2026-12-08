@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.18
+
+### Patch Changes
+
+- 3b8bcaf: Mark Select as stable after accessibility review. Update its documentation with the shared Hero, in-page navigation, and examples for default, disabled, error, and success states. Native Select markup and behavior are unchanged.
+- @colorado-digital-service/colorado-design-tokens@0.3.18
+
 ## 0.3.17
 
 ### Patch Changes
