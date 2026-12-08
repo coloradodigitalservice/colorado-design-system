@@ -27,8 +27,9 @@ jobs. The selected jobs add these checks:
 - `code`: workspace validation, token drift, lint, root TypeScript checking,
   Vitest, and package/static-consumer builds.
 - `web`: token drift, lint, the Astro site and dependency builds (including Astro
-  validation and generated internal links/anchors), Chromium/Firefox/WebKit smoke/axe checks,
-  and a second build with the GitHub Pages base path (`/colorado-design-system`).
+  validation and generated internal links/anchors), and browser checks. Chromium,
+  Firefox, and WebKit run in parallel jobs with one Playwright worker each.
+  The Chromium job also builds with the GitHub Pages base path (`/colorado-design-system`).
 - `storybook`: token drift, lint, Storybook and dependency builds (including its
   own TypeScript project), and Chromium smoke/axe checks of every built story.
 
@@ -40,9 +41,10 @@ browsers or APT packages during each run. The `scope`, `repository`, `code`,
 and `foundation` jobs remain host-based.
 
 `foundation` always runs after the other jobs. It fails if any selected job fails
-or is cancelled. Configure **foundation** as the required status check in the
-repository ruleset; conditional jobs can legitimately be skipped. Workflow-level
-path exclusions are avoided so the required check receives a result on every PR.
+or is cancelled, including any browser in the web matrix. Configure
+**foundation** as the required status check in the repository ruleset.
+Conditional jobs can be skipped. Workflow-level path exclusions are avoided
+so the required check receives a result on every PR.
 
 ## Release readiness and merge protection
 
@@ -120,8 +122,9 @@ Firefox refuses to launch when those users do not match.
 ## Inspect failures and artifacts
 
 Open the PR's **Checks** tab or the repository's **Actions → Foundation** run.
-Start with the failing job and step. For browser failures, download that app's
-`<app>-browser-results-<sha>` artifact and open a retained trace:
+Start with the failing job and step. For browser failures, download the
+`<project>-browser-results-<sha>` artifact and open a retained trace. The
+project is `web`, `web-firefox`, `web-webkit`, or `storybook`:
 
 ```sh
 pnpm exec playwright show-trace path/to/trace.zip
@@ -130,14 +133,14 @@ pnpm exec playwright show-trace path/to/trace.zip
 Both apps upload HTML reports and test results for seven days, even on failure.
 Reports include axe JSON, console diagnostics, failure screenshots, and traces.
 See [browser testing conventions](../tests/README.md) for configuration extension
-and visual baseline guidance. Successful browser jobs
-upload `web-preview-<sha>` and `storybook-preview-<sha>` for fourteen days. These
+and visual baseline guidance. Successful Chromium and Storybook jobs upload
+`web-preview-<sha>` and `storybook-preview-<sha>` for fourteen days. These
 ZIP artifacts contain `apps/web/dist` or `apps/storybook/storybook-static` contents;
 extract a preview and serve its root with a local static HTTP server. Each job
 uploads to a distinct name. These are downloadable review builds. Hosted previews
 require a separately approved and connected static host.
 
-After uploading the root-path web preview, the web job rebuilds with
+After uploading the root-path web preview, the Chromium job rebuilds with
 `PUBLIC_BASE_PATH=/colorado-design-system` and checks generated links and assets.
 The web build declares this variable as a Turbo cache input so the root and
 Pages builds cannot reuse each other's output. This catches deployment-only
