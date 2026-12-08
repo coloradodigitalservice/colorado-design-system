@@ -22,8 +22,8 @@ Do not use Select for:
 - Multiple selections: use Checkboxes or a Multi-select Tag component.
 - Actions such as logging out or deleting: use a Menu or Button.
 
-Select is native-only. A future **Combo Box** would provide a separate searchable
-or filterable widget with its own accessibility pattern. Multi-select,
+Select is native-only. [Combo Box](../combo-box/) provides a separate filterable
+widget with its own accessibility pattern. Multi-select,
 async-loaded lists, and custom-rendered dropdown panels are outside this
 component's scope. Native type-ahead jumps to matching options; it does not
 filter the list.
@@ -47,9 +47,9 @@ and `change` events when an application needs the selected value; there are no
 CoDS events or methods.
 
 The canonical fixture, metadata, and generated examples are exported at
-`@coloradodigitalservice/colorado-design-system/fixtures/select.html`,
-`@coloradodigitalservice/colorado-design-system/metadata/select.json`, and
-`@coloradodigitalservice/colorado-design-system/examples/select.json`.
+`@colorado-digital-service/colorado-design-system/fixtures/select.html`,
+`@colorado-digital-service/colorado-design-system/metadata/select.json`, and
+`@colorado-digital-service/colorado-design-system/examples/select.json`.
 This page and Storybook render those same examples.
 
 ## States and validation

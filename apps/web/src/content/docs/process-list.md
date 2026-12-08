@@ -32,7 +32,7 @@ The list stays in a single column at narrow widths. Text wraps beside the marker
 
 Deploy the packaged icon sprite and replace `/icons/sprite.svg` with its public URL. See [Sprite URL and deployment path](../icon/#sprite-url-and-deployment-path). Process List requires no JavaScript. The underlying ordered list remains available when styles are unavailable.
 
-The fixture, metadata, and examples are available from `@coloradodigitalservice/colorado-design-system` under `fixtures/process-list.html`, `metadata/process-list.json`, and `examples/process-list.json`.
+The fixture, metadata, and examples are available from `@colorado-digital-service/colorado-design-system` under `fixtures/process-list.html`, `metadata/process-list.json`, and `examples/process-list.json`.
 
 ## Accessibility and review status
 

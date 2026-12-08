@@ -7,7 +7,7 @@ import {
 } from './selection.mjs';
 
 const spriteImport =
-  '@coloradodigitalservice/colorado-design-system/icons/sprite.svg';
+  '@colorado-digital-service/colorado-design-system/icons/sprite.svg';
 const virtualId = '\0cods:phosphor-sprite-url';
 const marker = '__CODS_PHOSPHOR_SPRITE_URL__';
 const devPath = '@cods-icons/sprite.svg';

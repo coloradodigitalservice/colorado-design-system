@@ -27,11 +27,14 @@ The install script provisions Chromium, Firefox, and WebKit. On Linux use
 system libraries (this may require sudo). Re-run installation after a Playwright
 upgrade. Local binaries live in Playwright's OS-specific cache outside the repo;
 repeat installations reuse the matching browser revisions.
+Keep the root `playwright-core` pin aligned with `@playwright/test` so Axe's
+Playwright peer dependency uses the same types as the test runner.
 
 `pnpm check` builds both sites before running browser tests. `pnpm test:browser`
 expects those builds to exist and starts/stops local static previews itself.
 It never targets a deployed environment. Ports 4321 and 6006 must be free; multi-page previews return real 404s for missing routes. Strict
-ports and disabled server reuse prevent accidentally testing a development server.
+ports and disabled server reuse prevent accidentally testing a development server. The two
+previews bypass Vite's project-wide process lock so they can serve their separate builds together.
 
 For a faster scoped run:
 
@@ -200,6 +203,17 @@ so the visited-link rule is verified by reading the compiled rule: the last
 focused trigger's ring and its forced-colors system highlight. Build the design
 system (`pnpm build`) before running it. See [ADR-007](../docs/adrs/007-cascade-layer-order.md).
 
+The documentation shell renders `<main id="main-content" class="cods-docs-main"
+tabindex="-1">` as the skip link's destination. The negative tabindex is
+intentional: it lets the skip link move keyboard and screen-reader context into
+the content without adding the landmark to the Tab order. Because USWDS draws a
+ring on every focused `[tabindex]` element, `site.css` suppresses the outline on
+`.cods-docs-main:focus` only. Never remove the tabindex to hide the ring, and
+never widen the suppression to descendants. `web-shell-focus.spec.ts` guards this
+contract: pointer clicks and skip-link activation leave no container ring, the
+skip link and the next Tab stop inside main keep visible indicators (including in
+Chromium's forced-colors emulation), and main keeps `tabindex="-1"`.
+
 ## Visual regression conventions
 
 Use `await expect(page.getByRole(...)).toHaveScreenshot('descriptive-state.png')`
@@ -227,19 +241,15 @@ to later phases and are not introduced by this foundation task.
 
 ## CI and failure investigation
 
-The path-selected web job provisions all three browsers and runs the Astro suite
-across them. The Storybook job provisions only Chromium for its existing suite.
-Both upload `test-results/` and `playwright-report/` for seven days even when a
-browser test fails, with console errors, axe attachments, failure screenshots,
-and retained failure traces. HTML reports never open automatically.
+CI runs the Astro suite in separate Chromium, Firefox, and WebKit jobs. The
+Storybook job runs its suite in Chromium. Each job uploads `test-results/` and
+`playwright-report/` for seven days even when a browser test fails, with console
+errors, axe attachments, failure screenshots, and retained failure traces.
+HTML reports never open automatically.
 
-CI downloads browser binaries rather than restoring a separate shared cache,
-following [Playwright's caching guidance](https://playwright.dev/docs/ci#caching-browsers):
-restore time is comparable to download time and Linux libraries still require
-installation. Scope selection avoids provisioning for docs-only changes, each
-app builds once, and the foundation suite is deliberately small. Revisit caching
-only with measured evidence; key any future cache by OS/architecture and the
-resolved Playwright version, and continue installing Linux system dependencies.
+Browser jobs use the pinned Playwright container image with browser binaries
+and system dependencies already installed. Scope selection skips browser jobs
+for docs-only changes.
 
 For failure diagnostics, open the HTML report, follow the axe rule's help URL, and
 inspect the trace and screenshot. After changing the helper or reporter, verify
