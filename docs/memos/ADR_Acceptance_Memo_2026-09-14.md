@@ -84,6 +84,8 @@ This follows the owning GitHub organization and project naming convention more c
 
 The same naming convention should be applied to the monorepo package directories, documentation references, release archives, and public examples wherever practical:
 
+**2026-12-08 scope update:** The original `@coloradodigitalservice` scope was unavailable for publication. The existing public `@colorado-digital-service` packages already use the `colorado-design-*` names, so this scope supersedes the earlier recommendation. Continue the repository's `0.x` development releases on the `dev` dist-tag; this scope change does not constitute approval of the supported `1.0.x` release.
+
 ```text
 colorado-design-system/
 ├── apps/

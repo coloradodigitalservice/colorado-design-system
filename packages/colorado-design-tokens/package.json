@@ -1,8 +1,7 @@
 {
-  "name": "@coloradodigitalservice/colorado-design-tokens",
-  "version": "0.2.31",
+  "name": "@colorado-digital-service/colorado-design-tokens",
+  "version": "0.3.20",
   "license": "MIT",
-  "private": true,
   "repository": {
     "type": "git",
     "url": "https://github.com/coloradodigitalservice/colorado-design-system.git",
@@ -17,7 +16,7 @@
   "devDependencies": {
     "ajv": "8.20.0",
     "jsonc-parser": "3.3.1",
-    "style-dictionary": "5.7.0"
+    "style-dictionary": "5.8.0"
   },
   "type": "module",
   "files": [

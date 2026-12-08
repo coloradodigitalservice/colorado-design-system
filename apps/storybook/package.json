@@ -10,16 +10,16 @@
   "scripts": {
     "validate": "node ../../scripts/check-workspace.mjs --workspace apps/storybook && pnpm typecheck",
     "dev": "storybook dev --host 127.0.0.1 -p 6006 --exact-port --no-open",
-    "build": "pnpm --filter @coloradodigitalservice/colorado-design-system build && storybook build",
+    "build": "pnpm --filter @colorado-digital-service/colorado-design-system build && storybook build",
     "typecheck": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@coloradodigitalservice/colorado-design-system": "workspace:*",
-    "@coloradodigitalservice/colorado-design-tokens": "workspace:*"
+    "@colorado-digital-service/colorado-design-system": "workspace:*",
+    "@colorado-digital-service/colorado-design-tokens": "workspace:*"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "10.6.2",
-    "@storybook/html-vite": "10.6.2",
-    "storybook": "10.6.2"
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/html-vite": "10.6.9",
+    "storybook": "10.6.9"
   }
 }

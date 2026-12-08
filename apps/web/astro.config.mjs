@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import { codsIcons } from '@coloradodigitalservice/colorado-design-system/icons/vite';
+import { codsIcons } from '@colorado-digital-service/colorado-design-system/icons/vite';
 
 const basePath = process.env.PUBLIC_BASE_PATH ?? '';
 

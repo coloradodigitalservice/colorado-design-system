@@ -19,7 +19,7 @@ Place the language selector in the site header, at the top right above or beside
 The links remain visible without JavaScript. To enable every disclosure on the page, call `initAllLanguageSelector` after the markup is in the document:
 
 ```js
-import { initAllLanguageSelector } from '@coloradodigitalservice/colorado-design-system';
+import { initAllLanguageSelector } from '@colorado-digital-service/colorado-design-system';
 initAllLanguageSelector();
 ```
 
@@ -29,7 +29,7 @@ initAllLanguageSelector();
 import {
   initLanguageSelector,
   destroyLanguageSelector,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const selector = document.querySelector('[data-cods-language-selector]');
 initLanguageSelector(selector);

@@ -4,6 +4,13 @@
 **Date:** 2026-11-02  
 **Reviewer:** automated implementation review
 
+## Review update — 2026-12-08
+
+The user reported verbal confirmation of completed manual testing and required
+accessibility-lead and State/domain approvals. The screen-reader/browser
+pairing and observed behavior were not provided and are needed to complete
+the evidence and promote the component.
+
 ## CODS-P4-021 hardening — 2026-11-20
 
 Developer first pass for Phase 4 (CDS-135). Manual QA, State domain acceptance,

@@ -26,7 +26,7 @@ To highlight the current section as the page scrolls, initialize the component:
 import {
   initAllInPageNavigation,
   destroyInPageNavigation,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 initAllInPageNavigation();
 // Before removing a navigation from the page:

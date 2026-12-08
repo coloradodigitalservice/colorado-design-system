@@ -4,7 +4,7 @@ description: Unordered lists with decorative icons that reinforce each item.
 navLabel: Icon List
 order: 13
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=4179-18151
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is reported complete; screen-reader details are needed for the evidence.
 ---
 
 ## Guidance
@@ -46,7 +46,7 @@ Icon List has no component custom properties. Its sizes and spacing come from th
 
 ### Adding icons
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The component needs no JavaScript.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The component needs no JavaScript.
 
 Reference icons from the packaged SVG sprite by Phosphor name. Deploy the sprite and replace `/icons/sprite.svg` in the example with its public path; see [Sprite URL and deployment path](../icon/#sprite-url-and-deployment-path).
 

@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/html-vite';
 // story cannot drift from the contract fixture (component-contract.md section 2).
 import '../../../../packages/colorado-design-system/src/components/icon/icon.scss';
 import fixtureHtml from '../../../../packages/colorado-design-system/src/components/icon/icon.fixture.html?raw';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 
 const meta = {
   title: 'Components/Icon',

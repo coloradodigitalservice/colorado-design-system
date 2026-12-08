@@ -224,11 +224,11 @@ describe('State design references and consumers', () => {
       join(packageRoot, '../colorado-design-system/package.json'),
     );
     const manifest = requireFromCore.resolve(
-      '@coloradodigitalservice/colorado-design-tokens/package.json',
+      '@colorado-digital-service/colorado-design-tokens/package.json',
     );
     expect(resolve(manifest)).toBe(join(packageRoot, 'package.json'));
     const result = sass.compileString(
-      `@use '@coloradodigitalservice/colorado-design-tokens' as tokens; .cods-token-probe { color: tokens.$color-text-primary; padding: tokens.$space-sm; border-radius: tokens.$radius-sm; font-size: tokens.$font-size-sm; }`,
+      `@use '@colorado-digital-service/colorado-design-tokens' as tokens; .cods-token-probe { color: tokens.$color-text-primary; padding: tokens.$space-sm; border-radius: tokens.$radius-sm; font-size: tokens.$font-size-sm; }`,
       {
         loadPaths: [
           join(packageRoot, '../colorado-design-system/node_modules'),
@@ -645,7 +645,7 @@ describe('component inventory completeness', () => {
     ).toThrow('Accordion: stylesheet dependency space.4xl is undocumented');
   });
   it('extracts CSS and namespaced Sass token references without including component properties or comments', () => {
-    const styles = `@use '@coloradodigitalservice/colorado-design-tokens' as ds;
+    const styles = `@use '@colorado-digital-service/colorado-design-tokens' as ds;
       .cods-probe { background: url(https://example.test/image.svg); padding: ds.$space-lg; font-size: var(--cods-font-size-mobile-body); --cods-probe-padding: 1px; }
       /* --cods-space-unused */`;
     expect(extractTokenDependencies(styles, catalog)).toEqual([

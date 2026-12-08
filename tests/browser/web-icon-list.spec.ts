@@ -52,7 +52,7 @@ test('icon list page follows the component page outline', async ({
 
   const status = page.locator('[data-cods-docs-status]');
   await expect(status).toContainText(
-    'Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is pending.',
+    'Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is reported complete; screen-reader details are needed for the evidence.',
   );
   await expect(status).not.toContainText(/WCAG/);
   await expect(
@@ -68,6 +68,38 @@ test('icon list page follows the component page outline', async ({
     ),
   ).toBe(true);
   await expectAccessible(page, testInfo);
+});
+
+test('hero and page navigation cover the icon list sections', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/icon-list/');
+  const hero = page.locator('main > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Icon List');
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'Unordered lists with decorative icons that reinforce each item.',
+  );
+  await expect(page.locator('article .cods-docs-lead')).toHaveCount(0);
+
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  for (const [name, id] of sections) {
+    const link = navigation.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`section#${id} > h2`)).toHaveText(name);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
 });
 
 test('preview icon lists keep their responsive layout', async ({ page }) => {
