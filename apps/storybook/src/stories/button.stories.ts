@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/button.json';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/button.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/button.html?raw';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
+import examples from '@colorado-digital-service/colorado-design-system/examples/button.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/button.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/button.html?raw';
 
 function renderState(state: string) {
   const example = examples.examples.find((example) => example.state === state);

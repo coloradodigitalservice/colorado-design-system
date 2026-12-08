@@ -139,7 +139,7 @@ describe('source-driven icon selection', () => {
   });
 
   it('finds literal fixture references and statically enumerable template choices', () => {
-    const source = `import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+    const source = `import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 <use href="/icons/sprite.svg#house"></use>
 const first = \`\${spriteUrl}#info\`;
 const second = \`\${spriteUrl}#\${isUp ? 'caret-up' : 'caret-down'}\`;
@@ -279,7 +279,7 @@ const third = spriteUrl + '#arrow-right';`;
         ),
       ).toThrow(/example\.html:2:.*(?:unknown|dynamic|missing)/i);
     }
-    const source = `import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+    const source = `import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 const href = spriteUrl + '#' + runtimeId;`;
     expect(() => collectIconReferences(library, source, 'dynamic.ts')).toThrow(
       /dynamic\.ts:2:.*(?:dynamic|concatenated)/i,
@@ -333,7 +333,7 @@ function fixture(base = '/') {
   );
   writeFileSync(
     join(root, 'entry.js'),
-    `import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+    `import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 document.body.insertAdjacentHTML('beforeend', \`<svg><use href="\${spriteUrl}#info"></use></svg>\`);`,
   );
   return {
@@ -616,7 +616,7 @@ describe('Vite icon integration', () => {
     writeFileSync(
       join(root, 'entry.js'),
       `import './old.html';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 document.body.insertAdjacentHTML('beforeend', \`<svg><use href="\${spriteUrl}#info"></use></svg>\`);`,
     );
     config.build = { watch: {} };
@@ -680,7 +680,7 @@ document.body.insertAdjacentHTML('beforeend', \`<svg><use href="\${spriteUrl}#in
       });
       writeFileSync(
         join(root, 'entry.js'),
-        `import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+        `import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 document.body.insertAdjacentHTML('beforeend', \`<svg><use href="\${spriteUrl}#warning"></use></svg>\`);`,
       );
       await vi.waitFor(

@@ -29,7 +29,7 @@ export function extractTokenDependencies(styles, catalog) {
   for (const match of source.matchAll(/--cods-([a-z0-9-]+)/g))
     collect(match[1]);
   for (const declaration of source.matchAll(
-    /@use\s+['"]@coloradodigitalservice\/colorado-design-tokens['"](?:\s+as\s+([\w*-]+))?/g,
+    /@use\s+['"]@colorado-digital-service\/colorado-design-tokens['"](?:\s+as\s+([\w*-]+))?/g,
   )) {
     const namespace = declaration[1] ?? 'colorado-design-tokens';
     const pattern =

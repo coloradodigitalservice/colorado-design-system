@@ -4,7 +4,7 @@ description: Horizontal separators for sections and related items.
 navLabel: Divider
 order: 17
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1527-636
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review, including screen readers, 400% zoom, and forced colors, is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility checks were completed for all states.
 ---
 
 ## Guidance

@@ -33,9 +33,9 @@ provided; never render an empty message. Replace example links with useful servi
 or recovery actions. No JavaScript import is required.
 
 The package exports the canonical fixture at
-`@coloradodigitalservice/colorado-design-system/fixtures/in-page-alert.html`,
-examples at `@coloradodigitalservice/colorado-design-system/examples/in-page-alert.json`,
-and metadata at `@coloradodigitalservice/colorado-design-system/metadata/in-page-alert.json`.
+`@colorado-digital-service/colorado-design-system/fixtures/in-page-alert.html`,
+examples at `@colorado-digital-service/colorado-design-system/examples/in-page-alert.json`,
+and metadata at `@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json`.
 This page and Storybook share those examples.
 
 ## Live regions and dynamic updates

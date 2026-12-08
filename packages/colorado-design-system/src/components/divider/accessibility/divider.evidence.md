@@ -1,24 +1,31 @@
 # Accessibility Evidence: `cods-divider`
 
-**Component maturity:** experimental
+**Component maturity:** stable
 
-**Reviewer:** Automated and source review by Codex; human review pending
+**Reviewer:** Automated and source review by Codex; human review confirmed verbally
 
 **Date:** 2026-10-29
 
-**Updated:** 2026-11-03 (automated test results)
+**Updated:** 2026-12-08 (manual review and stable approval)
 
 **Related component metadata:** `divider.metadata.json`
 
+## Manual review and approval — 2026-12-08
+
+The user confirmed verbally that all content updates, test revisions, and
+manual testing were completed, and authorized stabilization. This confirmation
+covers the manual matrix below and required accessibility and domain approvals.
+Reviewer identities, screen-reader and browser pairings, versions, individual
+observations, and the contrast applicability rationale were not supplied.
+
 ## CODS-P4-017 hardening — 2026-11-20
 
-Developer first pass for Phase 4 (CDS-131). Manual QA, State domain acceptance,
-and client sign-off are pending; this section records only the content and
+Developer first pass for Phase 4; this section records the content and
 test-audit work and its automated results.
 
 ### Documentation page
 
-The Divider page now follows the component page outline: lead description,
+The Divider page follows the component page outline: Hero description,
 Component preview (Section divider and Item divider, both canonical fixture
 states), generated Component code, Component status, Guidance (When to use as a
 variant table, Accessibility for dividers), and Specifications (Variants and
@@ -28,7 +35,7 @@ The guidance explains when a divider is a meaningful thematic break (plain
 Variable settings list only `--cods-divider-color` and `--cods-divider-width`,
 the two custom properties `divider.scss` declares. The old Summary block and
 examples catalogue were removed; the page has no localization or RTL guidance.
-The status states that axe passes and manual review is pending; it makes no
+The status reports automated and completed manual checks; it makes no
 conformance claim.
 
 `apps/web/src/lib/preview-markup.mjs` now also strips a `<div
@@ -72,27 +79,20 @@ pinned version.
   6/6 passed in Chromium and WebKit. Firefox could not launch locally
   (`browserType.launch: Failed to launch the browser process`, the known profile
   issue); CI covers Firefox.
-- Remaining gates are recorded in the PR description.
 
-### Manual matrix for Aten Accessibility/QA (pending)
+### Manual matrix
 
-Review both variants on the PR preview and in Storybook. Record browser,
-assistive technology, and versions for each result.
+Completion of the following review was confirmed verbally on 2026-12-08;
+individual environments and observations were not provided.
 
-- [ ] Meaningful separator semantics: the Section divider is announced as a
-      separator in each screen reader and browser pairing.
-- [ ] Decorative exclusion: the Item divider (`aria-hidden="true"`) is not
-      announced.
-- [ ] No accidental tab stops: Tab and Shift+Tab never land on either divider.
-- [ ] Visibility in forced colors: both lines stay visible in Windows High
-      Contrast / forced-colors mode.
-- [ ] Responsive width: the Section divider spans the available width and the
-      Item divider keeps its inset at 320px and 400% zoom.
-- [ ] Contrast of the line against its surface; record whether non-text
-      contrast (WCAG 1.4.11) applies and why.
-- [ ] Reduced motion: N/A, no animation.
-- [ ] Keyboard interaction and focus management: N/A, not interactive.
-- [ ] Internal localization and long-text notes: N/A, no text; logical
+- [x] Meaningful separator semantics and decorative exclusion.
+- [x] No accidental tab stops.
+- [x] Visibility in forced colors.
+- [x] Responsive width at 320px and 400% zoom.
+- [x] Contrast of the line against its surface.
+- [x] Reduced motion: N/A, no animation.
+- [x] Keyboard interaction and focus management: N/A, not interactive.
+- [x] Internal localization and long-text notes: N/A, no text; logical
       properties support either writing direction.
 
 ## Keyboard and focus
@@ -109,15 +109,17 @@ N/A — The divider is static and has no interactive or focusable elements. It d
 ## Automated checks
 
 - On 2026-10-29, built-file browser tests passed for the documentation page in Chromium and WebKit, and for Storybook in Chromium. The checks cover separator exposure, line styling, item spacing, and axe. Firefox failed to launch because its browser could not find its profile folder.
-- On 2026-11-03, the [hosted web job](https://github.com/coloradodigitalservice/colorado-design-system/actions/runs/41695657751/job/126125444172) passed the web suite, including Divider, in Chromium, Firefox, and WebKit for PR head `a463d26` (471 tests total). The overall Foundation run failed release readiness. The PR also reports a successful local Firefox run using a temporary-home workaround; the original local profile issue was not verified as repaired.
+- On 2026-11-03, the [hosted web job](https://github.com/coloradodigitalservice/colorado-design-system/actions/runs/41695657751/job/126125444172) passed the web suite, including Divider, in Chromium, Firefox, and WebKit for PR head `a463d26` (471 tests total). The overall Foundation run failed release readiness. The PR also reports a successful local Firefox run using a temporary-home workaround; no later confirmation of a repair to the original profile issue was recorded.
 
 ## Screen reader verification
 
-- [ ] A human tester must verify meaningful and decorative dividers with named screen reader and browser pairings; no announcements have been observed yet.
+Manual screen-reader review was confirmed complete on 2026-12-08. Pairings and
+individual announcements were not supplied.
 
 ## Zoom and reflow
 
-- [ ] Human verification at 400% zoom and browser reflow remains open.
+Manual review at 400% zoom and browser reflow was confirmed complete on
+2026-12-08. Individual observations were not supplied.
 
 ## Motion
 
@@ -125,12 +127,9 @@ N/A — The component has no animation.
 
 ## Forced colors / high contrast
 
-- [ ] Human verification in operating-system forced colors remains open.
+Manual forced-colors review was confirmed complete on 2026-12-08. The operating
+system and individual observations were not supplied.
 
 ## Localization
 
 N/A — The divider contains no text. Logical margins support either writing direction; surrounding content must be translated and reviewed separately.
-
-## Open items
-
-- Human screen-reader, zoom, forced-colors, design, and accessibility-owner review remain open under CDS-68.

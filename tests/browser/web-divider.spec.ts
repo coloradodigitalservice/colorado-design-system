@@ -34,8 +34,10 @@ test('divider page follows the component page outline', async ({
   );
 
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Divider maturity is experimental');
-  await expect(status).toContainText('Manual accessibility review');
+  await expect(status).toContainText('Divider maturity is stable');
+  await expect(status).toContainText(
+    'Manual accessibility checks were completed',
+  );
   await expect(status).toContainText(
     'Divider is CoDS-authored; USWDS has no equivalent.',
   );
@@ -58,6 +60,37 @@ test('divider page follows the component page outline', async ({
     ),
   ).toBe(true);
   await expectAccessible(page, testInfo);
+});
+
+test('divider page has a Hero and working section navigation', async ({
+  page,
+}) => {
+  await page.goto('/divider/');
+  const hero = page.locator('main > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Divider');
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'Horizontal separators for sections and related items.',
+  );
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(toc.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  for (const [name, id] of sections) {
+    const link = toc.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`section#${id} > h2`)).toHaveText(name);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
 });
 
 test('divider semantics, token styling, and inset', async ({
