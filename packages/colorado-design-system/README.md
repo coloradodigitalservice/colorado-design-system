@@ -135,6 +135,13 @@ Checkbox uses native inputs and works without a controller. Set the native
 and the [accessibility evidence](src/components/checkbox/accessibility/checkbox.evidence.md)
 records the review.
 
+## Divider (stable)
+
+Divider uses semantic HTML and works without a controller. The
+[Divider page](../../apps/web/src/content/docs/divider.md) documents usage,
+and the [accessibility evidence](src/components/divider/accessibility/divider.evidence.md)
+records the review.
+
 ## Radio Buttons (stable)
 
 Radio Buttons use native inputs and work without a controller. The

@@ -27,6 +27,7 @@ import cardMetadata from '@colorado-digital-service/colorado-design-system/metad
 import breadcrumbsMetadata from '@colorado-digital-service/colorado-design-system/metadata/breadcrumbs.json';
 import checkboxMetadata from '@colorado-digital-service/colorado-design-system/metadata/checkbox.json';
 import comboBoxMetadata from '@colorado-digital-service/colorado-design-system/metadata/combo-box.json';
+import dividerMetadata from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -65,6 +66,7 @@ if (
     'card-default',
     'card-icon',
     'combo-box',
+    'divider',
     'input',
     'radio',
     'search',
@@ -243,7 +245,16 @@ if (entry.id === 'icon') {
       </>
     )}
     {entry.id === 'link' && <LinkExamples />}
-    {entry.id === 'divider' && <DividerExamples />}
+    {entry.id === 'divider' && (
+      <>
+        <DividerExamples />
+        <ComponentStatus
+          metadata={dividerMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {(entry.id === 'videos' ||
       entry.id === 'tags' ||
       entry.id === 'hero' ||
@@ -251,7 +262,6 @@ if (entry.id === 'icon') {
       entry.id === 'footer' ||
       entry.id === 'header' ||
       entry.id === 'link' ||
-      entry.id === 'divider' ||
       entry.id === 'process-list') && (
       <ComponentSummary component={entry.id} figma={entry.data.figma} />
     )}
