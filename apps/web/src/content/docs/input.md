@@ -4,7 +4,7 @@ description: Native text inputs with labels, hints, and validation feedback.
 navLabel: Input
 order: 13
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=72-76
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility checks were completed for all states.
 ---
 
 ## Guidance

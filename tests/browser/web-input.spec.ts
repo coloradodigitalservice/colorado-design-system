@@ -4,6 +4,29 @@ test('native input states, labels, descriptions, focus, and reflow', async ({
   page,
 }, testInfo) => {
   await page.goto('/input/');
+  const hero = page.locator('main > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Input');
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'Native text inputs with labels, hints, and validation feedback.',
+  );
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  for (const [name, id] of sections) {
+    await expect(
+      navigation.getByRole('link', { name, exact: true }),
+    ).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`h2#${id}, section#${id} > h2`)).toHaveText(name);
+  }
   for (const heading of [
     'Component preview',
     'Component code',
@@ -25,7 +48,10 @@ test('native input states, labels, descriptions, focus, and reflow', async ({
       page.getByRole('heading', { name: removed, exact: true }),
     ).toHaveCount(0);
   await expect(page.locator('[data-cods-docs-status]')).toContainText(
-    'Manual accessibility review is pending',
+    'Manual accessibility checks were completed for all states',
+  );
+  await expect(page.locator('[data-cods-docs-status]')).toContainText(
+    'Input maturity is stable',
   );
   const states = page.locator('[data-cods-docs-preview-state]');
   await expect(states).toHaveCount(12);
