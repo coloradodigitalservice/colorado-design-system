@@ -36,7 +36,7 @@ and branding are not CoDS marks.
 For Vite-based projects, add the package's build plugin:
 
 ```js
-import { codsIcons } from '@coloradodigitalservice/colorado-design-system/icons/vite';
+import { codsIcons } from '@colorado-digital-service/colorado-design-system/icons/vite';
 
 export default { plugins: [codsIcons()] };
 ```
@@ -45,7 +45,7 @@ Import the sprite URL in the module that renders an icon and use a literal
 Regular ID:
 
 ```js
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 
 const homeIcon = `${spriteUrl}#house`;
 ```

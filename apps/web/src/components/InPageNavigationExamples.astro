@@ -1,7 +1,7 @@
 ---
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/in-page-navigation.html?raw';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/in-page-navigation.json';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/in-page-navigation.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/in-page-navigation.html?raw';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-navigation.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/in-page-navigation.json';
 import CodeExamples from './CodeExamples.astro';
 ---
 
@@ -9,7 +9,7 @@ import CodeExamples from './CodeExamples.astro';
 <CodeExamples metadata={metadata} examples={examples.examples} />
 
 <script>
-  import { initAllInPageNavigation } from '@coloradodigitalservice/colorado-design-system';
+  import { initAllInPageNavigation } from '@colorado-digital-service/colorado-design-system';
   const examples = document.querySelector('[data-cods-docs-in-page-examples]');
   if (examples) initAllInPageNavigation(examples);
 </script>

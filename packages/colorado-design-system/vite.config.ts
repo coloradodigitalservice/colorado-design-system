@@ -115,7 +115,7 @@ export default defineConfig({
     rollupOptions: {
       // Mark external dependencies so they aren't bundled
       external: (id) =>
-        id === '@coloradodigitalservice/colorado-design-tokens' ||
+        id === '@colorado-digital-service/colorado-design-tokens' ||
         packageAssets.isExternal(id),
     },
     outDir: 'dist',

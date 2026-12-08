@@ -387,7 +387,7 @@ async function openCopiedExample(
 
   const importMap = JSON.stringify({
     imports: {
-      '@coloradodigitalservice/colorado-design-system':
+      '@colorado-digital-service/colorado-design-system':
         '/__cods-toast-snippet__/package.mjs',
     },
   });

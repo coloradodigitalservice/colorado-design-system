@@ -1,4 +1,12 @@
-# @coloradodigitalservice/colorado-design-system
+# @colorado-digital-service/colorado-design-system
+
+## 0.3.16
+
+### Patch Changes
+
+- Align the published package names with the established Colorado Digital Service npm scope.
+- Updated dependencies
+  - @colorado-digital-service/colorado-design-tokens@0.3.16
 
 ## 0.3.15
 

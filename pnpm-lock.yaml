@@ -247,10 +247,10 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@coloradodigitalservice/colorado-design-system':
+      '@colorado-digital-service/colorado-design-system':
         specifier: workspace:*
         version: link:../../packages/colorado-design-system
-      '@coloradodigitalservice/colorado-design-tokens':
+      '@colorado-digital-service/colorado-design-tokens':
         specifier: workspace:*
         version: link:../../packages/colorado-design-tokens
     devDependencies:
@@ -266,10 +266,10 @@ importers:
 
   apps/web:
     dependencies:
-      '@coloradodigitalservice/colorado-design-system':
+      '@colorado-digital-service/colorado-design-system':
         specifier: workspace:*
         version: link:../../packages/colorado-design-system
-      '@coloradodigitalservice/colorado-design-tokens':
+      '@colorado-digital-service/colorado-design-tokens':
         specifier: workspace:*
         version: link:../../packages/colorado-design-tokens
       astro:
@@ -282,13 +282,13 @@ importers:
 
   examples/static-html:
     dependencies:
-      '@coloradodigitalservice/colorado-design-system':
+      '@colorado-digital-service/colorado-design-system':
         specifier: workspace:*
         version: link:../../packages/colorado-design-system
 
   packages/colorado-design-system:
     dependencies:
-      '@coloradodigitalservice/colorado-design-tokens':
+      '@colorado-digital-service/colorado-design-tokens':
         specifier: workspace:*
         version: link:../colorado-design-tokens
       '@uswds/uswds':

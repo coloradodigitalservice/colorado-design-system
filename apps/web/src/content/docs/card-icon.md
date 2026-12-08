@@ -58,6 +58,6 @@ Icon cards use the [CoDS icon sprite](../icon/). Use the medium size (`cods-icon
 
 ### Setup and limitations
 
-- Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Cards need no JavaScript.
+- Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Cards need no JavaScript.
 - Cards don't expose component-level custom properties. Colors, borders, and spacing come from the approved design tokens.
 - The package publishes the icon card fixtures in `fixtures/card-icon.html`.

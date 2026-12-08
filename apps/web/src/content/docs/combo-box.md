@@ -67,13 +67,13 @@ Markup that doesn't meet these requirements is left as a native select, and the 
 
 ### Initializing the controller
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The controller bundles the pinned USWDS combo box behavior, so don't run a separate USWDS auto-initializer on these roots.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The controller bundles the pinned USWDS combo box behavior, so don't run a separate USWDS auto-initializer on these roots.
 
 ```js
 import {
   initAllComboBox,
   destroyComboBox,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 initAllComboBox();
 

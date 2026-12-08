@@ -32,8 +32,8 @@ example labels and destinations with links that are relevant to your agency.
 ## Use the package
 
 Follow [Getting started](../getting-started/) to install the development release
-and load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and
-`@coloradodigitalservice/colorado-design-system/styles.css` once. Use the
+and load `@colorado-digital-service/colorado-design-tokens/tokens.css` and
+`@colorado-digital-service/colorado-design-system/styles.css` once. Use the
 canonical fixture below as a starting point; keep USWDS's `usa-footer` classes
 alongside the public `cods-footer` classes. Choose `usa-footer--big
 cods-footer--full` for categorized navigation or `usa-footer--slim
@@ -59,7 +59,7 @@ removing or changing the markup:
 import {
   destroyFooter,
   initFooter,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const footer = document.querySelector('[data-cods-footer]');
 if (footer instanceof HTMLElement) initFooter(footer);
@@ -73,8 +73,8 @@ not need initialization. USWDS's footer behavior supports one Full footer per
 document.
 
 The package exports the canonical markup at
-`@coloradodigitalservice/colorado-design-system/fixtures/footer.html` and
-metadata at `@coloradodigitalservice/colorado-design-system/metadata/footer.json`.
+`@colorado-digital-service/colorado-design-system/fixtures/footer.html` and
+metadata at `@colorado-digital-service/colorado-design-system/metadata/footer.json`.
 The component preview above and the expandable examples below both use the
 canonical fixture; the examples provide copyable markup for both densities.
 

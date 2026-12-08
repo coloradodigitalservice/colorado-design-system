@@ -1,4 +1,4 @@
-@use '@coloradodigitalservice/colorado-design-tokens' as tokens;
+@use '@colorado-digital-service/colorado-design-tokens' as tokens;
 
 // Short Sass fallback names keep runtime spacing calculations readable.
 $md: tokens.$space-md;

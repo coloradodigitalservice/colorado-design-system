@@ -15,8 +15,8 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@coloradodigitalservice/colorado-design-system": "workspace:*",
-    "@coloradodigitalservice/colorado-design-tokens": "workspace:*",
+    "@colorado-digital-service/colorado-design-system": "workspace:*",
+    "@colorado-digital-service/colorado-design-tokens": "workspace:*",
     "astro": "7.4.14"
   },
   "devDependencies": {

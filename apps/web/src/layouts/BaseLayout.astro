@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import '@coloradodigitalservice/colorado-design-tokens/tokens.css';
-import '@coloradodigitalservice/colorado-design-system/styles.css';
+import '@colorado-digital-service/colorado-design-tokens/tokens.css';
+import '@colorado-digital-service/colorado-design-system/styles.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import '../styles/site.css';
@@ -188,7 +188,7 @@ const inPageHeadings =
 </html>
 
 <script>
-  import { initInPageNavigation } from '@coloradodigitalservice/colorado-design-system';
+  import { initInPageNavigation } from '@colorado-digital-service/colorado-design-system';
   const navigation = document.querySelector<HTMLElement>('.cods-docs-toc');
   if (navigation) {
     for (const link of navigation.querySelectorAll<HTMLAnchorElement>(

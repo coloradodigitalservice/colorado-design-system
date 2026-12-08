@@ -42,7 +42,7 @@ Initialize after adding the markup to the document:
 import {
   initAllTooltip,
   destroyTooltip,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 initAllTooltip();
 
