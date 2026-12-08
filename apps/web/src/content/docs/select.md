@@ -4,7 +4,7 @@ description: A native single-choice dropdown with a visible label, hint, and val
 navLabel: Select
 order: 70
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=272-55576
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review, including screen-reader and native mobile picker checks, is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility checks were completed for all states.
 ---
 
 ## Guidance

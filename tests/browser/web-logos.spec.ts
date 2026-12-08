@@ -22,8 +22,15 @@ test('the Logos page serves the unmodified packaged artwork and notice', async (
       .getByRole('navigation', { name: 'Documentation' })
       .getByRole('link', { name: 'Logos' }),
   ).toHaveAttribute('aria-current', 'page');
-  const image = page.getByRole('img', { name: 'Colorado Design System home' });
-  const link = page.getByRole('link', { name: 'Colorado Design System home' });
+  await expect(
+    page.getByText('When visible text inside the same link', { exact: false }),
+  ).toBeVisible();
+  const image = page
+    .getByRole('main')
+    .getByRole('img', { name: 'Colorado Design System home' });
+  const link = page
+    .getByRole('main')
+    .getByRole('link', { name: 'Colorado Design System home' });
   await expect(link).toHaveAttribute('href', '/');
   await expect(image).toBeVisible();
   expect(
@@ -32,9 +39,14 @@ test('the Logos page serves the unmodified packaged artwork and notice', async (
 
   const url = await image.getAttribute('src');
   expect(url).toBeTruthy();
-  const response = await page.request.get(new URL(url!, page.url()).href);
-  expect(response.ok()).toBe(true);
-  expect(await response.body()).toEqual(
+  const readAsset = (url: string) =>
+    page.evaluate(async (url) => {
+      const response = await fetch(url);
+      if (!response.ok)
+        throw new Error(`Asset request failed: ${response.status}`);
+      return [...new Uint8Array(await response.arrayBuffer())];
+    }, url);
+  expect(Buffer.from(await readAsset(url!))).toEqual(
     readFileSync(`${source}/cods-logo.svg`),
   );
   await expect(
@@ -44,9 +56,9 @@ test('the Logos page serves the unmodified packaged artwork and notice', async (
     .getByRole('link', { name: 'trademark notice' })
     .getAttribute('href');
   expect(noticeUrl).toBeTruthy();
-  const notice = await page.request.get(new URL(noticeUrl!, page.url()).href);
-  expect(notice.ok()).toBe(true);
-  expect(await notice.body()).toEqual(readFileSync(`${source}/NOTICE.md`));
+  expect(Buffer.from(await readAsset(noticeUrl!))).toEqual(
+    readFileSync(`${source}/NOTICE.md`),
+  );
   await expectAccessible(page, testInfo, 'main');
 });
 
@@ -56,7 +68,9 @@ test('the logo remains proportionate, named, and usable at narrow widths and in 
   await page.setViewportSize({ width: 320, height: 800 });
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
   await page.goto('/logos/');
-  const image = page.getByRole('img', { name: 'Colorado Design System home' });
+  const image = page
+    .getByRole('main')
+    .getByRole('img', { name: 'Colorado Design System home' });
   const dimensions = await image.evaluate(
     (img: HTMLImageElement, svg: string) => {
       const root = new DOMParser().parseFromString(
@@ -81,7 +95,9 @@ test('the logo remains proportionate, named, and usable at narrow widths and in 
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  const link = page.getByRole('link', { name: 'Colorado Design System home' });
+  const link = page
+    .getByRole('main')
+    .getByRole('link', { name: 'Colorado Design System home' });
   await link.focus();
   await expect(link).toBeFocused();
   await expectAccessible(page, testInfo, 'main');

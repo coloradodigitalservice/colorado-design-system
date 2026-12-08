@@ -32,6 +32,11 @@ Configure the approved static host to install at the repository root with `pnpm 
 
 Documentation entries live in `src/content/docs/*.md`. Each entry requires `title`, `description`, `navLabel`, and `order` frontmatter. The collection schema checks these at build time; navigation and static routes are generated from the same entries. Site shell styles live in `src/styles/site.css` and consume generated tokens. Component styles remain in the design-system package for future component examples.
 
+On component pages and the Color, Elevation, Focus States, Grids and Spacing,
+Icon, Logos, and Radius foundation pages, the “On this page” navigation links
+to main section headings. It sits to the right of the article on desktop,
+above it on tablets, and is hidden on phones.
+
 The header, documentation content, and site footer share a fluid container capped
 at 80rem (1280px), including token-based 32px side gutters, matching the website
 mockup. Documentation examples use the available

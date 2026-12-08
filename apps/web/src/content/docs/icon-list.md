@@ -26,7 +26,7 @@ Icons are 16px on mobile and 24px on screens at least 768px wide. The icon-to-te
 
 Deploy the packaged SVG sprite and replace the example URL with its public path. For details, see [Sprite URL and deployment path](../icon/#sprite-url-and-deployment-path). The component requires no JavaScript. Without CSS, the content remains a native list; the appearance of decorative icons depends on the sprite being available.
 
-Canonical assets are available as `@coloradodigitalservice/colorado-design-system/fixtures/icon-list.html`, `metadata/icon-list.json`, and `examples/icon-list.json`.
+Canonical assets are available as `@colorado-digital-service/colorado-design-system/fixtures/icon-list.html`, `metadata/icon-list.json`, and `examples/icon-list.json`.
 
 ## Accessibility and review status
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/checkbox.html?raw';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/checkbox.json';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/checkbox.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/checkbox.html?raw';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/checkbox.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/checkbox.json';
 
 const meta = {
   title: 'Components/Checkbox',

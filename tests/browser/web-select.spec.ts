@@ -33,12 +33,43 @@ test('select page follows the component page outline', async ({
       ),
   ).toEqual(['default', 'disabled', 'error', 'success']);
   await expect(page.locator('[data-cods-docs-status]')).toContainText(
-    'Manual accessibility review',
+    'Manual accessibility checks were completed',
   );
   // The public page omits localization guidance and the examples catalogue.
   await expect(main).not.toContainText(/right-to-left|localization/i);
   await expect(page.locator('[data-cods-example]')).toHaveCount(0);
   await expectAccessible(page, testInfo);
+});
+
+test('select page includes the shared hero and working section navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/select/');
+  const hero = page.locator('main > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Select');
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'A native single-choice dropdown with a visible label, hint, and validation message.',
+  );
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  for (const [name, id] of sections) {
+    const link = navigation.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`section#${id} > h2`)).toHaveText(name);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
 });
 
 test('select names, descriptions, and validation state', async ({ page }) => {
