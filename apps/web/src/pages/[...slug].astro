@@ -28,6 +28,7 @@ import breadcrumbsMetadata from '@colorado-digital-service/colorado-design-syste
 import checkboxMetadata from '@colorado-digital-service/colorado-design-system/metadata/checkbox.json';
 import comboBoxMetadata from '@colorado-digital-service/colorado-design-system/metadata/combo-box.json';
 import dividerMetadata from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
+import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -68,6 +69,7 @@ if (
     'combo-box',
     'divider',
     'input',
+    'in-page-alert',
     'radio',
     'search',
     'select',
@@ -267,8 +269,12 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'in-page-alert' && (
       <>
-        <InPageAlertExamples mode="default" />
-        <ComponentSummary component="in-page-alert" figma={entry.data.figma} />
+        <InPageAlertExamples />
+        <ComponentStatus
+          metadata={inPageAlertMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
       </>
     )}
     <Content />
@@ -324,7 +330,6 @@ if (entry.id === 'icon') {
     {entry.id === 'tags' && <TagsExamples />}
     {entry.id === 'videos' && <VideosExamples />}
     {entry.id === 'process-list' && <ProcessListExamples />}
-    {entry.id === 'in-page-alert' && <InPageAlertExamples mode="remaining" />}
     {entry.id === 'icon' && (
       <section id="icon-examples" aria-labelledby="icon-examples-heading">
         <h2 id="icon-examples-heading">Icon examples</h2>

@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.20
+
+### Patch Changes
+
+- 5d72086: Mark In-Page Alert as stable following accessibility review. Update its documentation with a Hero and in-page navigation and remove the duplicate introduction.
+- @colorado-digital-service/colorado-design-tokens@0.3.20
+
 ## 0.3.19
 
 ### Patch Changes
