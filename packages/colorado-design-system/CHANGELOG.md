@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.21
+
+### Patch Changes
+
+- b252b97: Update the Icon List documentation with in-page navigation and copyable previews for the default and supporting-text examples. Show the page description only in the Hero.
+- @colorado-digital-service/colorado-design-tokens@0.3.21
+
 ## 0.3.20
 
 ### Patch Changes

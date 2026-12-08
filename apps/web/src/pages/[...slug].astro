@@ -20,6 +20,7 @@ import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import selectMetadata from '@colorado-digital-service/colorado-design-system/metadata/select.json';
 import accordionMetadata from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
+import iconListMetadata from '@colorado-digital-service/colorado-design-system/metadata/icon-list.json';
 import inputMetadata from '@colorado-digital-service/colorado-design-system/metadata/input.json';
 import searchMetadata from '@colorado-digital-service/colorado-design-system/metadata/search.json';
 import radioMetadata from '@colorado-digital-service/colorado-design-system/metadata/radio.json';
@@ -68,6 +69,7 @@ if (
     'card-icon',
     'combo-box',
     'divider',
+    'icon-list',
     'input',
     'in-page-alert',
     'radio',
@@ -231,9 +233,12 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'icon-list' && (
       <>
-        <h2>Examples</h2>
         <IconListExamples />
-        <ComponentSummary component="icon-list" figma={entry.data.figma} />
+        <ComponentStatus
+          metadata={iconListMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
       </>
     )}
     {entry.id === 'checkbox' && (
