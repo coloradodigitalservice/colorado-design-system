@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.19
+
+### Patch Changes
+
+- 01c5f37: Promote Divider to stable following manual accessibility review. Update its documentation with the shared Hero, in-page navigation, and curated examples for Section and Item dividers. Existing Divider markup and styles are unchanged.
+- @colorado-digital-service/colorado-design-tokens@0.3.19
+
 ## 0.3.18
 
 ### Patch Changes
