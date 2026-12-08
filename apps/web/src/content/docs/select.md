@@ -47,9 +47,9 @@ and `change` events when an application needs the selected value; there are no
 CoDS events or methods.
 
 The canonical fixture, metadata, and generated examples are exported at
-`@coloradodigitalservice/colorado-design-system/fixtures/select.html`,
-`@coloradodigitalservice/colorado-design-system/metadata/select.json`, and
-`@coloradodigitalservice/colorado-design-system/examples/select.json`.
+`@colorado-digital-service/colorado-design-system/fixtures/select.html`,
+`@colorado-digital-service/colorado-design-system/metadata/select.json`, and
+`@colorado-digital-service/colorado-design-system/examples/select.json`.
 This page and Storybook render those same examples.
 
 ## States and validation

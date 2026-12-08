@@ -48,10 +48,10 @@ The package provides controlled subpath exports:
 
 ```typescript
 // Main bundle (components + styles)
-import { initComponentName } from '@coloradodigitalservice/colorado-design-system';
+import { initComponentName } from '@colorado-digital-service/colorado-design-system';
 
 // Styles only
-import '@coloradodigitalservice/colorado-design-system/styles.css';
+import '@colorado-digital-service/colorado-design-system/styles.css';
 ```
 
 The `/styles` subpath remains a compatibility alias for `/styles.css`; both
@@ -129,7 +129,7 @@ cannot be overridden by normal declarations. Token values are unchanged.
 
 ### External Dependencies
 
-The `@coloradodigitalservice/colorado-design-tokens` package is marked external and not bundled; consumers must install it separately.
+The `@colorado-digital-service/colorado-design-tokens` package is marked external and not bundled; consumers must install it separately.
 
 ### Cascade Layers
 
@@ -197,11 +197,11 @@ pnpm build  # Via Turbo
 
 ```typescript
 // TypeScript/JSON
-import tokens from '@coloradodigitalservice/colorado-design-tokens/tokens.json'
-import type { TokenName } from '@coloradodigitalservice/colorado-design-tokens/types'
+import tokens from '@colorado-digital-service/colorado-design-tokens/tokens.json'
+import type { TokenName } from '@colorado-digital-service/colorado-design-tokens/types'
 
 // Sass
-@use '@coloradodigitalservice/colorado-design-tokens' as tokens
+@use '@colorado-digital-service/colorado-design-tokens' as tokens
 ```
 
 ## Monorepo Build

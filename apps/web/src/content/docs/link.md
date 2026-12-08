@@ -44,7 +44,7 @@ Icon modifiers are `cods-link__icon--arrow`, `cods-link__icon--external`,
 `cods-link__icon--globe`, `cods-link__icon--phone` and `cods-link__icon--download`.
 
 Fixtures, metadata and generated examples are exported under
-`@coloradodigitalservice/colorado-design-system/fixtures/link.html`,
+`@colorado-digital-service/colorado-design-system/fixtures/link.html`,
 `metadata/link.json` and `examples/link.json` respectively.
 Deploy the package's `icons/` directory with its stylesheet so mask URLs resolve;
 see [Icon](../icon/). No JavaScript controller, public data attributes or events

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/card.html?raw';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/card.json';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/card.json';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/card.html?raw';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/card.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/card.json';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 
-import cardImageUrl from '@coloradodigitalservice/colorado-design-system/fixtures/card-example-lake.jpg?url';
+import cardImageUrl from '@colorado-digital-service/colorado-design-system/fixtures/card-example-lake.jpg?url';
 
 const render = (html: string) =>
   html

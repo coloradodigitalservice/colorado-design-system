@@ -61,7 +61,7 @@ The external indicator uses the small icon (`cods-icon--small`) from the [CoDS i
 
 ### Setup and limitations
 
-- Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Cards need no JavaScript.
+- Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Cards need no JavaScript.
 - Choose a suitable image and replace the example image URL.
 - Cards don't expose component-level custom properties. Colors, borders, and spacing come from the approved design tokens.
 - The package publishes the default card fixtures in `fixtures/card-default.html`, the same file as `fixtures/card.html`.

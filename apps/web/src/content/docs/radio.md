@@ -67,11 +67,11 @@ Pair each CoDS class with its USWDS class. The `usa-*` classes are the upstream 
 | `cods-radio__legend`      | The group's `legend`; pair with `usa-legend`.                                               |
 | `cods-radio__error`       | Error message referenced by the fieldset's `aria-describedby`.                              |
 
-Radio Buttons ships no JavaScript and dispatches no CoDS events. Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Read the selected value through ordinary form APIs and the native `change` event.
+Radio Buttons ships no JavaScript and dispatches no CoDS events. Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Read the selected value through ordinary form APIs and the native `change` event.
 
 ### Adding icons to tiles
 
-Tile labels can start with a decorative icon from the CoDS sprite. Import the sprite URL from the package (`@coloradodigitalservice/colorado-design-system/icons/sprite.svg`) or deploy it and use its public URL, as described in [Sprite URL and deployment path](../icon/#sprite-url-and-deployment-path).
+Tile labels can start with a decorative icon from the CoDS sprite. Import the sprite URL from the package (`@colorado-digital-service/colorado-design-system/icons/sprite.svg`) or deploy it and use its public URL, as described in [Sprite URL and deployment path](../icon/#sprite-url-and-deployment-path).
 
 ### Variable settings
 

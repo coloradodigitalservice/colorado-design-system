@@ -129,8 +129,8 @@ names it once. Use only logos your agency is approved to use; see
 ### Use the package
 
 Follow [Getting started](../getting-started/) to load
-`@coloradodigitalservice/colorado-design-tokens/tokens.css` and
-`@coloradodigitalservice/colorado-design-system/styles.css` once. Use the
+`@colorado-digital-service/colorado-design-tokens/tokens.css` and
+`@colorado-digital-service/colorado-design-system/styles.css` once. Use the
 canonical fixture below as a starting point and keep USWDS's `usa-header`,
 `usa-header--basic`, `usa-nav`, and related classes alongside the public
 `cods-header` classes; the USWDS behavior selects on them.
@@ -147,7 +147,7 @@ removing or replacing the markup:
 import {
   destroyHeader,
   initHeader,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const header = document.querySelector('[data-cods-header]');
 if (header instanceof HTMLElement) initHeader(header);

@@ -16,7 +16,7 @@
 /// color tokens (e.g. "blue-60v"); the settings API does not accept arbitrary
 /// hex values. The family/token selections below are the closest available
 /// USWDS tokens to Colorado's brand palette (see
-/// @coloradodigitalservice/colorado-design-tokens) and are NOT pixel-identical
+/// @colorado-digital-service/colorado-design-tokens) and are NOT pixel-identical
 /// to Colorado's brand hex values. Exact-hex brand colors for the roles that
 /// have an unambiguous Colorado token are enforced separately by
 /// `_cods-color-overrides.scss`, which is forwarded after `uswds` in the same

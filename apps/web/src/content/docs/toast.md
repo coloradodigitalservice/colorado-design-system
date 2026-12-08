@@ -57,7 +57,7 @@ Initialize the notification area before showing a message. The example uses a ti
 import {
   initToast,
   showToast,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const example = document.querySelector('[data-cods-fixture-state="default"]');
 const notifications = example.querySelector('[data-cods-toast]');
@@ -85,7 +85,7 @@ An optional `iconHref` points to a symbol in the design system's icon sprite. Th
 import {
   initToast,
   showToast,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const example = document.querySelector('[data-cods-fixture-state="icon"]');
 const notifications = example.querySelector('[data-cods-toast]');
@@ -113,7 +113,7 @@ import {
   initToast,
   showToast,
   dismissAllToast,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const example = document.querySelector('[data-cods-fixture-state="action"]');
 const notifications = example.querySelector('[data-cods-toast]');

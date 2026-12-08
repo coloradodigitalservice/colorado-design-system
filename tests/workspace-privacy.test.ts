@@ -58,7 +58,7 @@ describe('workspace privacy validation', () => {
       const link = join(
         repo,
         workspace,
-        'node_modules/@coloradodigitalservice',
+        'node_modules/@colorado-digital-service',
         basename(dependency),
       );
       mkdirSync(dirname(link), { recursive: true });

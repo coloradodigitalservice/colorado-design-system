@@ -231,7 +231,7 @@ CoDS provides guidance to consuming projects on upgrading to new CoDS versions:
 
 **In CoDS release notes:**
 
-- "Upgrading to this version: This is a patch release. No breaking changes in CoDS or USWDS. To upgrade, run: `pnpm update @coloradodigitalservice/colorado-design-system`"
+- "Upgrading to this version: This is a patch release. No breaking changes in CoDS or USWDS. To upgrade, run: `pnpm update @colorado-digital-service/colorado-design-system`"
 - "This version includes a critical USWDS security fix. Upgrade recommended for all deployments."
 - "⚠️ This is a major release with breaking changes. See MIGRATION.md for upgrade instructions."
 
