@@ -39,6 +39,7 @@ export async function routeBuiltFiles(page: Page, app: 'web' | 'storybook') {
         css: 'text/css',
         js: 'text/javascript',
         svg: 'image/svg+xml',
+        jpg: 'image/jpeg',
         woff2: 'font/woff2',
         json: 'application/json',
       }[extension ?? ''];

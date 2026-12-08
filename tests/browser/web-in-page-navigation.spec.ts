@@ -1,10 +1,13 @@
 import { test, expect, expectAccessible } from './fixtures.js';
 
+const exampleNav =
+  '[data-cods-docs-in-page-examples] [data-cods-in-page-navigation]';
+
 test('the documentation example highlights the current section', async ({
   page,
 }, testInfo) => {
   await page.goto('/in-page-navigation/');
-  const nav = page.locator('[data-cods-in-page-navigation]');
+  const nav = page.locator(exampleNav);
   const links = nav.getByRole('link');
   await expect(links.first()).toHaveAttribute('aria-current', 'location');
   await page
@@ -21,7 +24,7 @@ test('the documentation example highlights the current section', async ({
     );
   });
   await expect(links.nth(1)).toHaveAttribute('aria-current', 'location');
-  await expectAccessible(page, testInfo, '[data-cods-in-page-navigation]');
+  await expectAccessible(page, testInfo, exampleNav);
 });
 
 test.describe('without JavaScript', () => {
@@ -31,7 +34,7 @@ test.describe('without JavaScript', () => {
   }) => {
     await page.goto('/in-page-navigation/');
     const link = page
-      .locator('[data-cods-in-page-navigation]')
+      .locator(exampleNav)
       .getByRole('link', { name: 'Payment amounts' });
     await expect(link).toBeVisible();
     await link.click();

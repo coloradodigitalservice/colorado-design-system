@@ -8,6 +8,35 @@ test.beforeEach(async ({ page }) => routeBuiltFiles(page, 'web'));
 const preview = (state: string) =>
   `[data-cods-docs-preview-state="${state}"] .cods-in-page-alert`;
 
+test('hero and page sections link to the alert documentation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/in-page-alert/');
+  const main = page.getByRole('main');
+  const hero = main.locator(':scope > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+    'In-Page Alert',
+  );
+  await expect(hero.locator('.cods-hero__intro')).toContainText(
+    'Contextual information, success, warning, and urgent notices.',
+  );
+  await expect(main.locator('.cods-docs-lead')).toHaveCount(0);
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  for (const [label, id] of [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const) {
+    await expect(
+      navigation.getByRole('link', { name: label, exact: true }),
+    ).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`#${id}`)).toBeVisible();
+  }
+});
+
 test('in-page alert page follows the component page outline', async ({
   page,
 }, testInfo) => {
@@ -52,8 +81,10 @@ test('in-page alert page follows the component page outline', async ({
   );
 
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('In-Page Alert maturity is experimental');
-  await expect(status).toContainText('Manual accessibility review');
+  await expect(status).toContainText('In-Page Alert maturity is stable');
+  await expect(status).toContainText(
+    'Manual accessibility checks, including screen-reader verification, were completed.',
+  );
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 In-Page Alert' }),
   ).toBeVisible();

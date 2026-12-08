@@ -4,7 +4,7 @@ description: Contextual information, success, warning, and urgent notices.
 navLabel: In-Page Alert
 order: 19
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=2769-6573
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review, including screen-reader announcements, is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility checks, including screen-reader verification, were completed.
 ---
 
 ## Guidance
@@ -70,7 +70,7 @@ Headed alerts use a 32px icon. Alerts without a heading use a 24px icon and less
 
 ### Using the package
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). No JavaScript is required. The stylesheet references the shared icon assets, so keep the package's `icons/`, `img/`, and `fonts/` directories beside it when you copy release assets.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). No JavaScript is required. The stylesheet references the shared icon assets, so keep the package's `icons/`, `img/`, and `fonts/` directories beside it when you copy release assets.
 
 ### Announcing dynamic updates
 

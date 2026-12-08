@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/divider.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/divider.json';
 
 // Renders the canonical fixture and styles from the component directory so the
 // story cannot drift from the contract fixture (component-contract.md section 2).
