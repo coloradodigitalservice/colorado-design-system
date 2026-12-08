@@ -14,7 +14,7 @@ The design kit remains in development. The [accepted architecture memo](docs/mem
 | `apps/storybook`                  | `@cods-internal/storybook`                       | HTML/Vite component workbench                                            |
 | `examples/static-html`            | `@cods-internal/example-static-html`             | Plain HTML consumer example                                              |
 
-The core package depends on tokens. The apps and example depend on core; the apps also depend directly on tokens for token guidance. All internal dependencies use `workspace:*`. Libraries cannot depend on apps or examples. The two `@coloradodigitalservice` package names are published under an npm scope the project already controls; the project's Senior Developer publishes until the client team takes over. Every workspace is private until the first publication.
+The core package depends on tokens. The apps and example depend on core; the apps also depend directly on tokens for token guidance. All internal dependencies use `workspace:*`. Libraries cannot depend on apps or examples. The two `@coloradodigitalservice` packages are prepared for publication under an npm scope the project already controls; the project's Senior Developer publishes until the client team takes over. Internal app and example workspaces remain private.
 
 ## Contributor setup
 

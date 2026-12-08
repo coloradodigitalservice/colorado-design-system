@@ -78,11 +78,14 @@ function validateWorkspace(path) {
   if (releasePackages.has(manifest.name)) {
     if (!/^0\.\d+\.\d+$/.test(manifest.version))
       fail(`${path}: version must be in the 0.x development series`);
-  } else if (manifest.version !== '0.0.0') {
-    fail(`${path}: internal workspaces must stay at version 0.0.0`);
+    if (manifest.private === true)
+      fail(`${path}: release packages must not be private`);
+  } else {
+    if (manifest.version !== '0.0.0')
+      fail(`${path}: internal workspaces must stay at version 0.0.0`);
+    if (manifest.private !== true)
+      fail(`${path}: internal workspaces must remain private`);
   }
-  if (manifest.private !== true)
-    fail(`${path}: must remain private until the first npm publication`);
   if (manifest.repository?.directory !== path)
     fail(`${path}: repository.directory must match its workspace path`);
   if (
