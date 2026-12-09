@@ -1,7 +1,7 @@
 {
   "name": "tags",
   "displayName": "Tags",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "tag",
   "uswdsVersion": "3.14.0",
