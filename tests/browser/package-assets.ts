@@ -1,7 +1,11 @@
 import type { Page } from '@playwright/test';
 import { expect } from './fixtures.js';
 
-export async function expectPackageAssets(page: Page, url: string) {
+export async function expectPackageAssets(
+  page: Page,
+  url: string,
+  siteFont = false,
+) {
   await page.goto(url);
   const result = await page.evaluate(async () => {
     const families = ['Open Sans', 'Museo Slab', 'Source Code Pro'];
@@ -45,7 +49,11 @@ export async function expectPackageAssets(page: Page, url: string) {
         .map((url) => decodeURIComponent(url.slice(url.indexOf(',') + 1))),
     };
   });
-  expect(result.families).toEqual(['Open Sans', 'Source Code Pro']);
+  expect(result.families).toEqual(
+    siteFont
+      ? ['Museo Slab', 'Open Sans', 'Source Code Pro']
+      : ['Open Sans', 'Source Code Pro'],
+  );
   expect(result.loaded).toBe(true);
   expect(new Set(result.icons).size).toBe(2);
   expect(

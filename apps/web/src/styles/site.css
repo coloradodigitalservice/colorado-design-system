@@ -1,4 +1,23 @@
 /* Documentation shell only. Component styles belong to the design-system package. */
+
+@font-face {
+  font-family: 'Museo Slab';
+  src: url('https://designsystem.colorado.gov/assets/fonts/museo-slab-500.woff2')
+    format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Museo Slab';
+  src: url('https://designsystem.colorado.gov/assets/fonts/museo-slab-500-italic.woff2')
+    format('woff2');
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 }
