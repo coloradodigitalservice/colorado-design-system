@@ -1,6 +1,5 @@
 ---
 import inPageAlert from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
-import siteAlert from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
 import breadcrumbs from '@colorado-digital-service/colorado-design-system/metadata/breadcrumbs.json';
 import videos from '@colorado-digital-service/colorado-design-system/metadata/videos.json';
 import tags from '@colorado-digital-service/colorado-design-system/metadata/tags.json';
@@ -22,7 +21,6 @@ import tooltip from '@colorado-digital-service/colorado-design-system/metadata/t
 
 interface Props {
   component:
-    | 'site-alert'
     | 'accordion'
     | 'footer'
     | 'header'
@@ -45,7 +43,6 @@ interface Props {
 }
 
 const metadata = {
-  'site-alert': siteAlert,
   accordion,
   footer,
   header,

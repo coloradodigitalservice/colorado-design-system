@@ -32,6 +32,7 @@ import comboBoxMetadata from '@colorado-digital-service/colorado-design-system/m
 import dividerMetadata from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
 import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
 import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
+import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -79,6 +80,7 @@ if (
     'radio',
     'search',
     'select',
+    'site-alert',
   ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
@@ -111,11 +113,12 @@ if (entry.id === 'icon') {
     {entry.id === 'logos' && <LogoExample />}
     {entry.id === 'site-alert' && (
       <>
-        <p>
-          Site Alert maturity is <strong>experimental</strong> in the{' '}
-          <code>0.x</code> development series.
-        </p>
-        <SiteAlertExamples mode="default" />
+        <SiteAlertExamples />
+        <ComponentStatus
+          metadata={siteAlertMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
       </>
     )}
     {entry.id === 'button' && (
@@ -288,7 +291,6 @@ if (entry.id === 'icon') {
     {(entry.id === 'videos' ||
       entry.id === 'tags' ||
       entry.id === 'hero' ||
-      entry.id === 'site-alert' ||
       entry.id === 'footer' ||
       entry.id === 'header') && (
       <ComponentSummary component={entry.id} figma={entry.data.figma} />
@@ -361,7 +363,6 @@ if (entry.id === 'icon') {
         <IconExamples />
       </section>
     )}
-    {entry.id === 'site-alert' && <SiteAlertExamples mode="remaining" />}
   </article>
 </BaseLayout>
 

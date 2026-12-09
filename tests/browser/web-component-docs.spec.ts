@@ -1,9 +1,6 @@
 import { test, expect, expectAccessible } from './fixtures.js';
 
-const pages = [
-  { path: '/site-alert/', name: 'site-alert' },
-  { path: '/footer/', name: 'footer' },
-];
+const pages = [{ path: '/footer/', name: 'footer' }];
 
 const requiredHeadings = [
   'Summary',

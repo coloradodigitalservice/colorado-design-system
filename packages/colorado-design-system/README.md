@@ -90,7 +90,7 @@ Fixtures and metadata are exported through `./fixtures/*.html` and
 for maturity; an exported path does not imply stability. Per-component
 controller subpaths are not exported.
 
-### Site Alert (experimental)
+### Site Alert (stable)
 
 The first static vertical slice is `cods-site-alert`, a themed USWDS Site Alert.
 Load the package stylesheet and use the canonical fixture structure. It requires
