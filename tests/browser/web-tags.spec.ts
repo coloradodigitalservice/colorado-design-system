@@ -43,7 +43,10 @@ test('tags page follows the outline and previews each token color', async ({
   }
 
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Manual accessibility review is pending');
+  await expect(status).toContainText('stable');
+  await expect(status).toContainText(
+    'Manual accessibility checks were completed for all states',
+  );
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Tags' }),
   ).toBeVisible();
@@ -57,4 +60,36 @@ test('tags page follows the outline and previews each token color', async ({
     ),
   ).toBe(true);
   await expectAccessible(page, testInfo);
+});
+
+test('tags page uses the shared Hero and section navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/tags/');
+  const hero = page.locator('main > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Tags');
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'Draw attention to a short category or status label.',
+  );
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  for (const [name, id] of sections) {
+    await expect(
+      navigation.getByRole('link', { name, exact: true }),
+    ).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`section#${id} > h2`)).toHaveText(name);
+  }
+  await navigation.getByRole('link', { name: 'Guidance' }).click();
+  await expect(page).toHaveURL(/#guidance$/);
 });

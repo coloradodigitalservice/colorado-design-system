@@ -43,7 +43,7 @@ A component directory never imports from another component's directory. Shared b
   - Component-scoped custom properties: `--cods-site-alert-<token-purpose>` (for example `--cods-site-alert-gap`).
   - Behavioral hooks used only by the controller (never styled directly by consumers): `data-cods-site-alert-*`.
 - Any class, attribute, or custom property without the `cods-` prefix is private implementation detail and is not covered by this contract's stability guarantees; consumers who rely on unprefixed internals do so at their own risk.
-- Component styles consume tokens from `@coloradodigitalservice/colorado-design-tokens`; a component must not hard-code a raw color, spacing, radius, or type value that already has an approved token.
+- Component styles consume tokens from `@colorado-digital-service/colorado-design-tokens`; a component must not hard-code a raw color, spacing, radius, or type value that already has an approved token.
 - A component's Sass partial is the single place responsible for its own layout, spacing, and color; it must not reach into another component's namespace.
 
 ## 4. Controller lifecycle and public behavior contract

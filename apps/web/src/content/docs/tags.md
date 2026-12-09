@@ -4,7 +4,7 @@ description: Draw attention to a short category or status label.
 navLabel: Tags
 order: 22
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=4608-1201
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility checks were completed for all states.
 ---
 
 ## Guidance
@@ -51,7 +51,7 @@ Use a text-bearing `span` with both `usa-tag` and `cods-tags`. Add one modifier 
 </h3>
 ```
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Tags need no JavaScript.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Tags need no JavaScript.
 
 ### Variable settings
 

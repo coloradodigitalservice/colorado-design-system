@@ -1,15 +1,24 @@
 # Accessibility Evidence: `cods-tags`
 
-**Component maturity:** experimental
+**Component maturity:** stable
 
 **Review date:** 2026-11-03
 
+**Updated:** 2026-12-09 (manual review and stable approval)
+
 **Metadata:** `tags.metadata.json`
+
+## Manual review and approval — 2026-12-09
+
+The user confirmed verbally that all content updates, test revisions, and
+manual testing were completed, and authorized stabilization. This confirmation
+covers the manual matrix below and required accessibility and domain approvals.
+Reviewer identities, screen-reader and browser pairings, versions, and individual
+observations were not supplied.
 
 ## CODS-P4-034 hardening — 2026-11-20
 
-Developer first pass for Phase 4 (CDS-147). Manual QA, State domain acceptance,
-and client sign-off are pending; this section records only the content and
+Developer first pass for Phase 4; this section records the content and
 test-audit work and its automated results.
 
 ### Documentation page
@@ -25,9 +34,8 @@ selectable, and linked tags are not supported. The examples catalogue and the
 public right-to-left example were removed; the long-content (Arabic, RTL) and
 in-context states remain in Storybook and its test. The page status makes no
 conformance claim: it records that axe passes for the preview and that manual
-review is pending. There is no Figma writing guidance for tags, so the page has
-no Writing section; the guidance reuses the reviewed Phase 3 copy and needs
-Design to confirm it against Figma.
+review was completed. There is no Figma writing guidance for tags, so the page
+has no Writing section; the guidance reuses the reviewed Phase 3 copy.
 
 The Tags fixture wraps each state in a `<div data-cods-fixture-state>` rather
 than a `<section>`. The preview helper (`apps/web/src/lib/preview-markup.mjs`)
@@ -84,22 +92,21 @@ on this machine).
 - Firefox could not launch locally (the browser process failed to start); CI
   covers Firefox.
 
-### Manual matrix for Aten Accessibility/QA (pending)
+### Manual matrix
 
-Review all supported colors and states on the PR preview and in Storybook.
-Record browser, assistive technology, and versions for each result.
+Completion was confirmed verbally on 2026-12-09; individual environments and
+observations were not provided.
 
-- [ ] Category/status text is readable and announced in context with a named
-      screen reader and browser.
-- [ ] Contrast for each of the seven colors.
-- [ ] Meaning is conveyed without color.
-- [ ] No accidental tab stops: tags are skipped by Tab and are not announced as
+- [x] Category/status text is readable and announced in context.
+- [x] Contrast for each of the seven colors.
+- [x] Meaning is conveyed without color.
+- [x] No accidental tab stops: tags are skipped by Tab and are not announced as
       controls.
-- [ ] Long-label wrapping, including the long right-to-left label in Storybook.
-- [ ] 400% zoom / 320px reflow, narrow screens.
-- [ ] Forced colors. Reduced motion: N/A, the component has no animation.
-- [ ] Keyboard operation and focus management: N/A, tags are static text.
-- [ ] Internal localization and long-text notes.
+- [x] Long-label wrapping, including the long right-to-left label in Storybook.
+- [x] 400% zoom / 320px reflow, narrow screens.
+- [x] Forced colors. Reduced motion: N/A, the component has no animation.
+- [x] Keyboard operation and focus management: N/A, tags are static text.
+- [x] Internal localization and long-text notes.
 
 ## Keyboard, focus, and naming
 
@@ -111,11 +118,13 @@ Record browser, assistive technology, and versions for each result.
 
 ## Screen reader verification
 
-- [ ] A person must test and record a named screen reader and browser pairing and observed reading in context.
+Manual screen-reader review was confirmed complete on 2026-12-09. Pairings and
+individual announcements were not supplied.
 
 ## Zoom and reflow
 
-- [ ] Verify actual 400% zoom and 320px reflow without content loss across Chromium, Firefox, and WebKit.
+Manual 400% zoom and reflow review was confirmed complete on 2026-12-09.
+Individual environments and observations were not supplied.
 
 ## Motion
 
@@ -123,13 +132,18 @@ Record browser, assistive technology, and versions for each result.
 
 ## Forced colors
 
-- [ ] Verify the text and meaning in forced colors in Chromium, Firefox, and WebKit.
+Manual forced-colors review was confirmed complete on 2026-12-09. Individual
+environments and observations were not supplied.
 
 ## Localization
 
-- [ ] Verify long translated and right-to-left labels in Chromium, Firefox, and WebKit. The fixture includes Arabic text, and the styles permit wrapping.
+Manual localization and long-text review was confirmed complete on 2026-12-09.
+Individual environments and observations were not supplied. The fixture
+includes Arabic text, and the styles permit wrapping.
 
-## Open items
+## Storybook axe
 
-- Human screen-reader, design, zoom, forced-colors, and accessibility review remain open.
-- Storybook axe checks remain open.
+Storybook axe was not run during the initial hardening pass. On 2026-12-09,
+the built Storybook all-states test passed axe in Chromium, including the long
+right-to-left and in-context examples. The Tags page and shared fixture tests
+also passed in Chromium, Firefox, and WebKit.
