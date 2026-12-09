@@ -93,9 +93,8 @@ const policyLinks = [
         Development release <span data-cods-release={version}>{version}</span>.
         Not a supported release.
       </p>
-      <p>
-        Museo Slab is a font by <a href="https://www.exljbris.com/">exljbris</a>
-        .
+      <p class="cods-docs-footer__font-credit">
+        Museo Slab by <a href="https://www.exljbris.com/">exljbris</a>
       </p>
     </div>
   </div>
@@ -118,7 +117,8 @@ const policyLinks = [
 
   .cods-footer__links a,
   .cods-footer__legal-list a,
-  .cods-footer__return-to-top a {
+  .cods-footer__return-to-top a,
+  .cods-docs-footer__font-credit a {
     font-size: var(--cods-font-size-desktop-ui-sm);
     line-height: var(--cods-line-height-desktop-ui-sm);
   }
@@ -135,6 +135,16 @@ const policyLinks = [
 
   .cods-docs-footer__release {
     margin-block: var(--cods-space-sm) 0;
+  }
+
+  .cods-docs-footer__font-credit {
+    margin: 0;
+  }
+
+  .cods-docs-footer__font-credit a {
+    align-items: center;
+    display: inline-flex;
+    min-block-size: var(--cods-space-2xl);
   }
 
   @media (forced-colors: active) {
