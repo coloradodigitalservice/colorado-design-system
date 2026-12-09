@@ -142,6 +142,13 @@ Divider uses semantic HTML and works without a controller. The
 and the [accessibility evidence](src/components/divider/accessibility/divider.evidence.md)
 records the review.
 
+## Link (stable)
+
+Link uses native anchors and works without a controller. The
+[Link page](../../apps/web/src/content/docs/link.md) documents usage, and the
+[accessibility evidence](src/components/link/accessibility/link.evidence.md)
+records the review.
+
 ## Radio Buttons (stable)
 
 Radio Buttons use native inputs and work without a controller. The

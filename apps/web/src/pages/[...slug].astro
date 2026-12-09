@@ -20,6 +20,7 @@ import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import selectMetadata from '@colorado-digital-service/colorado-design-system/metadata/select.json';
 import accordionMetadata from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
+import linkMetadata from '@colorado-digital-service/colorado-design-system/metadata/link.json';
 import iconListMetadata from '@colorado-digital-service/colorado-design-system/metadata/icon-list.json';
 import inputMetadata from '@colorado-digital-service/colorado-design-system/metadata/input.json';
 import searchMetadata from '@colorado-digital-service/colorado-design-system/metadata/search.json';
@@ -72,6 +73,7 @@ if (
     'icon-list',
     'input',
     'in-page-alert',
+    'link',
     'radio',
     'search',
     'select',
@@ -251,7 +253,16 @@ if (entry.id === 'icon') {
         />
       </>
     )}
-    {entry.id === 'link' && <LinkExamples />}
+    {entry.id === 'link' && (
+      <>
+        <LinkExamples />
+        <ComponentStatus
+          metadata={linkMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'divider' && (
       <>
         <DividerExamples />
@@ -268,7 +279,6 @@ if (entry.id === 'icon') {
       entry.id === 'site-alert' ||
       entry.id === 'footer' ||
       entry.id === 'header' ||
-      entry.id === 'link' ||
       entry.id === 'process-list') && (
       <ComponentSummary component={entry.id} figma={entry.data.figma} />
     )}
