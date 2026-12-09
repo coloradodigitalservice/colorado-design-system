@@ -18,6 +18,7 @@ import DividerExamples from '../components/DividerExamples.astro';
 import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
+import tagsMetadata from '@colorado-digital-service/colorado-design-system/metadata/tags.json';
 import selectMetadata from '@colorado-digital-service/colorado-design-system/metadata/select.json';
 import accordionMetadata from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
 import linkMetadata from '@colorado-digital-service/colorado-design-system/metadata/link.json';
@@ -81,6 +82,7 @@ if (
     'search',
     'select',
     'site-alert',
+    'tags',
   ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
@@ -136,6 +138,16 @@ if (entry.id === 'icon') {
         <AccordionExamples />
         <ComponentStatus
           metadata={accordionMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'tags' && (
+      <>
+        <TagsExamples />
+        <ComponentStatus
+          metadata={tagsMetadata}
           accessibility={entry.data.accessibilityStatus!}
           figma={entry.data.figma}
         />
@@ -289,7 +301,6 @@ if (entry.id === 'icon') {
       </>
     )}
     {(entry.id === 'videos' ||
-      entry.id === 'tags' ||
       entry.id === 'hero' ||
       entry.id === 'footer' ||
       entry.id === 'header') && (
@@ -355,7 +366,6 @@ if (entry.id === 'icon') {
     {entry.id === 'radius' && <RadiusExamples />}
     {entry.id === 'toast' && <ToastExamples />}
     {entry.id === 'hero' && <HeroExamples />}
-    {entry.id === 'tags' && <TagsExamples />}
     {entry.id === 'videos' && <VideosExamples />}
     {entry.id === 'icon' && (
       <section id="icon-examples" aria-labelledby="icon-examples-heading">

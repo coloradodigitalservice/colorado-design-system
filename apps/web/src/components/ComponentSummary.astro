@@ -2,7 +2,6 @@
 import inPageAlert from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
 import breadcrumbs from '@colorado-digital-service/colorado-design-system/metadata/breadcrumbs.json';
 import videos from '@colorado-digital-service/colorado-design-system/metadata/videos.json';
-import tags from '@colorado-digital-service/colorado-design-system/metadata/tags.json';
 import hero from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
 import select from '@colorado-digital-service/colorado-design-system/metadata/select.json';
 import divider from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
@@ -37,7 +36,6 @@ interface Props {
     | 'divider'
     | 'hero'
     | 'videos'
-    | 'tags'
     | 'tooltip';
   figma?: string;
 }
@@ -59,7 +57,6 @@ const metadata = {
   divider,
   hero,
   videos,
-  tags,
   tooltip,
 }[Astro.props.component];
 const { figma } = Astro.props;

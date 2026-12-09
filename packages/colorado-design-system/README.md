@@ -163,6 +163,13 @@ Search uses native forms and works without a controller. The
 and the [accessibility evidence](src/components/search/accessibility/search.evidence.md)
 records the review.
 
+## Tags (stable)
+
+Tags are static labels and work without a controller. The
+[Tags page](../../apps/web/src/content/docs/tags.md) documents usage, and the
+[accessibility evidence](src/components/tags/accessibility/tags.evidence.md)
+records the review.
+
 ## Icon (experimental)
 
 The package and static release ship the complete Regular sprite and an ID-only
