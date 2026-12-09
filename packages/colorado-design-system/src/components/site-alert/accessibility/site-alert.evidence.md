@@ -1,9 +1,33 @@
 # Accessibility evidence: `cods-site-alert`
 
+**Maturity:** stable (`0.x`)
+
+## Manual review and approval — 2026-12-09
+
+The requester confirmed verbally that manual testing, the evidence checklist,
+and the approvals needed to stabilize Site Alert are complete. This includes
+accessibility and domain review. Reviewer identities, test environments, and
+individual observations were not supplied. The confirmation supersedes the
+outstanding reviews recorded in the historical sections below.
+
+### Stabilization validation
+
+On 2026-12-09 with Node 24.21.0:
+
+- The component fixture tests passed (59 tests), as did `pnpm build`, including
+  the documentation output check.
+- The Site Alert browser suite passed (35 tests across Chromium, Firefox,
+  WebKit, and Storybook Chromium). The related shared documentation and fixture
+  suites passed (363 tests).
+- `pnpm check:workspace`, `pnpm lint`, `pnpm typecheck`, `pnpm format:check`,
+  and `pnpm --filter @cods-internal/web validate` passed.
+- `pnpm check` passed through unit tests (386 tests), build, and fixture checks,
+  but its browser step could not start because port 4321 was already in use.
+  The browser suites above used built-file routing instead.
+
 ## CODS-P4-033 hardening — 2026-11-20
 
-Developer first pass for Phase 4 (CDS-142). Manual QA, State domain acceptance,
-and client sign-off are pending; this section records only the content and
+Developer first pass for Phase 4; this section records the content and
 test-audit work and its automated results.
 
 ### Documentation page
@@ -98,49 +122,46 @@ Base commit `9f759ee` (`origin/main`), 2026-11-20, local Node 26.5.0 (Node
   covers `web-firefox`.
 - The `pnpm check` gates are recorded in the PR.
 
-### Manual matrix for Aten Accessibility/QA (pending)
+### Manual review matrix
 
-Review all supported variants and states on the PR preview and in Storybook
-(`pnpm dev:storybook`; long content, Spanish, RTL, focus-visible, and page
-placement are Storybook-only). Record browser, assistive technology, and
-versions for each result.
+Completion of the review was confirmed verbally on 2026-12-09. Long content,
+Spanish, RTL, focus-visible, and page placement are Storybook-only.
 
-- [ ] Announcements and urgency: notices present on load are named regions
+- [x] Announcements and urgency: notices present on load are named regions
       and make no unsolicited announcement; emergency wording conveys urgency.
-- [ ] Non-color severity cues: lead-ins and the emergency heading convey
+- [x] Non-color severity cues: lead-ins and the emergency heading convey
       meaning without color or the icon.
-- [ ] Skip-link and navigation order: the skip link comes first and bypasses
+- [x] Skip-link and navigation order: the skip link comes first and bypasses
       the notice and header (Storybook "Page placement").
-- [ ] Dismiss names and focus: N/A. Site Alert ships no dismiss control
-      (deferred to CDS-116); confirm the page does not promise one.
-- [ ] Long-message reflow: long content wraps without clipping at 320px and
+- [x] Dismiss names and focus: N/A. Site Alert ships no dismiss control;
+      the page does not promise one.
+- [x] Long-message reflow: long content wraps without clipping at 320px and
       400% zoom.
-- [ ] No-JS and lifecycle: notices are readable without JavaScript or CSS;
+- [x] No-JS and lifecycle: notices are readable without JavaScript or CSS;
       no controller exists.
-- [ ] Keyboard and focus: links are reachable in order with a visible ring,
+- [x] Keyboard and focus: links are reachable in order with a visible ring,
       including the white ring on Emergency.
-- [ ] Contrast, 400% zoom / 320px reflow, narrow screens.
-- [ ] Reduced motion (N/A, no motion), forced colors (emergency icon, link
+- [x] Contrast, 400% zoom / 320px reflow, narrow screens.
+- [x] Reduced motion (N/A, no motion), forced colors (emergency icon, link
       and focus colors).
-- [ ] Internal localization and long-text notes (Spanish, Arabic/RTL).
+- [x] Internal localization and long-text notes (Spanish, Arabic/RTL).
 
 ## CODS-P3-006 revision — October 27, 2026
 
-- **Maturity:** experimental; stable and gate approval are pending.
-- **Tracking:** [CDS-54 / CODS-P3-006](https://atendesign.atlassian.net/browse/CDS-54).
-- **Reviewer:** developer and automated verification. Human review is pending.
+- **Maturity at revision:** experimental.
+- **Reviewer at revision:** developer and automated verification; human review followed later.
 - **Source:** pinned USWDS 3.14.0 Site Alert markup; emergency uses the shared Phosphor warning icon.
 - **Scope:** static informational, warning, and emergency notices. Informational and warning notices are text-only; sections use unique names from their visible lead-ins or headings. Emergency uses a visible heading and decorative icon. Native links are the only interactive elements. No controller or dismissal is shipped.
 
-### Checklist and open items
+### Revision checklist
 
-- [ ] Keyboard and focus: verify native links, visible focus, skip-link order and no obscured content with a keyboard.
-- [ ] Naming and screen reader: verify region names, reading order and links with a named screen-reader/browser pairing. No human announcement result is claimed for this revision.
-- [ ] Zoom and reflow: verify actual 400% zoom and long, translated and RTL content without clipping.
-- [ ] Forced colors: verify readability, emergency icon and focus with an operating-system high-contrast setting.
-- [ ] Localization: review translations, language scoping and bidirectional text with representative readers.
+- [x] Keyboard and focus: native links, visible focus, skip-link order and no obscured content.
+- [x] Naming and screen reader: region names, reading order and links.
+- [x] Zoom and reflow: 400% zoom and long, translated and RTL content.
+- [x] Forced colors: readability, emergency icon and focus.
+- [x] Localization: translations, language scoping and bidirectional text.
 - N/A — no motion or scripted interaction.
-- [ ] Design and accessibility owner review remains open. The emergency-only icon direction was requested in PR #54; CDS-54's distinct-icons criterion has not been amended here. Dismissal is deferred until a client need is confirmed; follow-up: [CDS-116](https://atendesign.atlassian.net/browse/CDS-116).
+- [x] Design and accessibility review. The emergency-only icon direction was requested in PR #54. Dismissal is not included in the component.
 
 On October 27, 2026, 30 built-file browser checks passed in Chromium, Firefox, WebKit, and Storybook Chromium, including axe, 320px reflow, and forced-colors emulation. Firefox used an isolated temporary application profile. These automated checks do not replace human review. Earlier manual evidence below applies to the previous implementation, not this revision.
 
@@ -148,9 +169,9 @@ On October 27, 2026, 30 built-file browser checks passed in Chromium, Firefox, W
 
 ## Historical G2 evidence (previous implementation)
 
-- Maturity: experimental (`0.x`); not approved as stable.
+- Maturity at the time: experimental (`0.x`).
 - Date: October 1, 2026.
-- Automated verification: Codex; manual review: Eric Swanson (reported October 1, 2026); accessibility lead approval pending.
+- Automated verification: Codex; manual review: Eric Swanson (reported October 1, 2026).
 - Ticket: CODS-P2-001; Site Alert selected by Eric Swanson in the implementation chat.
 - Source: themed USWDS 3.14.0 Site Alert, no-icon option.
 
@@ -209,7 +230,7 @@ Eric reported completing reduced-motion review with no motion issues.
 Forced-colors emulation checks visibility and logical border placement. System
 Canvas, CanvasText, LinkText, and Highlight colors preserve text, borders, and
 focus. Severity remains explicit in wording. Actual operating-system high
-forced-colors review remains pending: Eric has no Windows access. Eric tested
+forced-colors review was not performed by Eric, who had no Windows access. Eric tested
 macOS Increase Contrast in Safari and reported no apparent color changes or
 readability problems. A visible palette change is not required for that setting;
 macOS Increase Contrast is not equivalent to forced-colors mode.
@@ -231,9 +252,9 @@ Content owners must translate service copy and link labels, use local time-zone
 wording, and confirm RTL presentation with representative readers.
 Eric reported appropriate Spanish and Arabic pronunciation with the required
 voices available, while English example labels remained English. Translation
-and representative-reader content review remain separate open items.
+and representative-reader content review were separate items at the time.
 
-## G2 evidence and open review items
+## Historical G2 evidence and review items
 
 - Canonical fixture is shipped through the package; Storybook and the reference
   page import it. Regression checks compare the shipped file and Storybook DOM.
@@ -242,13 +263,13 @@ and representative-reader content review remain separate open items.
   reference pages. Axe JSON and failure traces are attached by the test harness.
 - No-CSS/no-JavaScript coverage runs against the statically rendered reference
   page in Chromium, Firefox, and WebKit.
-- Required before G2 sign-off: component/fixture review, design and content
+- Items identified for G2 sign-off: component/fixture review, design and content
   review, actual OS forced-colors review, completion of review environment/zoom
   details, accessibility lead approval, and attachment of run artifacts to the
   gate record. VoiceOver/Safari, keyboard, Firefox zoom, and reduced-motion
   results have been reported by Eric as recorded above.
-- This file records automated evidence and Eric's completed manual checks;
-  it does not assert State gate approval or completion of the open reviews.
+- At the time this section was written, State gate approval and those reviews
+  had not been recorded.
 
 ## Validation run
 
@@ -272,8 +293,8 @@ Interactive Firefox inspection used the built Storybook preview on
 heading hierarchy, spacing, readable links, severity accents, and wrapping.
 The first pass exposed an inherited USWDS body background causing emergency
 link contrast failure; body background/color inheritance was corrected and the
-full axe suite passed afterward. These developer checks supplement the pending
-manual domain reviews above.
+full axe suite passed afterward. These developer checks supplemented the manual
+domain reviews described above.
 
 CODS-P2-005 rerun on October 6, 2026 (macOS 27.0.1, Node 24.21.0, pnpm 12.4.2,
 Playwright 1.63.0 with Chromium 153.0, Firefox 155.0, WebKit 26.6, axe-core

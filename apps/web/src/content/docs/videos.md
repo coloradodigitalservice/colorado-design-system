@@ -40,7 +40,7 @@ Native playback uses browser-provided controls; embedded playback depends on the
 
 ## Assets and accessibility review
 
-The fixture, metadata, and examples are available from `@coloradodigitalservice/colorado-design-system` under `fixtures/videos.html`, `metadata/videos.json`, and `examples/videos.json`. The sample `/videos/` assets are for the documentation and Storybook examples, including the labelled local embed stand-in; provide your own media and provider embed URLs when using the markup.
+The fixture, metadata, and examples are available from `@colorado-digital-service/colorado-design-system` under `fixtures/videos.html`, `metadata/videos.json`, and `examples/videos.json`. The sample `/videos/` assets are for the documentation and Storybook examples, including the labelled local embed stand-in; provide your own media and provider embed URLs when using the markup.
 
 Automated checks supplement human review. Caption playback, keyboard and screen-reader operation, zoom, forced colors, localization, and design and accessibility-owner review remain open in the [accessibility evidence](https://github.com/coloradodigitalservice/colorado-design-system/blob/main/packages/colorado-design-system/src/components/videos/accessibility/videos.evidence.md).
 

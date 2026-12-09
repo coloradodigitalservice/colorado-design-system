@@ -13,6 +13,41 @@ test.beforeEach(async ({ page }) => {
   await routeBuiltFiles(page, 'web');
 });
 
+test('hero and page sections link to the site alert documentation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/site-alert/');
+  const main = page.getByRole('main');
+  const hero = main.locator(':scope > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+    'Site Alert',
+  );
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'A sitewide informational, warning, or emergency notice shown above the page header.',
+  );
+  await expect(main.locator('.cods-docs-lead')).toHaveCount(0);
+
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  for (const [name, id] of sections) {
+    const link = navigation.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`section#${id} > h2`)).toHaveText(name);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
+});
+
 test('site alert page follows the component page outline', async ({
   page,
 }, testInfo) => {
@@ -48,8 +83,10 @@ test('site alert page follows the component page outline', async ({
   await expect(code).toContainText('cods-site-alert--emergency');
 
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Site Alert maturity is experimental');
-  await expect(status).toContainText('Manual accessibility review is pending');
+  await expect(status).toContainText('Site Alert maturity is stable');
+  await expect(status).toContainText(
+    'Manual accessibility checks, including screen-reader verification, were completed',
+  );
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Site Alert' }),
   ).toBeVisible();

@@ -79,10 +79,10 @@ The package provides several export patterns for consumers:
 
 ```typescript
 // Main bundle with all components
-import { initComponentName } from '@coloradodigitalservice/colorado-design-system';
+import { initComponentName } from '@colorado-digital-service/colorado-design-system';
 
 // Styles
-import '@coloradodigitalservice/colorado-design-system/styles.css';
+import '@colorado-digital-service/colorado-design-system/styles.css';
 ```
 
 Fixtures and metadata are exported through `./fixtures/*.html` and
@@ -90,7 +90,7 @@ Fixtures and metadata are exported through `./fixtures/*.html` and
 for maturity; an exported path does not imply stability. Per-component
 controller subpaths are not exported.
 
-### Site Alert (experimental)
+### Site Alert (stable)
 
 The first static vertical slice is `cods-site-alert`, a themed USWDS Site Alert.
 Load the package stylesheet and use the canonical fixture structure. It requires
@@ -115,7 +115,7 @@ CODS-P2-002 selects Accordion as the interactive vertical slice. Import
 `initAccordion`, `initAllAccordions`, `destroyAccordion`, and
 `setAccordionExpanded` from the package root. Its USWDS toggle behavior is
 bundled; consumers do not need a second runtime script. Import the compiled
-stylesheet from `@coloradodigitalservice/colorado-design-system/styles.css`.
+stylesheet from `@colorado-digital-service/colorado-design-system/styles.css`.
 The extensionless `/styles` path remains a compatibility alias for the same
 built stylesheet; prefer `/styles.css` for new imports.
 
@@ -126,6 +126,42 @@ markup, initial state, keyboard behavior, configuration, and
 the same fixture. See
 [accessibility evidence](src/components/accordion/accessibility/accordion.evidence.md)
 for automated coverage and manual review.
+
+## Checkbox (stable)
+
+Checkbox uses native inputs and works without a controller. Set the native
+`indeterminate` property with JavaScript for the mixed state. The
+[Checkbox page](../../apps/web/src/content/docs/checkbox.md) documents usage,
+and the [accessibility evidence](src/components/checkbox/accessibility/checkbox.evidence.md)
+records the review.
+
+## Divider (stable)
+
+Divider uses semantic HTML and works without a controller. The
+[Divider page](../../apps/web/src/content/docs/divider.md) documents usage,
+and the [accessibility evidence](src/components/divider/accessibility/divider.evidence.md)
+records the review.
+
+## Link (stable)
+
+Link uses native anchors and works without a controller. The
+[Link page](../../apps/web/src/content/docs/link.md) documents usage, and the
+[accessibility evidence](src/components/link/accessibility/link.evidence.md)
+records the review.
+
+## Radio Buttons (stable)
+
+Radio Buttons use native inputs and work without a controller. The
+[Radio Buttons page](../../apps/web/src/content/docs/radio.md) documents usage,
+and the [accessibility evidence](src/components/radio/accessibility/radio.evidence.md)
+records the review.
+
+## Search (stable)
+
+Search uses native forms and works without a controller. The
+[Search page](../../apps/web/src/content/docs/search.md) documents usage,
+and the [accessibility evidence](src/components/search/accessibility/search.evidence.md)
+records the review.
 
 ## Icon (experimental)
 
@@ -146,7 +182,7 @@ per-icon approval list to update.
 ### Select a sprite in Vite
 
 ```js
-import { codsIcons } from '@coloradodigitalservice/colorado-design-system/icons/vite';
+import { codsIcons } from '@colorado-digital-service/colorado-design-system/icons/vite';
 
 export default { plugins: [codsIcons()] };
 ```
@@ -154,7 +190,7 @@ export default { plugins: [codsIcons()] };
 In the module rendering an icon, import the sprite URL and use a literal ID:
 
 ```js
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 
 const iconHref = `${spriteUrl}#house`;
 ```
@@ -179,7 +215,7 @@ or validate unrecognized reference syntax.
 
 If IDs are only known at runtime, deliberately use
 `codsIcons({ mode: 'full' })` and validate them against
-`@coloradodigitalservice/colorado-design-system/icons/catalog.json` in your
+`@colorado-digital-service/colorado-design-system/icons/catalog.json` in your
 application. Native `<use>` renders an unknown fragment blank; the full sprite
 alone does not throw. Serve the sprite on the same origin when possible:
 cross-origin external SVG `<use>` is not guaranteed even with CORS headers.

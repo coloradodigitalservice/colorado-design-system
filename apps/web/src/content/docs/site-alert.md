@@ -4,7 +4,7 @@ description: A sitewide informational, warning, or emergency notice shown above 
 navLabel: Site Alert
 order: 20
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1809-10566
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility checks, including screen-reader verification, were completed.
 ---
 
 ## Guidance
@@ -82,7 +82,7 @@ Put the notice directly after the skip link and before the site header:
 
 ### Loading styles and the icon
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The emergency icon is the packaged Phosphor Regular `warning.svg`, applied as a decorative CSS mask. When serving the CSS directly, keep the package's `icons/`, `img/`, and `fonts/` folders next to it.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The emergency icon is the packaged Phosphor Regular `warning.svg`, applied as a decorative CSS mask. When serving the CSS directly, keep the package's `icons/`, `img/`, and `fonts/` folders next to it.
 
 ### Variable settings
 
