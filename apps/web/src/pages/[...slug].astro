@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import InPageAlertExamples from '../components/InPageAlertExamples.astro';
 import SiteAlertExamples from '../components/SiteAlertExamples.astro';
 import CheckboxExamples from '../components/CheckboxExamples.astro';
-import buttonMetadata from '@coloradodigitalservice/colorado-design-system/metadata/button.json';
+import buttonMetadata from '@colorado-digital-service/colorado-design-system/metadata/button.json';
 import ButtonExamples from '../components/ButtonExamples.astro';
 import AccordionExamples from '../components/AccordionExamples.astro';
 import BreadcrumbsExamples from '../components/BreadcrumbsExamples.astro';
@@ -18,8 +18,22 @@ import DividerExamples from '../components/DividerExamples.astro';
 import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
-import accordionMetadata from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
-import checkboxMetadata from '@coloradodigitalservice/colorado-design-system/metadata/checkbox.json';
+import tagsMetadata from '@colorado-digital-service/colorado-design-system/metadata/tags.json';
+import selectMetadata from '@colorado-digital-service/colorado-design-system/metadata/select.json';
+import accordionMetadata from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
+import linkMetadata from '@colorado-digital-service/colorado-design-system/metadata/link.json';
+import iconListMetadata from '@colorado-digital-service/colorado-design-system/metadata/icon-list.json';
+import inputMetadata from '@colorado-digital-service/colorado-design-system/metadata/input.json';
+import searchMetadata from '@colorado-digital-service/colorado-design-system/metadata/search.json';
+import radioMetadata from '@colorado-digital-service/colorado-design-system/metadata/radio.json';
+import cardMetadata from '@colorado-digital-service/colorado-design-system/metadata/card.json';
+import breadcrumbsMetadata from '@colorado-digital-service/colorado-design-system/metadata/breadcrumbs.json';
+import checkboxMetadata from '@colorado-digital-service/colorado-design-system/metadata/checkbox.json';
+import comboBoxMetadata from '@colorado-digital-service/colorado-design-system/metadata/combo-box.json';
+import dividerMetadata from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
+import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
+import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
+import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -51,7 +65,26 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const sectionHeadings = headings.filter((heading) => heading.depth === 2);
-if (entry.id === 'accordion') {
+if (
+  [
+    'accordion',
+    'breadcrumbs',
+    'card-default',
+    'card-icon',
+    'combo-box',
+    'divider',
+    'icon-list',
+    'input',
+    'in-page-alert',
+    'link',
+    'process-list',
+    'radio',
+    'search',
+    'select',
+    'site-alert',
+    'tags',
+  ].includes(entry.id)
+) {
   sectionHeadings.unshift(
     { depth: 2, slug: 'component-preview', text: 'Component preview' },
     { depth: 2, slug: 'component-code', text: 'Component code' },
@@ -82,11 +115,12 @@ if (entry.id === 'icon') {
     {entry.id === 'logos' && <LogoExample />}
     {entry.id === 'site-alert' && (
       <>
-        <p>
-          Site Alert maturity is <strong>experimental</strong> in the{' '}
-          <code>0.x</code> development series.
-        </p>
-        <SiteAlertExamples mode="default" />
+        <SiteAlertExamples />
+        <ComponentStatus
+          metadata={siteAlertMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
       </>
     )}
     {entry.id === 'button' && (
@@ -104,6 +138,46 @@ if (entry.id === 'icon') {
         <AccordionExamples />
         <ComponentStatus
           metadata={accordionMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'tags' && (
+      <>
+        <TagsExamples />
+        <ComponentStatus
+          metadata={tagsMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'process-list' && (
+      <>
+        <ProcessListExamples />
+        <ComponentStatus
+          metadata={processListMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'select' && (
+      <>
+        <SelectExamples />
+        <ComponentStatus
+          metadata={selectMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'search' && (
+      <>
+        <SearchExamples />
+        <ComponentStatus
+          metadata={searchMetadata}
           accessibility={entry.data.accessibilityStatus!}
           figma={entry.data.figma}
         />
@@ -127,7 +201,16 @@ if (entry.id === 'icon') {
         <HeaderExamples />
       </>
     )}
-    {entry.id === 'breadcrumbs' && <BreadcrumbsExamples />}
+    {entry.id === 'breadcrumbs' && (
+      <>
+        <BreadcrumbsExamples />
+        <ComponentStatus
+          metadata={breadcrumbsMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'tooltip' && (
       <>
         <TooltipExamples />
@@ -136,25 +219,55 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'modal' && <ModalExamples />}
     {entry.id === 'in-page-navigation' && <InPageNavigationExamples />}
-    {entry.id === 'radio' && <RadioExamples />}
-    {entry.id === 'combo-box' && <ComboBoxExamples />}
+    {entry.id === 'radio' && (
+      <>
+        <RadioExamples />
+        <ComponentStatus
+          metadata={radioMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'combo-box' && (
+      <>
+        <ComboBoxExamples />
+        <ComponentStatus
+          metadata={comboBoxMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'language-selector' && <LanguageSelectorExamples />}
     {entry.id === 'input' && (
       <>
-        {' '}
-        <h2 id="examples">Examples</h2>
         <InputExamples />
-        <ComponentSummary component="input" figma={entry.data.figma} />
+        <ComponentStatus
+          metadata={inputMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
       </>
     )}
-    {entry.id === 'card' && <CardExamples />}
-    {entry.id === 'card-default' && <CardExamples variant="default" />}
-    {entry.id === 'card-icon' && <CardExamples variant="icon" />}
+    {(entry.id === 'card-default' || entry.id === 'card-icon') && (
+      <>
+        <CardExamples variant={entry.id === 'card-icon' ? 'icon' : 'default'} />
+        <ComponentStatus
+          metadata={cardMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {entry.id === 'icon-list' && (
       <>
-        <h2>Examples</h2>
         <IconListExamples />
-        <ComponentSummary component="icon-list" figma={entry.data.figma} />
+        <ComponentStatus
+          metadata={iconListMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
       </>
     )}
     {entry.id === 'checkbox' && (
@@ -167,28 +280,40 @@ if (entry.id === 'icon') {
         />
       </>
     )}
-    {entry.id === 'link' && <LinkExamples />}
-    {entry.id === 'divider' && <DividerExamples />}
+    {entry.id === 'link' && (
+      <>
+        <LinkExamples />
+        <ComponentStatus
+          metadata={linkMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'divider' && (
+      <>
+        <DividerExamples />
+        <ComponentStatus
+          metadata={dividerMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
     {(entry.id === 'videos' ||
-      entry.id === 'tags' ||
-      entry.id === 'card' ||
       entry.id === 'hero' ||
-      entry.id === 'radio' ||
-      entry.id === 'site-alert' ||
       entry.id === 'footer' ||
-      entry.id === 'header' ||
-      entry.id === 'breadcrumbs' ||
-      entry.id === 'link' ||
-      entry.id === 'combo-box' ||
-      entry.id === 'select' ||
-      entry.id === 'divider' ||
-      entry.id === 'process-list') && (
+      entry.id === 'header') && (
       <ComponentSummary component={entry.id} figma={entry.data.figma} />
     )}
     {entry.id === 'in-page-alert' && (
       <>
-        <InPageAlertExamples mode="default" />
-        <ComponentSummary component="in-page-alert" figma={entry.data.figma} />
+        <InPageAlertExamples />
+        <ComponentStatus
+          metadata={inPageAlertMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
       </>
     )}
     <Content />
@@ -240,20 +365,14 @@ if (entry.id === 'icon') {
     {entry.id === 'elevation' && <ElevationExamples />}
     {entry.id === 'radius' && <RadiusExamples />}
     {entry.id === 'toast' && <ToastExamples />}
-    {entry.id === 'search' && <SearchExamples />}
     {entry.id === 'hero' && <HeroExamples />}
-    {entry.id === 'tags' && <TagsExamples />}
     {entry.id === 'videos' && <VideosExamples />}
-    {entry.id === 'process-list' && <ProcessListExamples />}
-    {entry.id === 'select' && <SelectExamples />}
-    {entry.id === 'in-page-alert' && <InPageAlertExamples mode="remaining" />}
     {entry.id === 'icon' && (
       <section id="icon-examples" aria-labelledby="icon-examples-heading">
         <h2 id="icon-examples-heading">Icon examples</h2>
         <IconExamples />
       </section>
     )}
-    {entry.id === 'site-alert' && <SiteAlertExamples mode="remaining" />}
   </article>
 </BaseLayout>
 

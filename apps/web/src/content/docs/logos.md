@@ -28,7 +28,7 @@ release archives. The project lead reported the confirmation on November 13, 202
 ## Use the asset
 
 Download the SVG and its trademark notice above, or import
-`@coloradodigitalservice/colorado-design-system/logos/cods-logo.svg` with a
+`@colorado-digital-service/colorado-design-system/logos/cods-logo.svg` with a
 bundler that supports asset imports. For plain HTML, copy
 `dist/logos/cods-logo.svg` from the package or release archive to your site's
 public assets and use its deployed URL. Keep the adjacent

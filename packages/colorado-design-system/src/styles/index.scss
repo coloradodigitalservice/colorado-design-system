@@ -14,7 +14,7 @@
 /// Decision record: docs/adrs/007-cascade-layer-order.md
 
 // All @use statements must come first (before any other rules)
-@use '@coloradodigitalservice/colorado-design-tokens' as tokens;
+@use '@colorado-digital-service/colorado-design-tokens' as tokens;
 @forward 'cods-layers';
 @forward 'uswds-theme';
 @forward 'uswds-layer';
