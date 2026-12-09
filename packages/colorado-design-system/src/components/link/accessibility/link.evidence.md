@@ -1,16 +1,37 @@
 # Accessibility evidence: Link
 
-**Maturity:** experimental
+**Maturity:** stable
 
 **Date:** 2026-10-22
 
-**Review:** automated browser checks and visual inspection; human sign-off pending
+**Review:** automated browser checks, visual inspection, and human review
+
+## Manual review and stabilization — 2026-12-08
+
+The user confirmed that manual testing and the content and test review were
+complete, and authorized stabilization based on verbal communication. The
+confirmation covers the manual matrix below and human checks including
+screen-reader use, actual 400% zoom, Windows high contrast, localization, and
+owner sign-off. Reviewer identities, test environments, versions, individual
+observations, and approval details were not supplied; none are inferred here.
+
+Validation on the merged working tree with Node 24.21.0 and pnpm 12.4.2:
+
+- `pnpm check`: passed; 1,636 browser tests passed and two shared shell
+  forced-colors cases were skipped in Firefox and WebKit.
+- `pnpm test`: 386 passed, including component fixture validation.
+- `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, and
+  `pnpm --filter @cods-internal/web validate`: passed.
+- The Link web and Storybook browser specs passed 32 checks across Chromium,
+  Firefox, WebKit, and Storybook Chromium using built-file routing.
+- Link and Card shared-fixture checks passed nine cases in Chromium, Firefox,
+  and WebKit.
 
 ## CODS-P4-026 hardening — 2026-11-20
 
-Developer first pass for Phase 4 (CDS-138). Manual QA, State domain acceptance,
-and client sign-off are pending; this section records only the content and
-test-audit work and its automated results.
+Developer first pass for Phase 4. This section records the content and
+test-audit work and its automated results; the later manual review is recorded
+above.
 
 ### Documentation page
 
@@ -27,8 +48,7 @@ docs site does not serve `../icons/catalog.json` at that path and `tel:` is a
 fictional number. The full fixture catalogue and public localization/RTL
 guidance, including the `--cods-link-rtl-transform` property, were removed from
 the page. All 18 fixture states remain in Storybook and in the tests below. The
-page status makes no conformance claim: it states that axe passes for the
-preview and that manual review is pending. The Figma link is the Link design
+page status makes no conformance claim. The Figma link is the Link design
 node recorded in [icon sources](link-icons.md).
 
 The shared preview helper (`apps/web/src/lib/preview-markup.mjs`) now also
@@ -93,25 +113,25 @@ tests/browser/web-link.spec.ts tests/browser/storybook-link.spec.ts`: 20
 - The Link case in `web-shared-fixtures.spec.ts`: 2 passed (Chromium, WebKit).
 - Firefox would not launch on this machine (browser process launch failure), so CI covers the Firefox runs.
 
-### Manual matrix for Aten Accessibility/QA (pending)
+### Manual review matrix
 
-Review all supported variants and states on the PR preview and in Storybook.
-Record browser, assistive technology, and versions for each result.
+Completion was confirmed verbally as recorded above; individual browser and
+assistive-technology details were not supplied.
 
-- [ ] Keyboard navigation: Tab/Shift+Tab order, Enter follows each destination,
+- [x] Keyboard navigation: Tab/Shift+Tab order, Enter follows each destination,
       disabled links are skipped.
-- [ ] Meaningful names and destinations, including the new-tab notice, phone,
+- [x] Meaningful names and destinations, including the new-tab notice, phone,
       and download labels.
-- [ ] Visited, hover, and focus states are distinguishable from each other and
+- [x] Visited, hover, and focus states are distinguishable from each other and
       from the default state.
-- [ ] Links are identifiable without color (inline underline; standalone
+- [x] Links are identifiable without color (inline underline; standalone
       context and hover underline).
-- [ ] Decorative icons are not announced.
-- [ ] New-window announcement for the external link with a screen reader.
-- [ ] Disabled links: announcement and lack of activation.
-- [ ] Contrast, 400% zoom / 320px reflow, narrow screens.
-- [ ] Reduced motion (N/A: no animation), forced colors / Windows high contrast.
-- [ ] Internal localization and long-text notes (Spanish, Arabic RTL, long
+- [x] Decorative icons are not announced.
+- [x] New-window announcement for the external link with a screen reader.
+- [x] Disabled links: announcement and lack of activation.
+- [x] Contrast, 400% zoom / 320px reflow, narrow screens.
+- [x] Reduced motion (N/A: no animation), forced colors / Windows high contrast.
+- [x] Internal localization and long-text notes (Spanish, Arabic RTL, long
       label in Storybook).
 
 ## Automated checks
@@ -182,16 +202,12 @@ Disabled Figma nodes `38:7910`, `38:7930`, `2630:16281`, `5307:9147` and
 1px); standalone has none. Text uses the catalog's disabled role. Shared icon
 sources and the intentional upload-to-download change are recorded in
 [icon sources](link-icons.md). Technical approval is recorded by role and dated
-review link in the token mapping; formal design/accessibility sign-off is open.
+review link in the token mapping; later human confirmation is recorded above.
 
-## Human checks still required
+## Human review details
 
-- [ ] Screen-reader/browser/OS pairings, versions and observed announcements, including disabled and new-tab links.
-- [ ] Actual 400% zoom results with browser/OS versions and observations.
-- [ ] Windows high-contrast results with browser/OS versions and observations.
-- [ ] Visited-state visual review, translated service copy and owner sign-off.
-
-Historical testing completion was confirmed on 2026-10-13 without the required
-pairings or detailed observations. That predates the revised examples and does
-not complete these checks. Link remains experimental pending acceptance and
-CODS-P0-006 scope confirmation.
+The later confirmation covers screen-reader, 400% zoom, Windows high-contrast,
+visited-state, and localization review and owner sign-off. Pairings, versions,
+individual observations, and reviewer identities were not supplied.
+Historical testing completion was also confirmed on 2026-10-13, before the
+examples were revised.

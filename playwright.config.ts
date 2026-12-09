@@ -4,7 +4,7 @@ const servers = {
   web: {
     name: 'web',
     command:
-      'pnpm exec vite preview --config config/vite.preview.ts --outDir apps/web/dist --host 127.0.0.1 --port 4321 --strictPort',
+      'pnpm exec vite preview --config config/vite.preview.ts --outDir apps/web/dist --host 127.0.0.1 --port 4321 --strictPort --bypass-lock',
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: false,
     timeout: 60_000,
@@ -12,7 +12,7 @@ const servers = {
   storybook: {
     name: 'storybook',
     command:
-      'pnpm exec vite preview --config config/vite.preview.ts --outDir apps/storybook/storybook-static --host 127.0.0.1 --port 6006 --strictPort',
+      'pnpm exec vite preview --config config/vite.preview.ts --outDir apps/storybook/storybook-static --host 127.0.0.1 --port 6006 --strictPort --bypass-lock',
     url: 'http://127.0.0.1:6006',
     reuseExistingServer: false,
     timeout: 60_000,

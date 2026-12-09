@@ -55,8 +55,8 @@ test('link page follows the component page outline', async ({
   ).toEqual(states);
 
   const status = page.locator('[data-cods-docs-status]');
+  await expect(status).toContainText('Link maturity is stable');
   await expect(status).toContainText('Manual accessibility review');
-  await expect(status).toContainText('is pending');
   await expect(status).not.toContainText(/passed WCAG|conforms/i);
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Link' }),
@@ -80,6 +80,35 @@ test('link page follows the component page outline', async ({
     ),
   ).toBe(true);
   await expectAccessible(page, testInfo);
+});
+
+test('Link page uses the shared Hero and section navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/link/');
+  const hero = page.locator('main > .cods-hero');
+  await expect(
+    hero.getByRole('heading', { level: 1, name: 'Link' }),
+  ).toBeVisible();
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'Native navigation links with inline, standalone, and external variants.',
+  );
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  for (const [name, id] of [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const) {
+    const link = toc.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`section#${id} > h2`)).toHaveText(name);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
 });
 
 test('preview variants use Figma typography, names, and shared icons', async ({

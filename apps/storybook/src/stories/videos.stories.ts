@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/videos.json';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/videos.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/videos.html?raw';
+import examples from '@colorado-digital-service/colorado-design-system/examples/videos.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/videos.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/videos.html?raw';
 
 const meta = {
   title: 'Components/Videos',

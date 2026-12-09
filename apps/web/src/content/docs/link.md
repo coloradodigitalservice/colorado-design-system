@@ -4,7 +4,7 @@ description: Native navigation links with inline, standalone, and external varia
 navLabel: Link
 order: 50
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=828-3253&m=dev
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review, including screen reader, 400% zoom, and Windows high contrast checks, is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review and authorization to stabilize were confirmed verbally; see the accessibility evidence for details.
 ---
 
 ## Guidance
@@ -111,8 +111,8 @@ Text uses `--cods-color-text-disabled`, or `GrayText` in forced colors.
 ### Package files and limitations
 
 - Fixtures, metadata, and generated examples are exported as
-  `@coloradodigitalservice/colorado-design-system/fixtures/link.html`,
+  `@colorado-digital-service/colorado-design-system/fixtures/link.html`,
   `metadata/link.json`, and `examples/link.json`.
 - Link has no JavaScript controller, public data attributes, or events.
-- Link is **experimental**. Test keyboard navigation, focus, and wrapping with
-  your service's content before release.
+- Test keyboard navigation, focus, and wrapping with your service's content
+  before release.

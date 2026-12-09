@@ -5,7 +5,7 @@ test('Hero examples expose accessible content and reflow on mobile', async ({
 }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/hero/');
-  const examples = page.locator('.cods-hero');
+  const examples = page.getByRole('article').locator('.cods-hero');
   await expect(examples).toHaveCount(6);
   const image = page.locator(
     '[data-cods-fixture-state="with-image"] .cods-hero__image',
