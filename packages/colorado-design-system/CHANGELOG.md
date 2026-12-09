@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.22
+
+### Patch Changes
+
+- f8ad81f: Mark Link as stable after manual accessibility review. Add the shared Hero and in-page navigation to the Link documentation, and remove the duplicate introduction. Link markup and behavior are unchanged.
+- @colorado-digital-service/colorado-design-tokens@0.3.22
+
 ## 0.3.21
 
 ### Patch Changes
