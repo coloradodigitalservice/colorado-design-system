@@ -27,7 +27,7 @@ Tracks CODS-P2-009 / Jira CDS-107. Do not publish packages or release archives c
 
 ### Museo Slab decision and research
 
-The client-directed approach is **no Museo Slab redistribution by CoDS**. The project owner approved optional consumer acquisition/self-hosting with the existing h1 fallback on 2026-11-13. `MuseoSlab-500.woff2` and its generated `@font-face` rule are removed. The unchanged stack is `Museo Slab`, `Trebuchet MS`, `Georgia`, `Times New Roman`, `serif`, at weight 500 for `.usa-prose > h1`. Family tokens retain the brand font name; no token value changes are needed.
+The client-directed approach is **no Museo Slab redistribution by CoDS**. The project owner approved optional consumer acquisition/self-hosting on 2026-11-13. `MuseoSlab-500.woff2` and its generated `@font-face` rule are removed. In response to client feedback, CoDS bundles Roboto Slab Medium (500) as the first fallback before the system fonts. The [third-party notices](../packages/colorado-design-system/src/assets/licenses/THIRD-PARTY-LICENSES.md) record the font source and Apache 2.0 license. Family tokens retain the brand font name.
 
 The [Typography guide](../apps/web/src/content/docs/typography.md) directs consumers to the [foundry's Museo Slab page](https://www.exljbris.com/museoslab.html) and its authorized reseller links, to obtain their own weight-500 normal webfont with suitable domain/web-embedding rights, retain the acquisition record, and self-host outside CoDS. No download is performed by CoDS. The guide distinguishes web use from desktop use and package redistribution; it does not promise that a zero-price download grants any particular rights.
 

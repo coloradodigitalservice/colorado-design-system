@@ -15,7 +15,7 @@ test('Astro loads packaged fonts and Phosphor accordion icons', async ({
   await expectPackageAssets(page, '/accordion/');
 });
 
-test('h1 uses its existing fallback and accepts a consumer-supplied heading font', async ({
+test('h1 loads bundled Roboto Slab 500 and accepts a consumer-supplied heading font', async ({
   page,
 }) => {
   const fontRequests: string[] = [];
@@ -43,11 +43,33 @@ test('h1 uses its existing fallback and accepts a consumer-supplied heading font
     ),
   ).toEqual([
     'Museo Slab',
+    'Roboto Slab',
     'Trebuchet MS',
     'Georgia',
     'Times New Roman',
     'serif',
   ]);
+  const heroHeading = page.getByRole('heading', {
+    name: 'Typography',
+    exact: true,
+  });
+  await expect(heroHeading).toHaveCSS('font-family', /Museo Slab.*Roboto Slab/);
+  await expect(heroHeading).toHaveCSS('font-weight', '500');
+  expect(
+    await page.evaluate(async () =>
+      (await document.fonts.load('500 16px "Roboto Slab"', 'Heading')).some(
+        (face) =>
+          /Roboto Slab/.test(face.family) &&
+          face.weight === '500' &&
+          face.status === 'loaded',
+      ),
+    ),
+  ).toBe(true);
+  expect(
+    fontRequests.some((url) =>
+      new URL(url).pathname.includes('roboto-slab-latin-500-normal'),
+    ),
+  ).toBe(true);
   expect(fontRequests.some((url) => /museo/i.test(url))).toBe(false);
   expect(
     await page.evaluate(() =>

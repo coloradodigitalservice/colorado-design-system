@@ -122,3 +122,22 @@ test('components directory lists foundations and components in order', async ({
     }
   }
 });
+
+test('component documentation pages do not link to Figma designs', async ({
+  page,
+}) => {
+  await page.goto('/components/');
+  const componentLinks = await page
+    .getByRole('main')
+    .locator('section')
+    .nth(1)
+    .locator('a[href]')
+    .evaluateAll((links) =>
+      links.map((link) => (link as HTMLAnchorElement).getAttribute('href')!),
+    );
+
+  for (const href of componentLinks) {
+    await page.goto(href);
+    await expect(page.locator('main a[href*="figma.com"]')).toHaveCount(0);
+  }
+});

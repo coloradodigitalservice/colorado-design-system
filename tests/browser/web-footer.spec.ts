@@ -25,6 +25,7 @@ test('site footer uses Compact on overview and component pages', async ({
     await expect(footer.locator('[data-cods-release]')).toBeVisible();
     await expect(footer).toContainText(/Development release \d/);
     await expect(footer).toContainText('Not a supported release.');
+    await expect(footer.locator('a[href*="exljbris"]')).toHaveCount(0);
     await expect(footer.locator('button')).toHaveCount(0);
 
     await expect(

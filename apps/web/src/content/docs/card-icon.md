@@ -17,8 +17,6 @@ Don't use an icon card when there is no destination to navigate to, or as a topi
 
 Use the external indicator, shown in External destination, for destinations outside the site. It does not open a new tab. Place icon cards in a card group, which wraps them into columns where space allows.
 
-See the [Icon Card design in Figma](https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=2246-770).
-
 ### Accessibility for icon cards
 
 - The whole card is one native link and one stop in the tab order. Enter follows it.

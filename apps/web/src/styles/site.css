@@ -95,6 +95,11 @@ main h1 {
   max-width: 100%;
 }
 
+.cods-hero__intro .cods-link {
+  color: inherit;
+  font-size: inherit;
+}
+
 .cods-docs-logo-example {
   margin: 0;
 }
@@ -209,6 +214,10 @@ main h1 {
   border-block-end: 1px solid var(--cods-color-border-subtle);
   text-align: start;
   vertical-align: top;
+}
+
+.cods-docs-content :is(th, td):first-child {
+  overflow-wrap: break-word;
 }
 
 .cods-docs-content th {

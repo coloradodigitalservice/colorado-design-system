@@ -10,7 +10,7 @@ figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-Syste
 
 Use video when moving images or sound help explain a service, demonstrate a task, or convey information that is difficult to show in text or still images. Introduce the video with enough context for people to decide whether to play it.
 
-Videos is **experimental**. The [Videos design in Figma](https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=3728-36680) is a work in progress; design and human accessibility review remain open.
+Videos is **experimental**. Its design is a work in progress, and human accessibility review remains open.
 
 ## When not to use
 
@@ -28,7 +28,7 @@ A second embedded example is a clearly labelled local stand-in. It exists so aut
 
 Provide accurate synchronized captions for prerecorded video, including relevant sounds as well as speech. Provide a transcript outside the player so people can read the content without playing it. Include audio description when needed to convey important visual information. Make sure captions and transcripts match the actual video and are available in its language.
 
-The Figma design shows an expandable transcript. That treatment is still under review and is not part of this component; provide a readily available transcript alongside the player.
+An expandable transcript treatment remains under review and is not part of this component; provide a readily available transcript alongside the player.
 
 ## Responsive behavior
 

@@ -10,7 +10,7 @@ CoDS bundles Open Sans (body text and h2–h6) and Source Code Pro (code), toget
 
 ## Optional Museo Slab headings
 
-Museo Slab 500 is the brand font for h1. **CoDS does not include or download Museo Slab.** Without a consumer-supplied font, the existing h1 stack uses Trebuchet MS, Georgia, Times New Roman, or the browser's serif font, depending on availability. Heading family tokens retain the brand font name; they do not load a font file.
+Museo Slab 500 is the brand font for h1. **CoDS does not include or download Museo Slab.** Without a consumer-supplied font, headings use the bundled Roboto Slab Medium (500). If it can't render a character or load, the browser uses the remaining fallback fonts. Heading family tokens retain the brand font name; they do not load a font file.
 
 ### Obtain your own webfont
 

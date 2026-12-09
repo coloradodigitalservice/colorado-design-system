@@ -279,6 +279,9 @@ importers:
       '@astrojs/check':
         specifier: 0.9.12
         version: 0.9.12(@emnapi/runtime@1.11.3)(prettier-plugin-astro@1.1.2(prettier@3.10.1))(prettier@3.10.1)(typescript@6.0.3)
+      '@astrojs/markdown-satteri':
+        specifier: 0.4.10
+        version: 0.4.10
 
   examples/static-html:
     dependencies:

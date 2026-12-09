@@ -111,6 +111,19 @@ if (entry.id === 'icon') {
   description={entry.data.description}
   headings={sectionHeadings}
 >
+  <Fragment slot="intro">
+    {entry.data.description}
+    {entry.id === 'checkbox' && (
+      <>
+        {' '}
+        Compare with{' '}
+        <a class="usa-link cods-link" href="../radio/">
+          Radio Buttons
+        </a>
+        , which allow users to select exactly one choice from a group.
+      </>
+    )}
+  </Fragment>
   <article class="cods-docs-content">
     {entry.id === 'logos' && <LogoExample />}
     {entry.id === 'site-alert' && (
@@ -119,7 +132,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={siteAlertMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -129,7 +141,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={buttonMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -139,7 +150,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={accordionMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -149,7 +159,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={tagsMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -159,7 +168,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={processListMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -169,7 +177,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={selectMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -179,7 +186,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={searchMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -207,14 +213,13 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={breadcrumbsMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
     {entry.id === 'tooltip' && (
       <>
         <TooltipExamples />
-        <ComponentSummary component="tooltip" figma={entry.data.figma} />
+        <ComponentSummary component="tooltip" />
       </>
     )}
     {entry.id === 'modal' && <ModalExamples />}
@@ -225,7 +230,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={radioMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -235,7 +239,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={comboBoxMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -246,7 +249,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={inputMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -256,7 +258,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={cardMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -266,7 +267,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={iconListMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -276,7 +276,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={checkboxMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -286,7 +285,6 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={linkMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
@@ -296,23 +294,19 @@ if (entry.id === 'icon') {
         <ComponentStatus
           metadata={dividerMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
     {(entry.id === 'videos' ||
       entry.id === 'hero' ||
       entry.id === 'footer' ||
-      entry.id === 'header') && (
-      <ComponentSummary component={entry.id} figma={entry.data.figma} />
-    )}
+      entry.id === 'header') && <ComponentSummary component={entry.id} />}
     {entry.id === 'in-page-alert' && (
       <>
         <InPageAlertExamples />
         <ComponentStatus
           metadata={inPageAlertMetadata}
           accessibility={entry.data.accessibilityStatus!}
-          figma={entry.data.figma}
         />
       </>
     )}
