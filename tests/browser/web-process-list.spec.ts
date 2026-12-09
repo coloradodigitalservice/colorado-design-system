@@ -77,10 +77,10 @@ test('process list page follows the component page outline', async ({
   const status = page.locator('[data-cods-docs-status]');
   await expect(status).toContainText('Process List maturity is stable');
   await expect(status).toContainText(
-    'Manual accessibility review was verbally confirmed complete',
+    'Automated accessibility checks (axe) pass for every preview state',
   );
   await expect(status).toContainText(
-    'individual testing details were not supplied',
+    'Manual accessibility review was verbally confirmed complete',
   );
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Process List' }),
