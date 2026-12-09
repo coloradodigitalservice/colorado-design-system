@@ -1,14 +1,14 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@4.0.1/schema.json",
   "baseBranch": "main",
-  "access": "restricted",
+  "access": "public",
   "format": "auto",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [
     [
-      "@coloradodigitalservice/colorado-design-tokens",
-      "@coloradodigitalservice/colorado-design-system"
+      "@colorado-digital-service/colorado-design-tokens",
+      "@colorado-digital-service/colorado-design-system"
     ]
   ],
   "linked": [],

@@ -215,15 +215,21 @@ test('footer links use the Figma navigation and legal text colors', async ({
   const navigationLinks = page.locator(
     '.cods-footer__links a, .cods-footer__return-to-top a',
   );
-  const colors = await navigationLinks.evaluateAll((elements) => [
-    ...new Set(elements.map((element) => getComputedStyle(element).color)),
-  ]);
-  expect(colors).toEqual(['rgb(0, 25, 112)']);
+  await expect
+    .poll(() =>
+      navigationLinks.evaluateAll((elements) => [
+        ...new Set(elements.map((element) => getComputedStyle(element).color)),
+      ]),
+    )
+    .toEqual(['rgb(0, 25, 112)']);
   const legalLinks = page.locator('.cods-footer__legal-list a');
-  const legalColors = await legalLinks.evaluateAll((elements) => [
-    ...new Set(elements.map((element) => getComputedStyle(element).color)),
-  ]);
-  expect(legalColors).toEqual(['rgb(27, 27, 27)']);
+  await expect
+    .poll(() =>
+      legalLinks.evaluateAll((elements) => [
+        ...new Set(elements.map((element) => getComputedStyle(element).color)),
+      ]),
+    )
+    .toEqual(['rgb(27, 27, 27)']);
 
   const link = navigationLinks.first();
   await link.hover();
