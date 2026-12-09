@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.23
+
+### Patch Changes
+
+- Stabilize the Process List component.
+- @colorado-digital-service/colorado-design-tokens@0.3.23
+
 ## 0.3.22
 
 ### Patch Changes
