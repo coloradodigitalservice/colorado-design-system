@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.25
+
+### Patch Changes
+
+- 26dd304: Mark Tags as stable after accessibility review. The Tags documentation now uses the shared Hero and in-page navigation and no longer repeats the Hero description.
+- @colorado-digital-service/colorado-design-tokens@0.3.25
+
 ## 0.3.24
 
 ### Patch Changes
