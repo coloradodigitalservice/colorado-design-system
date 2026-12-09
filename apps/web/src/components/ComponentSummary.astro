@@ -1,25 +1,24 @@
 ---
-import inPageAlert from '@coloradodigitalservice/colorado-design-system/metadata/in-page-alert.json';
-import siteAlert from '@coloradodigitalservice/colorado-design-system/metadata/site-alert.json';
-import breadcrumbs from '@coloradodigitalservice/colorado-design-system/metadata/breadcrumbs.json';
-import videos from '@coloradodigitalservice/colorado-design-system/metadata/videos.json';
-import tags from '@coloradodigitalservice/colorado-design-system/metadata/tags.json';
-import processList from '@coloradodigitalservice/colorado-design-system/metadata/process-list.json';
-import hero from '@coloradodigitalservice/colorado-design-system/metadata/hero.json';
-import select from '@coloradodigitalservice/colorado-design-system/metadata/select.json';
-import divider from '@coloradodigitalservice/colorado-design-system/metadata/divider.json';
-import accordion from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
-import footer from '@coloradodigitalservice/colorado-design-system/metadata/footer.json';
-import header from '@coloradodigitalservice/colorado-design-system/metadata/header.json';
-import link from '@coloradodigitalservice/colorado-design-system/metadata/link.json';
+import inPageAlert from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
+import siteAlert from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
+import breadcrumbs from '@colorado-digital-service/colorado-design-system/metadata/breadcrumbs.json';
+import videos from '@colorado-digital-service/colorado-design-system/metadata/videos.json';
+import tags from '@colorado-digital-service/colorado-design-system/metadata/tags.json';
+import hero from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
+import select from '@colorado-digital-service/colorado-design-system/metadata/select.json';
+import divider from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
+import accordion from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
+import footer from '@colorado-digital-service/colorado-design-system/metadata/footer.json';
+import header from '@colorado-digital-service/colorado-design-system/metadata/header.json';
+import link from '@colorado-digital-service/colorado-design-system/metadata/link.json';
 
-import radio from '@coloradodigitalservice/colorado-design-system/metadata/radio.json';
-import checkbox from '@coloradodigitalservice/colorado-design-system/metadata/checkbox.json';
-import comboBox from '@coloradodigitalservice/colorado-design-system/metadata/combo-box.json';
-import input from '@coloradodigitalservice/colorado-design-system/metadata/input.json';
-import card from '@coloradodigitalservice/colorado-design-system/metadata/card.json';
-import iconList from '@coloradodigitalservice/colorado-design-system/metadata/icon-list.json';
-import tooltip from '@coloradodigitalservice/colorado-design-system/metadata/tooltip.json';
+import radio from '@colorado-digital-service/colorado-design-system/metadata/radio.json';
+import checkbox from '@colorado-digital-service/colorado-design-system/metadata/checkbox.json';
+import comboBox from '@colorado-digital-service/colorado-design-system/metadata/combo-box.json';
+import input from '@colorado-digital-service/colorado-design-system/metadata/input.json';
+import card from '@colorado-digital-service/colorado-design-system/metadata/card.json';
+import iconList from '@colorado-digital-service/colorado-design-system/metadata/icon-list.json';
+import tooltip from '@colorado-digital-service/colorado-design-system/metadata/tooltip.json';
 
 interface Props {
   component:
@@ -41,7 +40,6 @@ interface Props {
     | 'hero'
     | 'videos'
     | 'tags'
-    | 'process-list'
     | 'tooltip';
   figma?: string;
 }
@@ -65,7 +63,6 @@ const metadata = {
   hero,
   videos,
   tags,
-  'process-list': processList,
   tooltip,
 }[Astro.props.component];
 const { figma } = Astro.props;

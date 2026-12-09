@@ -1,8 +1,7 @@
 {
-  "name": "@coloradodigitalservice/colorado-design-system",
-  "version": "0.2.31",
+  "name": "@colorado-digital-service/colorado-design-system",
+  "version": "0.3.22",
   "license": "MIT",
-  "private": true,
   "repository": {
     "type": "git",
     "url": "https://github.com/coloradodigitalservice/colorado-design-system.git",
@@ -34,6 +33,9 @@
     "./package.json": "./package.json",
     "./fixtures/*.html": {
       "default": "./dist/fixtures/*.html"
+    },
+    "./fixtures/card-example-lake.jpg": {
+      "default": "./dist/fixtures/card-example-lake.jpg"
     },
     "./metadata/*.json": {
       "default": "./dist/metadata/*.json"
@@ -73,7 +75,7 @@
     "build:watch": "vite build --watch"
   },
   "dependencies": {
-    "@coloradodigitalservice/colorado-design-tokens": "workspace:*",
+    "@colorado-digital-service/colorado-design-tokens": "workspace:*",
     "@uswds/uswds": "3.14.0"
   },
   "devDependencies": {

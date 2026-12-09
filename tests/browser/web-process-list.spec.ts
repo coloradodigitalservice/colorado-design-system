@@ -11,6 +11,40 @@ const previewCounts = [
   ['with-alert', 2],
 ] as const;
 
+test('process list page has a Hero and working section navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/process-list/');
+  const hero = page.locator('main > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+    'Process List',
+  );
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'Show the steps in a process in the order people should complete them.',
+  );
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([name]) => name),
+  );
+  for (const [name, id] of sections) {
+    const link = navigation.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`section#${id} > h2`)).toHaveText(name);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
+});
+
 test('process list page follows the component page outline', async ({
   page,
 }, testInfo) => {
@@ -41,9 +75,13 @@ test('process list page follows the component page outline', async ({
     'cods-in-page-alert',
   );
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Process List maturity is experimental');
-  await expect(status).toContainText('Manual accessibility review');
-  await expect(status).toContainText('is pending');
+  await expect(status).toContainText('Process List maturity is stable');
+  await expect(status).toContainText(
+    'Manual accessibility review was verbally confirmed complete',
+  );
+  await expect(status).toContainText(
+    'individual testing details were not supplied',
+  );
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Process List' }),
   ).toBeVisible();

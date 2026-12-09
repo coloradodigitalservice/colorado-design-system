@@ -4,7 +4,7 @@ description: Show the steps in a process in the order people should complete the
 navLabel: Process List
 order: 14
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=3914-9831
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review, including screen-reader testing, is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review was verbally confirmed complete on 2026-12-09.
 ---
 
 ## Guidance
@@ -93,9 +93,9 @@ To show native list numbers instead of icons, omit or hide the icons and restore
 
 ### Assets and progressive enhancement
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Process List requires no JavaScript.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Process List requires no JavaScript.
 
-The fixture, metadata, and examples are available from `@coloradodigitalservice/colorado-design-system` under `fixtures/process-list.html`, `metadata/process-list.json`, and `examples/process-list.json`.
+The fixture, metadata, and examples are available from `@colorado-digital-service/colorado-design-system` under `fixtures/process-list.html`, `metadata/process-list.json`, and `examples/process-list.json`.
 
 ### Limitations
 
