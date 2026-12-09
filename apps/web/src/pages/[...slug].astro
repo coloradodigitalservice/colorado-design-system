@@ -31,6 +31,7 @@ import checkboxMetadata from '@colorado-digital-service/colorado-design-system/m
 import comboBoxMetadata from '@colorado-digital-service/colorado-design-system/metadata/combo-box.json';
 import dividerMetadata from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
 import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
+import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -74,6 +75,7 @@ if (
     'input',
     'in-page-alert',
     'link',
+    'process-list',
     'radio',
     'search',
     'select',
@@ -131,6 +133,16 @@ if (entry.id === 'icon') {
         <AccordionExamples />
         <ComponentStatus
           metadata={accordionMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+          figma={entry.data.figma}
+        />
+      </>
+    )}
+    {entry.id === 'process-list' && (
+      <>
+        <ProcessListExamples />
+        <ComponentStatus
+          metadata={processListMetadata}
           accessibility={entry.data.accessibilityStatus!}
           figma={entry.data.figma}
         />
@@ -278,8 +290,7 @@ if (entry.id === 'icon') {
       entry.id === 'hero' ||
       entry.id === 'site-alert' ||
       entry.id === 'footer' ||
-      entry.id === 'header' ||
-      entry.id === 'process-list') && (
+      entry.id === 'header') && (
       <ComponentSummary component={entry.id} figma={entry.data.figma} />
     )}
     {entry.id === 'in-page-alert' && (
@@ -344,7 +355,6 @@ if (entry.id === 'icon') {
     {entry.id === 'hero' && <HeroExamples />}
     {entry.id === 'tags' && <TagsExamples />}
     {entry.id === 'videos' && <VideosExamples />}
-    {entry.id === 'process-list' && <ProcessListExamples />}
     {entry.id === 'icon' && (
       <section id="icon-examples" aria-labelledby="icon-examples-heading">
         <h2 id="icon-examples-heading">Icon examples</h2>

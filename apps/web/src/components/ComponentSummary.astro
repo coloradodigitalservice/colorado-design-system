@@ -4,7 +4,6 @@ import siteAlert from '@colorado-digital-service/colorado-design-system/metadata
 import breadcrumbs from '@colorado-digital-service/colorado-design-system/metadata/breadcrumbs.json';
 import videos from '@colorado-digital-service/colorado-design-system/metadata/videos.json';
 import tags from '@colorado-digital-service/colorado-design-system/metadata/tags.json';
-import processList from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
 import hero from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
 import select from '@colorado-digital-service/colorado-design-system/metadata/select.json';
 import divider from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
@@ -41,7 +40,6 @@ interface Props {
     | 'hero'
     | 'videos'
     | 'tags'
-    | 'process-list'
     | 'tooltip';
   figma?: string;
 }
@@ -65,7 +63,6 @@ const metadata = {
   hero,
   videos,
   tags,
-  'process-list': processList,
   tooltip,
 }[Astro.props.component];
 const { figma } = Astro.props;
