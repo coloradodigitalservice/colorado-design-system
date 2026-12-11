@@ -32,6 +32,7 @@ import checkboxMetadata from '@colorado-digital-service/colorado-design-system/m
 import comboBoxMetadata from '@colorado-digital-service/colorado-design-system/metadata/combo-box.json';
 import dividerMetadata from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
 import footerMetadata from '@colorado-digital-service/colorado-design-system/metadata/footer.json';
+import headerMetadata from '@colorado-digital-service/colorado-design-system/metadata/header.json';
 import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
 import inPageNavigationMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-navigation.json';
 import languageSelectorMetadata from '@colorado-digital-service/colorado-design-system/metadata/language-selector.json';
@@ -79,6 +80,7 @@ if (
     'combo-box',
     'divider',
     'footer',
+    'header',
     'hero',
     'icon-list',
     'input',
@@ -228,11 +230,11 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'header' && (
       <>
-        <p>
-          Header maturity is <strong>experimental</strong> in the{' '}
-          <code>0.x</code> development series.
-        </p>
         <HeaderExamples />
+        <ComponentStatus
+          metadata={headerMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
       </>
     )}
     {entry.id === 'breadcrumbs' && (
@@ -341,7 +343,6 @@ if (entry.id === 'icon') {
         />
       </>
     )}
-    {entry.id === 'header' && <ComponentSummary component="header" />}
     {entry.id === 'in-page-alert' && (
       <>
         <InPageAlertExamples />

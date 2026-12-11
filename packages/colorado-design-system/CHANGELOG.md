@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.32
+
+### Patch Changes
+
+- Promote Header to stable after manual accessibility review and approval. Update its documentation with the shared Hero, in-page navigation, and completed accessibility evidence. Fix insufficient submenu-link hover contrast between the tablet and desktop breakpoints.
+- @colorado-digital-service/colorado-design-tokens@0.3.32
+
 ## 0.3.31
 
 ### Patch Changes
