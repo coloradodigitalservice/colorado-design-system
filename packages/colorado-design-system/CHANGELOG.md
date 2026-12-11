@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.30
+
+### Patch Changes
+
+- Mark Language Selector as stable after manual accessibility review. Add the shared Hero and in-page navigation to its documentation without repeating the introduction. Component markup and behavior are unchanged.
+- @colorado-digital-service/colorado-design-tokens@0.3.30
+
 ## 0.3.29
 
 ### Patch Changes

@@ -34,6 +34,7 @@ import dividerMetadata from '@colorado-digital-service/colorado-design-system/me
 import footerMetadata from '@colorado-digital-service/colorado-design-system/metadata/footer.json';
 import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
 import inPageNavigationMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-navigation.json';
+import languageSelectorMetadata from '@colorado-digital-service/colorado-design-system/metadata/language-selector.json';
 import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
 import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
 import heroMetadata from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
@@ -82,6 +83,7 @@ if (
     'input',
     'in-page-alert',
     'in-page-navigation',
+    'language-selector',
     'link',
     'process-list',
     'radio',
@@ -265,7 +267,15 @@ if (entry.id === 'icon') {
         />
       </>
     )}
-    {entry.id === 'language-selector' && <LanguageSelectorExamples />}
+    {entry.id === 'language-selector' && (
+      <>
+        <LanguageSelectorExamples />
+        <ComponentStatus
+          metadata={languageSelectorMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
+      </>
+    )}
     {entry.id === 'input' && (
       <>
         <InputExamples />
