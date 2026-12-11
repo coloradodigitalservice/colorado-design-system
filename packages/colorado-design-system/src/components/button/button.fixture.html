@@ -136,11 +136,13 @@
 </section>
 
 <!-- State: link -->
-<section data-cods-button-fixture="link" data-cods-fixture-state="link">
+<section
+  id="guidance"
+  data-cods-button-fixture="link"
+  data-cods-fixture-state="link"
+>
   <h2>Navigation link</h2>
-  <a href="../getting-started/" class="usa-button cods-button"
-    >Start an application</a
-  >
+  <a href="#guidance" class="usa-button cods-button">Start application</a>
 </section>
 
 <!-- State: primary-medium-icon-start -->
@@ -740,7 +742,7 @@
   <a
     href="../getting-started/"
     class="usa-button cods-button cods-button--hover"
-    >Start an application</a
+    >Start application</a
   >
 </section>
 
@@ -879,7 +881,7 @@
   <a
     href="../getting-started/"
     class="usa-button cods-button cods-button--active"
-    >Start an application</a
+    >Start application</a
   >
 </section>
 
@@ -1016,16 +1018,24 @@
     </svg>
   </button>
   <a href="../getting-started/" class="usa-button cods-button"
-    >Start an application</a
+    >Start application</a
   >
+</section>
+
+<!-- State: disabled-primary -->
+<section
+  data-cods-button-fixture="disabled-primary"
+  data-cods-fixture-state="disabled-primary"
+>
+  <h2>Disabled primary button</h2>
+  <button type="button" class="usa-button cods-button" disabled>
+    <span>Continue</span>
+  </button>
 </section>
 
 <!-- State: disabled -->
 <section data-cods-button-fixture="disabled" data-cods-fixture-state="disabled">
-  <h2>Disabled state</h2>
-  <button type="button" class="usa-button cods-button" disabled>
-    <span>Continue</span>
-  </button>
+  <h2>Disabled variants</h2>
   <button
     type="button"
     class="usa-button cods-button cods-button--icon-only"

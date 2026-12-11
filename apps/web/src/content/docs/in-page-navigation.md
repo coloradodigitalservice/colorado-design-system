@@ -4,7 +4,7 @@ description: Links that help people jump to sections on the current page.
 navLabel: In-Page Navigation
 order: 14
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1859-713
-accessibilityStatus: Automated accessibility checks (axe) pass for the preview. Manual accessibility review, including screen-reader testing, is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for the preview. Manual accessibility testing and accessibility-lead approval were confirmed verbally.
 ---
 
 ## Guidance
@@ -87,13 +87,13 @@ Below 40rem, only the current link shows its left border. Hover styling applies 
 
 ### Initializing the controller
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Initialize the controller to highlight the current section as the page scrolls.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). Initialize the controller to highlight the current section as the page scrolls.
 
 ```js
 import {
   initAllInPageNavigation,
   destroyInPageNavigation,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 initAllInPageNavigation(document);
 

@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const scope = '@coloradodigitalservice/';
+const scope = '@colorado-digital-service/';
 const expected = new Map([
   [
     'packages/colorado-design-tokens',
@@ -78,11 +78,14 @@ function validateWorkspace(path) {
   if (releasePackages.has(manifest.name)) {
     if (!/^0\.\d+\.\d+$/.test(manifest.version))
       fail(`${path}: version must be in the 0.x development series`);
-  } else if (manifest.version !== '0.0.0') {
-    fail(`${path}: internal workspaces must stay at version 0.0.0`);
+    if (manifest.private === true)
+      fail(`${path}: release packages must not be private`);
+  } else {
+    if (manifest.version !== '0.0.0')
+      fail(`${path}: internal workspaces must stay at version 0.0.0`);
+    if (manifest.private !== true)
+      fail(`${path}: internal workspaces must remain private`);
   }
-  if (manifest.private !== true)
-    fail(`${path}: must remain private until the first npm publication`);
   if (manifest.repository?.directory !== path)
     fail(`${path}: repository.directory must match its workspace path`);
   if (
@@ -168,8 +171,8 @@ function validateRepository() {
       fail('root packageManager must pin pnpm@12.4.2');
     if (rootManifest.engines?.node !== '24.21.0')
       fail('root engines.node must pin 24.21.0');
-    if (rootManifest.devDependencies?.turbo !== '2.11.9')
-      fail('root must pin turbo@2.11.9');
+    if (rootManifest.devDependencies?.turbo !== '2.11.13')
+      fail('root must pin turbo@2.11.13');
   }
   if (readFileSync(join(root, '.nvmrc'), 'utf8').trim() !== '24.21.0')
     fail('.nvmrc must pin 24.21.0');

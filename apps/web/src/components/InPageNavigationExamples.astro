@@ -1,6 +1,6 @@
 ---
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/in-page-navigation.json';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/in-page-navigation.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-navigation.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/in-page-navigation.json';
 import ComponentPreview from './ComponentPreview.astro';
 ---
 
@@ -9,8 +9,8 @@ import ComponentPreview from './ComponentPreview.astro';
   examples={examples.examples}
   variants={[{ state: 'default', label: 'Default' }]}
 />
-
 <script>
-  import { initAllInPageNavigation } from '@coloradodigitalservice/colorado-design-system';
-  initAllInPageNavigation();
+  import { initAllInPageNavigation } from '@colorado-digital-service/colorado-design-system';
+  const examples = document.querySelector('[data-cods-docs-preview]');
+  if (examples) initAllInPageNavigation(examples);
 </script>

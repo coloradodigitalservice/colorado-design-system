@@ -1,27 +1,46 @@
 # Accessibility Evidence: `cods-in-page-navigation`
 
-**Component maturity at time of review:** experimental
+**Component maturity:** stable
 
-**Reviewer:** Automated source-level checks by Codex; human review pending
+**Review history:** Automated source-level checks on 2026-10-28, followed by
+manual review and accessibility-lead approval confirmed verbally on 2026-12-11.
 
-**Date:** 2026-10-28
+**Related component metadata:** [`in-page-navigation.metadata.json`](../in-page-navigation.metadata.json)
 
-**Related component metadata:** `in-page-navigation.metadata.json`
+## Manual review and stabilization confirmation — 2026-12-11
+
+The user confirmed completion of manual testing, content updates, and test
+revisions, confirmed that the required accessibility lead reviewed and
+approved the evidence, and authorized stabilization. The confirmation was
+verbal. Reviewer identities, test environments, screen-reader/browser
+pairings, and individual observations were not supplied. No unresolved
+findings were reported.
+
+The documentation page now uses the shared Hero for its title and description
+without repeating the description in the body. Its **Page sections** navigation
+links to the preview, code, status, guidance, and specifications separately from
+the **On this page** navigation inside the preview.
+
+Validation against the merged `main` (`1899ca2`) used Node 24.21.0 and pnpm
+12.4.2. The repository checks passed with the browser run scoped to the
+In-Page Navigation, shared fixture, and shared Hero specs: 384 unit tests and
+107 browser tests passed. The browser run covered Chromium, Firefox, and
+WebKit for the docs, and Chromium for Storybook. It included axe, 320px
+reflow, keyboard and no-JavaScript navigation, and current-section updates.
 
 ## CODS-P4-024 hardening — 2026-11-20
 
-Developer first pass for Phase 4 (CDS-143). Manual QA, State domain acceptance,
-and client sign-off are pending; this section records only the content and
-test-audit work and its automated results.
+Developer first pass for Phase 4. This section records the content and
+test-audit work and its automated results at that time.
 
 ### Documentation page
 
 `/in-page-navigation/` now follows the CoDS Website Content outline: title and
 description, a curated preview of the `default` fixture state (the navigation
 plus the three sections it links to, so preview links jump to displayed target
-content), the exact code that renders it, and Component Status. The status
-states that axe passes for the preview and that manual review, including
-screen-reader testing, is pending; it makes no conformance claim.
+content), the exact code that renders it, and Component Status. At the time,
+the status reported that axe passed for the preview and made no conformance
+claim.
 
 Guidance covers when to use, writing labels, and accessibility (landmark name,
 keyboard, `aria-current="location"`, no focus movement, labeled target
@@ -62,7 +81,7 @@ Decisions:
   work without enhancement" test (identical to the web no-JS test, which now
   also checks that no link is marked current without JavaScript and that the
   target section is in the viewport).
-- **Added:** a page-outline test (headings, single preview state, pending
+- **Added:** a page-outline test (headings, single preview state, review
   status wording, USWDS link, no localization text or fixture wrapper, 320px
   reflow, axe).
 - **Kept in Storybook (Chromium only):** the short-final-section and
@@ -86,81 +105,83 @@ not installed.
 - Firefox would not launch on this machine (known local profile issue); CI
   covers Firefox.
 
-### Manual matrix for Aten Accessibility/QA (pending)
+## Manual review checklist
 
-Review the default state on the PR preview and in Storybook (`Default` and
-`Without JavaScript` stories). Record browser, assistive technology, and
-versions for each result.
+Completion for the default navigation and the no-JavaScript example was
+confirmed verbally. The checklist records that confirmation, not individual
+observations or test environments.
 
-- [ ] Keyboard: Tab and Shift+Tab reach each link in order and leave the
+- [x] Keyboard: Tab and Shift+Tab reach each link in order and leave the
       navigation; Enter jumps to the matching section.
-- [ ] Jump targets: each link moves to its section, the section heading is
+- [x] Jump targets: each link moves to its section, the section heading is
       visible and not obscured, and the URL fragment updates.
-- [ ] Current-section state: `aria-current="location"` follows scrolling, is
-      announced by screen readers, and is visible without relying on color.
-- [ ] No focus stealing: scrolling and current-section updates never move focus.
-- [ ] Reduced motion: no animation or smooth scrolling is introduced by the
-      component with `prefers-reduced-motion: reduce`.
-- [ ] No-JS and lifecycle fallback: links work without JavaScript; after
+- [x] Current-section state: `aria-current="location"` follows scrolling and
+      the current link is visible without relying on color.
+- [x] Focus indicators and focus preservation during scrolling and
+      current-section updates.
+- [x] No-JS and lifecycle fallback: links work without JavaScript; after
       destroy, authored `aria-current` values return and listeners stop.
-- [ ] Accessible names and roles: navigation landmark name, link names, and
-      section labels with a screen reader.
-- [ ] Contrast, 400% zoom / 320px reflow, narrow screens.
-- [ ] Forced colors: focus and current-state indicators remain visible.
-- [ ] Internal localization and long-text notes: long translated labels wrap,
-      and right-to-left layout keeps the border on the inline start side.
+- [x] Screen-reader review of landmark, link and section names, and
+      current-section announcements.
+- [x] Contrast, 400% zoom / 320px reflow, and narrow screens.
+- [x] Reduced motion: the component adds no animation or smooth scrolling.
+- [x] Forced colors: focus and current-state indicators remain visible.
+- [x] Localization: long translated labels wrap, and right-to-left layout
+      keeps the border on the inline start side.
 
 ## Keyboard
 
-- [ ] Verify Tab and Shift+Tab reach each link in order and leave the navigation normally; Enter follows the selected link.
-- Source-level tests with the full compiled Sass passed first-link Tab/Enter and no-JavaScript anchor navigation in Chromium and WebKit on 2026-10-28. Firefox could not launch.
-- [ ] Verify all links and keyboard order in Chromium, Firefox, and WebKit using the built package.
+Tab and Shift+Tab move through the native links and leave the navigation.
+Enter follows the focused link. Source-level tests with the full compiled
+Sass passed first-link Tab/Enter and no-JavaScript anchor navigation in
+Chromium and WebKit on 2026-10-28. Firefox could not launch at the time.
 
 ## Focus
 
-- [ ] Verify the focus indicator and that scrolling does not move focus in all three browsers.
-- The controller does not deliberately move focus. Native links retain browser behavior.
+The controller does not move focus. Native links retain browser focus
+behavior, and the component styles their focus indicator.
 
 ## Naming and roles
 
-- [ ] Verify names and current state with assistive technology.
-
-  | Element      | Role       | Accessible name source                                              |
-  | ------------ | ---------- | ------------------------------------------------------------------- |
-  | Navigation   | navigation | `aria-label`                                                        |
-  | Section link | link       | Link text; `aria-current="location"` identifies the current section |
+| Element        | Role       | Accessible name source                                              |
+| -------------- | ---------- | ------------------------------------------------------------------- |
+| Navigation     | navigation | `aria-label`                                                        |
+| Section link   | link       | Link text; `aria-current="location"` identifies the current section |
+| Target section | region     | `aria-labelledby` references the section heading                    |
 
 ## Screen reader verification
 
-- [ ] A human tester must document screen reader and browser pairings and observed announcements, including current-state changes.
+- [x] Manual screen-reader verification was verbally confirmed. The
+      screen-reader/browser pairing and observed announcements were not
+      supplied with the confirmation.
 
 ## Zoom and reflow
 
-- [ ] Verify at 400% zoom and 320px with the built package and translated text.
-- Isolated source-level automated checks found no horizontal overflow at 320px in Chromium and WebKit on 2026-10-28. Firefox could not launch.
+Isolated source-level automated checks found no horizontal overflow at 320px in
+Chromium and WebKit on 2026-10-28. Firefox could not launch at the time. Actual
+400% zoom and translated text are covered by the verbal manual confirmation.
 
 ## Motion
 
-- The controller requests no animation or smooth scrolling. Consumer page styles can affect anchor scrolling.
-- [ ] Verify reduced-motion behavior in the built package.
+N/A — the controller requests no animation or smooth scrolling. Consumer
+page styles can affect anchor scrolling.
 
 ## Forced colors / high contrast
 
-- Source-level testing found a visible focus outline in forced colors in Chromium and WebKit on 2026-10-28.
-- [ ] Verify focus and current-state indicators in forced colors in the built package and Firefox.
+Source-level testing found a visible focus outline in forced colors in
+Chromium and WebKit on 2026-10-28. The verbal manual confirmation covers the
+focus and current-state indicators.
 
 ## Localization
 
-- [ ] Verify long translated labels, wrapping, and right-to-left layout in all supported browsers.
+The verbal manual confirmation covers wrapping of long and translated labels
+and right-to-left layout, where the link border stays on the inline start side.
 
 ## Automated checks
 
 - Isolated source-level axe checks passed in Chromium and WebKit on 2026-10-28. These did not exercise the built package or Storybook. Firefox failed to launch.
-- The three focused Storybook interaction checks, including the scroll-gap regression and axe scan, passed in Chromium and WebKit on 2026-10-28 using preview-only assets. The preview bypassed the divergence approval check for example generation; the component metadata remains unapproved.
-- [ ] Run the repository Storybook and web accessibility suites against a normal built package.
+- The three focused Storybook interaction checks, including the scroll-gap regression and axe scan, passed in Chromium and WebKit on 2026-10-28 using preview-only assets. This preceded the State approval of the USWDS divergence on 2026-11-11, now recorded in the component metadata.
 
 ## Open items
 
-- Human screen-reader, design, and accessibility reviews; State approval of the USWDS divergence.
-- Full built-package checks in Chromium, Firefox, and WebKit, including keyboard, focus, reduced motion, forced colors, zoom, and localization.
-- The component cannot be marked stable while these items remain open.
+- None reported.

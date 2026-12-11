@@ -5,6 +5,46 @@ import { test, expect, expectAccessible } from './fixtures.js';
 
 const nav = '[data-cods-docs-preview] [data-cods-in-page-navigation]';
 
+test('the Hero and page navigation introduce and link to the documentation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/in-page-navigation/');
+  const main = page.getByRole('main');
+  const hero = main.locator(':scope > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+    'In-Page Navigation',
+  );
+  const description =
+    'Links that help people jump to sections on the current page.';
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(description);
+  await expect(main.getByText(description, { exact: true })).toHaveCount(1);
+
+  const navigation = main.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([label]) => label),
+  );
+  for (const [label, id] of sections) {
+    await expect(navigation.getByRole('link', { name: label })).toHaveAttribute(
+      'href',
+      `#${id}`,
+    );
+    await expect(page.locator(`#${id}`)).toBeVisible();
+  }
+  await navigation.getByRole('link', { name: 'Guidance' }).click();
+  await expect(page).toHaveURL(/#guidance$/);
+  await expect(
+    navigation.getByRole('link', { name: 'Guidance' }),
+  ).toHaveAttribute('aria-current', 'location');
+});
+
 test('in-page navigation page follows the component page outline', async ({
   page,
 }, testInfo) => {
@@ -42,8 +82,10 @@ test('in-page navigation page follows the component page outline', async ({
 
   await expect(page.locator('[data-cods-docs-preview-state]')).toHaveCount(1);
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Manual accessibility review');
-  await expect(status).toContainText('is pending');
+  await expect(status).toContainText('In-Page Navigation maturity is stable');
+  await expect(status).toContainText(
+    'Manual accessibility testing and accessibility-lead approval were confirmed verbally.',
+  );
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 In-Page Navigation' }),
   ).toBeVisible();
@@ -61,7 +103,7 @@ test('in-page navigation page follows the component page outline', async ({
 
 test('the preview highlights the current section as the page scrolls', async ({
   page,
-}) => {
+}, testInfo) => {
   await page.goto('/in-page-navigation/');
   const links = page.locator(nav).getByRole('link');
   await expect(links.first()).toHaveAttribute('aria-current', 'location');
@@ -84,6 +126,7 @@ test('the preview highlights the current section as the page scrolls', async ({
     window.scrollTo(0, document.documentElement.scrollHeight),
   );
   await expect(links.nth(2)).toHaveAttribute('aria-current', 'location');
+  await expectAccessible(page, testInfo, nav);
 });
 
 test('keyboard order, exit, and link activation', async ({
