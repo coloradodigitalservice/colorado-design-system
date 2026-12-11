@@ -1,6 +1,6 @@
 # Accessibility Evidence: `cods-hero`
 
-**Component maturity:** experimental
+**Component maturity:** stable
 
 **Reviewer:** Codex (automated preparation)
 
@@ -8,20 +8,26 @@
 
 **Related metadata:** `hero.metadata.json`
 
+## Manual review and approval confirmation — 2026-12-11
+
+The user confirmed completion of the manual checks listed below and all
+required accessibility-lead and domain reviews and approvals. The confirmation
+was verbal; reviewer identities, test environments, dates of testing, and
+specific observations were not supplied.
+
 ## CODS-P4-020 hardening — 2026-11-21
 
-Developer first pass for Phase 4 (CDS-134). Manual QA, State domain acceptance,
-and client sign-off are pending; this section records only the content and
-test-audit work and its automated results.
+Developer first pass for Phase 4. This section records the content and
+test-audit work and its automated results at that time.
 
 ### Documentation page
 
 The `/hero/` page now follows the CoDS Website Content outline: lead
 description, a Component preview of four fixture states (Light image, Dark
 image, Light banner, and Dark banner with breadcrumb and eyebrow), the exact
-code for that preview, and a Component status block (experimental, automated
-axe checks pass for every preview state, manual review pending, CoDS-authored
-with no USWDS equivalent). Guidance covers When to use (Image and Banner
+code for that preview, and a Component status block (automated axe checks pass
+for every preview state, CoDS-authored with no USWDS equivalent). Guidance
+covers When to use (Image and Banner
 variant table, the optional parts, image selection), Writing for Heroes, and
 Accessibility for Heroes (heading level, eyebrow, alt text, action, breadcrumb,
 contrast and overlay responsibilities). Specifications cover every `cods-hero`
@@ -95,48 +101,45 @@ pinned `.nvmrc` version).
 - `playwright test --config config/playwright.built-files.ts --project=web --project=web-webkit --project=storybook` for `web-hero`, `storybook-hero`, `web-shared-fixtures`, and `web-shell-focus`: 86 passed, 1 skipped.
 - Firefox could not launch locally (`browserType.launch` failed); CI covers `web-firefox`.
 
-### Manual matrix for Aten Accessibility/QA (pending)
+### Manual review matrix
 
-Review all supported variants and states on the PR preview, the full-width
-`/hero-preview/` page, and in Storybook (`pnpm dev:storybook`). Record browser,
-assistive technology, and versions for each result.
+Completion of the following checks was confirmed on 2026-12-11.
 
-- [ ] Heading hierarchy: one title per Hero at the level the page needs; the eyebrow is not a heading.
-- [ ] Meaningful and decorative imagery: informative alt text is announced; `alt=""` images are skipped.
-- [ ] Text contrast over every supported background (light and dark surfaces), including the breadcrumb, eyebrow, intro, and action.
-- [ ] Call to action: accessible name, visible focus on both surfaces, keyboard operation, and target size.
-- [ ] Breadcrumb: landmark name, current page, and the "Previous level:" name below 768px.
-- [ ] Image cropping and focal point at 375, 768, 1280, and wider.
-- [ ] Long-content reflow, including `long-content` and `without-cta`.
-- [ ] Screen-reader announcements in each preview state.
-- [ ] Contrast, 400% zoom / 320px reflow, narrow screens.
-- [ ] Reduced motion (N/A: no animation), forced colors.
-- [ ] Internal localization and long-text notes, including the Arabic right-to-left state.
+- [x] Heading hierarchy: one title per Hero at the level the page needs; the eyebrow is not a heading.
+- [x] Meaningful and decorative imagery: informative alt text is announced; `alt=""` images are skipped.
+- [x] Text contrast over every supported background (light and dark surfaces), including the breadcrumb, eyebrow, intro, and action.
+- [x] Call to action: accessible name, visible focus on both surfaces, keyboard operation, and target size.
+- [x] Breadcrumb: landmark name, current page, and the "Previous level:" name below 768px.
+- [x] Image cropping and focal point at 375, 768, 1280, and wider.
+- [x] Long-content reflow, including `long-content` and `without-cta`.
+- [x] Screen-reader announcements in each preview state.
+- [x] Contrast, 400% zoom / 320px reflow, narrow screens.
+- [x] Reduced motion (N/A: no animation), forced colors.
+- [x] Internal localization and long-text notes, including the Arabic right-to-left state.
 
 ## Keyboard and focus
 
-- [ ] Verify keyboard order, visible focus, and that focus can leave the actions in Chromium, Firefox, and WebKit. Actions are ordinary links; Tab moves between them and Enter follows a link.
-- [ ] Verify focus indicators against both surface colors. The Hero does not move focus.
+- [x] Verify keyboard order, visible focus, and that focus can leave the actions in Chromium, Firefox, and WebKit. Actions are ordinary links; Tab moves between them and Enter follows a link.
+- [x] Verify focus indicators against both surface colors. The Hero does not move focus.
 
 ## Naming and roles
 
-- [ ] Verify heading level and action names in each example with assistive technology. Action names come from link text; the image alternative comes from its `alt` attribute.
+- [x] Verify heading level and action names in each example with assistive technology. Action names come from link text; the image alternative comes from its `alt` attribute.
 
 ## Screen reader verification
 
-- [ ] A person must test and record the screen reader and browser pairings and observed announcements.
+- [x] Screen-reader testing and review completed; the screen reader and browser pairings and observed announcements were not supplied with the confirmation.
 
 ## Zoom, motion, and forced colors
 
-- [ ] Verify actual 400% zoom and 320px reflow without loss of content or actions in all three browsers.
+- [x] Verify actual 400% zoom and 320px reflow without loss of content or actions in all three browsers.
 - N/A — Hero adds no animation.
-- [ ] Verify forced colors in all three browsers and an operating system high-contrast mode.
+- [x] Verify forced colors in all three browsers and an operating system high-contrast mode.
 
 ## Localization
 
-- [ ] Verify long and translated content and the Arabic right-to-left example in all three browsers and with representative readers.
+- [x] Verify long and translated content and the Arabic right-to-left example in all three browsers and with representative readers.
 
-## Open items
+## Earlier automated results
 
-- Human design and accessibility review, including image cropping, contrast, touch targets, keyboard, zoom, forced colors, and screen-reader checks.
-- On 2026-11-02, built documentation Hero tests passed in Chromium, Firefox, and WebKit, including axe, narrow reflow, breadcrumb visibility, responsive image placement, button colors, and desktop alignment. The built Storybook Hero test passed in Chromium. These automated results do not complete the human reviews above.
+On 2026-11-02, built documentation Hero tests passed in Chromium, Firefox, and WebKit, including axe, narrow reflow, breadcrumb visibility, responsive image placement, button colors, and desktop alignment. The built Storybook Hero test passed in Chromium.

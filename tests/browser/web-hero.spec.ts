@@ -77,7 +77,10 @@ test('hero page follows the component page outline', async ({
     ).toBe(true);
 
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Manual accessibility review is pending');
+  await expect(status).toContainText('Hero maturity is stable');
+  await expect(status).toContainText(
+    'Completion of manual accessibility checks',
+  );
   await expect(status).toContainText('CoDS-authored; USWDS has no equivalent');
   await expect(
     status.getByRole('link', { name: 'Accessibility evidence' }),
@@ -92,6 +95,39 @@ test('hero page follows the component page outline', async ({
     ),
   ).toBe(true);
   await expectAccessible(page, testInfo, 'article');
+});
+
+test('Hero page has a page Hero and working section navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/hero/');
+  const pageHero = page.locator('main > .cods-hero');
+  await expect(pageHero.getByRole('heading', { level: 1 })).toHaveText('Hero');
+  const description = await pageHero.locator('.cods-hero__intro').innerText();
+  expect(description.trim()).not.toBe('');
+  await expect(page.locator('article')).not.toContainText(description);
+
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([title]) => title),
+  );
+  for (const [title, id] of sections) {
+    const link = navigation.getByRole('link', { name: title, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`h2#${id}, section#${id} > h2`)).toHaveText(
+      title,
+    );
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
 });
 
 test('Hero changes layout and breadcrumb presentation at the design breakpoints', async ({

@@ -18,17 +18,28 @@ test('Button documents the supported examples with accessible names and rendered
     'Guidance',
     'Specifications',
   ]);
-  await expect(page.locator('[data-cods-docs-preview-state]')).toHaveCount(7);
+  await expect(page.locator('[data-cods-docs-preview-state]')).toHaveCount(9);
   await expect(
     page.locator(state('icon-only')).getByRole('button'),
   ).toHaveAccessibleName('Add application');
+  const leading = page
+    .locator(state('primary-medium-icon-start'))
+    .getByRole('button', { name: 'Upload' });
+  const trailing = page
+    .locator(state('primary-medium-icon-end'))
+    .getByRole('button', { name: 'Get started' });
+  await expect(leading.locator('svg:first-child')).toHaveCount(1);
+  await expect(trailing.locator('svg:last-child')).toHaveCount(1);
+  await expect(leading.locator('svg')).toHaveCount(1);
+  await expect(trailing.locator('svg')).toHaveCount(1);
   await expect(
-    page.locator(state('primary-medium-icon-both')).getByRole('button'),
-  ).toHaveAccessibleName('Upload');
-  await expect(page.locator(state('link')).getByRole('link')).toHaveAttribute(
-    'href',
-    /(?:^|\/)getting-started\/$/,
-  );
+    page.locator(state('disabled-primary')).getByRole('button'),
+  ).toBeDisabled();
+  await expect(
+    page
+      .locator(state('link'))
+      .getByRole('link', { name: 'Start application' }),
+  ).toHaveAttribute('href', '#guidance');
   for (const icon of await page.locator('[data-cods-docs-preview] svg').all()) {
     await expect(icon).toHaveAttribute('aria-hidden', 'true');
     await expect(icon).toHaveAttribute('focusable', 'false');
@@ -95,6 +106,35 @@ test('preview controls use the real hover and active palettes', async ({
   }
 });
 
+test('guidance tables keep first-column words readable at 320px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const [path, firstColumn, word] of [
+    ['/button/', 'Type', 'Secondary'],
+    ['/checkbox/', 'Variant', 'Default'],
+    ['/checkbox/', 'Component', 'Checkboxes'],
+  ] as const) {
+    await page.goto(path);
+    const table = page.getByRole('table').filter({
+      has: page.getByRole('columnheader', { name: firstColumn, exact: true }),
+    });
+    const cell = table.getByRole('cell', { name: word, exact: true });
+    expect(
+      await cell.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getClientRects().length;
+      }),
+    ).toBe(1);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+});
+
 test('preview variants fit at 320px and stay visible in forced colors', async ({
   page,
 }, testInfo) => {
@@ -148,6 +188,7 @@ test.describe('without enhancement', () => {
     ).toContainText('usa-button cods-button');
     await page.locator(state('link')).getByRole('link').focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/getting-started\/$/);
+    await expect(page).toHaveURL(/\/button\/#guidance$/);
+    await expect(page.locator('#guidance')).toHaveText('Guidance');
   });
 });

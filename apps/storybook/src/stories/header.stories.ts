@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/header.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/header.html?raw';
-import logoUrl from '@coloradodigitalservice/colorado-design-system/logos/cods-logo.svg?url';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/header.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/header.html?raw';
+import logoUrl from '@colorado-digital-service/colorado-design-system/logos/cods-logo.svg?url';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 import {
   destroyHeader,
   destroyLanguageSelector,
   initAllHeaders,
   initAllLanguageSelector,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 /** Render one fixture state; a document supports one Header at a time. */
 function renderState(state: string): string {

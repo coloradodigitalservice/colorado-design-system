@@ -18,13 +18,15 @@ interface Example {
 interface Props {
   displayName: string;
   spriteUrl?: string;
+  cardImageUrl?: string;
   examples: Example[];
   variants: { state: string; label: string }[];
   /** Site base path for fixtures with root-relative `/images/` URLs. */
   imageBase?: string;
 }
 
-const { displayName, examples, variants, imageBase, spriteUrl } = Astro.props;
+const { displayName, examples, variants, spriteUrl, cardImageUrl, imageBase } =
+  Astro.props;
 
 const items = variants.map(({ state, label }) => {
   const example = examples.find((candidate) => candidate.state === state);
@@ -32,18 +34,23 @@ const items = variants.map(({ state, label }) => {
   return {
     state,
     label,
-    markup: withImageBase(componentMarkup(example.code, spriteUrl), imageBase),
+    markup: withImageBase(
+      componentMarkup(example.code, spriteUrl, cardImageUrl),
+      imageBase,
+    ),
   };
 });
 const code = previewCode(items);
 ---
 
 <section
+  id="component-preview"
   class="cods-docs-preview"
   aria-labelledby="component-preview-heading"
   data-cods-docs-preview
   data-cods-docs-preview-image-base={imageBase}
   data-cods-docs-preview-sprite={spriteUrl}
+  data-cods-docs-preview-card-image={cardImageUrl}
 >
   <h2 id="component-preview-heading">Component preview</h2>
   {items.map(({ state, label, markup }) => (
@@ -57,7 +64,7 @@ const code = previewCode(items);
     </figure>
   ))}
 </section>
-<section aria-labelledby="component-code-heading">
+<section id="component-code" aria-labelledby="component-code-heading">
   <h2 id="component-code-heading">Component code</h2>
   <pre
     tabindex="0"

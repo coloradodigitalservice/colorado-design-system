@@ -4,7 +4,7 @@ description: Introduce a page with a prominent heading, optional image, and acti
 navLabel: Hero
 order: 21
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1964-5570
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Completion of manual accessibility checks and required reviews was confirmed on December 11, 2026.
 ---
 
 ## Guidance

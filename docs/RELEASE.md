@@ -18,21 +18,21 @@ Changesets accumulate: every pending changeset is consumed by one `pnpm release:
 
 Pushing a tag such as `v0.0.1` (or `v1.0.0`) triggers [`release.yml`](../.github/workflows/release.yml), which generates everything below from the tagged commit. Nothing is written by hand.
 
-| File                                                  | Purpose                                                                                                    |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `coloradodigitalservice-colorado-design-tokens-*.tgz` | npm package archive for the tokens package                                                                 |
-| `coloradodigitalservice-colorado-design-system-*.tgz` | npm package archive for the design system, depending on the exact tokens version                           |
-| `colorado-design-system-*.tar.gz`                     | Archive for non-npm consumers: `dist/`, token outputs, `LICENSE`, `CHANGELOG.md`, `VERSION`                |
-| `*.cdx.json` (one per package)                        | CycloneDX software bill of materials: production dependencies from the lockfile, including bundled USWDS   |
-| `CHANGELOG.md`                                        | Non-stable notice, known breaking changes, other changes, commits, accessibility status, USWDS attribution |
-| `release-manifest.json`                               | Version, tag, commit, toolchain, USWDS pin, package files, hashes, docs version, a11y status               |
-| `SHA256SUMS`                                          | `sha256sum` checksums for every other file, including the manifest                                         |
+| File                                                    | Purpose                                                                                                    |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `colorado-digital-service-colorado-design-tokens-*.tgz` | npm package archive for the tokens package                                                                 |
+| `colorado-digital-service-colorado-design-system-*.tgz` | npm package archive for the design system, depending on the exact tokens version                           |
+| `colorado-design-system-*.tar.gz`                       | Archive for non-npm consumers: `dist/`, token outputs, `LICENSE`, `CHANGELOG.md`, `VERSION`                |
+| `*.cdx.json` (one per package)                          | CycloneDX software bill of materials: production dependencies from the lockfile, including bundled USWDS   |
+| `CHANGELOG.md`                                          | Non-stable notice, known breaking changes, other changes, commits, accessibility status, USWDS attribution |
+| `release-manifest.json`                                 | Version, tag, commit, toolchain, USWDS pin, package files, hashes, docs version, a11y status               |
+| `SHA256SUMS`                                            | `sha256sum` checksums for every other file, including the manifest                                         |
 
 Release notes and assets are published as a GitHub **prerelease**. The workflow does not publish to npm; see [npm publication](#npm-publication).
 
 ## Cutting a release
 
-1. **Record intent.** Run `pnpm changeset`, choose `patch` for a task release or `minor` to close a phase, and describe the change. Start the summary with `BREAKING:` for a breaking change; those are listed under "Known breaking changes". The two `@coloradodigitalservice` packages are a Changesets `fixed` group, so they always share one version. Internal `@cods-internal/*` workspaces are ignored.
+1. **Record intent.** Run `pnpm changeset`, choose `patch` for a task release or `minor` to close a phase, and describe the change. Start the summary with `BREAKING:` for a breaking change; those are listed under "Known breaking changes". The two `@colorado-digital-service` packages are a Changesets `fixed` group, so they always share one version. Internal `@cods-internal/*` workspaces are ignored.
 2. **Version before merge.** On the same task PR branch, run `pnpm release:version`. It consumes the changesets, bumps both packages, and writes each package's `CHANGELOG.md`. Commit all resulting changes before final approval. No separate release PR is required.
 3. **Validate and merge.** Wait for [Foundation](CI.md#release-readiness-and-merge-protection) to pass, obtain approval, and squash-merge the PR. Its release-readiness gate rejects pending changesets and published-package changes without an advancing shared version and changelog entries. Non-package maintenance can merge without a version bump. If another PR advances the version first, update from `main` and regenerate your release preparation.
 4. **Tag after merge.** Wait for Foundation and Pages to succeed on the resulting `main` commit. An authorized maintainer creates `v<version>` on that exact commit and pushes it. Confirm tag-creation permission before attempting a release. Pushing the tag is the publication approval; this PR gate does not create tags or publish releases automatically.
@@ -74,14 +74,27 @@ No npm token, signing key, or other secret is used by the workflow. Introducing 
 
 ## npm publication
 
-The `@coloradodigitalservice` npm scope is set up. The project's Senior Developer publishes to npm by hand until the client team takes over, using the verified tarballs from the GitHub release (`npm publish <file>.tgz`) and their own credentials, so no npm secret is stored in CI. Both packages are `private` until the first publication; removing `private` from them, and from the matching rule in `scripts/check-workspace.mjs`, is a deliberate change made at that time. Ownership of publishing moves to the client team by a recorded handoff.
+The project's Senior Developer publishes to the public `@colorado-digital-service` scope by hand until the client team takes over. Use an npm account with permission to publish to that scope and complete npm's authentication prompts locally. If npm requires an authenticator OTP, provide it only to the local npm CLI; never put it in chat, source control, or CI. No npm credential is stored in CI. Ownership of publishing moves to the client team by a recorded handoff.
+
+Download the approved GitHub release assets into a separate directory and verify `SHA256SUMS`. Check both tarball manifests for the expected name and version and confirm neither is private. The design-system tarball must depend on the exact tokens version being published. Publish tokens first and verify that version is visible before publishing the design system. Use the `dev` dist-tag for development releases, not `latest`:
+
+```sh
+version=0.3.16 # Replace with the approved release version.
+npm whoami --registry=https://registry.npmjs.org
+npm publish "./colorado-digital-service-colorado-design-tokens-$version.tgz" --access public --tag dev --registry=https://registry.npmjs.org
+npm view "@colorado-digital-service/colorado-design-tokens@$version" version --registry=https://registry.npmjs.org
+npm publish "./colorado-digital-service-colorado-design-system-$version.tgz" --access public --tag dev --registry=https://registry.npmjs.org
+npm view "@colorado-digital-service/colorado-design-system@$version" version dependencies --registry=https://registry.npmjs.org
+```
+
+To try a development release, install `@colorado-digital-service/colorado-design-system@dev` or pin an exact version.
 
 ## Verify a release
 
 ```sh
 sha256sum --check SHA256SUMS     # shasum -a 256 -c SHA256SUMS on macOS
-tar -xOf coloradodigitalservice-colorado-design-system-0.0.1.tgz package/package.json
-npm install ./coloradodigitalservice-colorado-design-tokens-0.0.1.tgz ./coloradodigitalservice-colorado-design-system-0.0.1.tgz
+tar -xOf colorado-digital-service-colorado-design-system-0.0.1.tgz package/package.json
+npm install ./colorado-digital-service-colorado-design-tokens-0.0.1.tgz ./colorado-digital-service-colorado-design-system-0.0.1.tgz
 ```
 
 The tarballs depend on each other at the exact release version, so install both together.

@@ -1,4 +1,4 @@
-@use '@coloradodigitalservice/colorado-design-tokens' as tokens;
+@use '@colorado-digital-service/colorado-design-tokens' as tokens;
 
 // Short Sass fallback names keep runtime spacing calculations readable.
 $md: tokens.$space-md;
@@ -48,6 +48,10 @@ $caret-up-path: './icons/caret-up.svg';
     );
     text-align: start;
     overflow-wrap: anywhere;
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
 
     &:focus-visible {
       // The design's 4px is an outer spread: 2px white + 2px blue.
