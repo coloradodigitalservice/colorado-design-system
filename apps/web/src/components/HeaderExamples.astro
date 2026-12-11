@@ -1,6 +1,6 @@
 ---
-import examples from '@coloradodigitalservice/colorado-design-system/examples/header.json';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/header.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/header.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/header.json';
 import CodeExamples from './CodeExamples.astro';
 
 const previewUrl = `${import.meta.env.BASE_URL}header/preview/`;
@@ -8,11 +8,12 @@ const fullUrl = `${previewUrl}full/`;
 ---
 
 <section
+  id="component-preview"
   class="cods-docs-header-preview"
   data-cods-docs-preview="header"
-  aria-labelledby="header-preview-heading"
+  aria-labelledby="component-preview-heading"
 >
-  <h2 id="header-preview-heading">Component preview</h2>
+  <h2 id="component-preview-heading">Component preview</h2>
   <p>
     Each preview loads in its own frame because a page supports one Header. The
     first shows the Header with search, a language control, a dropdown
@@ -45,13 +46,15 @@ const fullUrl = `${previewUrl}full/`;
     loading="lazy"
   ></iframe>
 </section>
-<h2>Component code</h2>
-<CodeExamples
-  metadata={metadata}
-  examples={examples.examples.filter(({ state }) =>
-    ['default', 'full'].includes(state),
-  )}
-/>
+<section id="component-code" aria-labelledby="component-code-heading">
+  <h2 id="component-code-heading">Component code</h2>
+  <CodeExamples
+    metadata={metadata}
+    examples={examples.examples.filter(({ state }) =>
+      ['default', 'full'].includes(state),
+    )}
+  />
+</section>
 
 <style>
   .cods-docs-header-preview {

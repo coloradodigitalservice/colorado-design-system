@@ -22,6 +22,9 @@ test('the Logos page serves the unmodified packaged artwork and notice', async (
       .getByRole('navigation', { name: 'Documentation' })
       .getByRole('link', { name: 'Logos' }),
   ).toHaveAttribute('aria-current', 'page');
+  await expect(
+    page.getByText('When visible text inside the same link', { exact: false }),
+  ).toBeVisible();
   const image = page
     .getByRole('main')
     .getByRole('img', { name: 'Colorado Design System home' });
@@ -36,9 +39,14 @@ test('the Logos page serves the unmodified packaged artwork and notice', async (
 
   const url = await image.getAttribute('src');
   expect(url).toBeTruthy();
-  const response = await page.request.get(new URL(url!, page.url()).href);
-  expect(response.ok()).toBe(true);
-  expect(await response.body()).toEqual(
+  const readAsset = (url: string) =>
+    page.evaluate(async (url) => {
+      const response = await fetch(url);
+      if (!response.ok)
+        throw new Error(`Asset request failed: ${response.status}`);
+      return [...new Uint8Array(await response.arrayBuffer())];
+    }, url);
+  expect(Buffer.from(await readAsset(url!))).toEqual(
     readFileSync(`${source}/cods-logo.svg`),
   );
   await expect(
@@ -48,9 +56,9 @@ test('the Logos page serves the unmodified packaged artwork and notice', async (
     .getByRole('link', { name: 'trademark notice' })
     .getAttribute('href');
   expect(noticeUrl).toBeTruthy();
-  const notice = await page.request.get(new URL(noticeUrl!, page.url()).href);
-  expect(notice.ok()).toBe(true);
-  expect(await notice.body()).toEqual(readFileSync(`${source}/NOTICE.md`));
+  expect(Buffer.from(await readAsset(noticeUrl!))).toEqual(
+    readFileSync(`${source}/NOTICE.md`),
+  );
   await expectAccessible(page, testInfo, 'main');
 });
 

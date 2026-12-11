@@ -1,6 +1,6 @@
 ---
-import logoUrl from '@coloradodigitalservice/colorado-design-system/logos/cods-logo.svg?url';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import logoUrl from '@colorado-digital-service/colorado-design-system/logos/cods-logo.svg?url';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 
 interface Props {
   /** Current path without the deployment base, for example `/header/`. */
@@ -15,7 +15,7 @@ const baseUrl = import.meta.env.BASE_URL;
 const links = [
   { label: 'Overview', path: '/' },
   { label: 'Getting started', path: '/getting-started/' },
-  { label: 'Components', path: '/#components' },
+  { label: 'Components', path: '/components/' },
 ];
 ---
 
@@ -106,6 +106,6 @@ const links = [
 </header>
 
 <script>
-  import { initAllHeaders } from '@coloradodigitalservice/colorado-design-system';
+  import { initAllHeaders } from '@colorado-digital-service/colorado-design-system';
   initAllHeaders();
 </script>

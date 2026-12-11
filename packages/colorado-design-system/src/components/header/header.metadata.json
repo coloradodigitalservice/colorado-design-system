@@ -1,7 +1,7 @@
 {
   "name": "header",
   "displayName": "Header",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "interactive",
   "uswdsEquivalent": "header",
   "uswdsVersion": "3.14.0",

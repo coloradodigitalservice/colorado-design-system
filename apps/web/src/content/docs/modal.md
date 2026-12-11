@@ -59,7 +59,7 @@ import {
   openModal,
   closeModal,
   destroyModal,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 // Every modal root on the page:
 initAllModal();
