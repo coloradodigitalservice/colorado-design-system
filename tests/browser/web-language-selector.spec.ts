@@ -26,16 +26,45 @@ async function openWithKeyboard(page: Page) {
 test('language selector page follows the component page outline', async ({
   page,
 }, testInfo) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/language-selector/');
+  const main = page.getByRole('main');
+  const hero = main.locator(':scope > .cods-hero');
+  const description = 'Links to available language versions of a page.';
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+    'Language Selector',
+  );
+  await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(description);
+  await expect(main.getByText(description, { exact: true })).toHaveCount(1);
+
+  const navigation = main.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([label]) => label),
+  );
+  for (const [label, id] of sections) {
+    await expect(navigation.getByRole('link', { name: label })).toHaveAttribute(
+      'href',
+      `#${id}`,
+    );
+    await expect(main.locator(`#${id}`)).toBeVisible();
+  }
+  const guidance = navigation.getByRole('link', { name: 'Guidance' });
+  await guidance.click();
+  await expect(page).toHaveURL(/#guidance$/);
+  await expect(guidance).toHaveAttribute('aria-current', 'location');
+
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/language-selector/');
-  const main = page.locator('main');
-  expect(await main.locator('h2').allTextContents()).toEqual([
-    'Component preview',
-    'Component code',
-    'Component status',
-    'Guidance',
-    'Specifications',
-  ]);
+  await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(main.locator('h2')).toHaveText(sections.map(([label]) => label));
   const subheadings = await main.locator('h3').allTextContents();
   for (const heading of [
     'When to use',
@@ -54,7 +83,10 @@ test('language selector page follows the component page outline', async ({
   );
 
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Manual accessibility review is pending');
+  await expect(status).toContainText('Language Selector maturity is stable');
+  await expect(status).toContainText(
+    'Completion of manual accessibility review and authorization to stabilize were confirmed verbally',
+  );
   await expect(status).not.toContainText(/WCAG/);
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Language Selector' }),

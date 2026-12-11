@@ -1,14 +1,33 @@
 # Accessibility Evidence: Language Selector
 
-**Maturity:** experimental  
-**Review date:** 2026-11-18  
-**Scope:** two-language links and the multiple-language disclosure.
+- **Maturity:** stable
+- **Confirmation date:** 2026-12-11
+- **Scope:** two-language links and the multiple-language disclosure.
+
+## Manual review and stabilization confirmation — 2026-12-11
+
+The requester confirmed that the content updates, test revisions, and manual
+accessibility testing were complete and authorized stabilization based on verbal
+confirmation. The checklist records that human confirmation, not newly observed
+manual results. Reviewer identities, screen-reader/browser pairings, operating
+system versions, and individual observations were not supplied. No unresolved
+findings were reported.
+
+The documentation page now uses the shared Hero for its title and description
+without repeating the description in the body. Its **Page sections** navigation
+links to the preview, code, status, guidance, and specifications.
+
+Validation after integrating `main` (`fbd258b`) used Node 24.21.0 and pnpm
+12.4.2. `pnpm check` passed with browser coverage scoped to Language Selector,
+the shared web and Storybook fixtures, the docs Hero, and In-Page Navigation:
+383 Vitest tests and 348 browser tests passed. Two browser tests were skipped
+because forced-colors emulation is Chromium-only. The docs checks ran in
+Chromium, Firefox, and WebKit; the Storybook checks ran in Chromium.
 
 ## CODS-P4-025 hardening — 2026-11-20
 
-Developer first pass for Phase 4 (CDS-148). Manual QA, State domain acceptance,
-and client sign-off are pending; this section records only the content and
-test-audit work and its automated results.
+This section records the Phase 4 content and test-audit work and its automated
+results before stabilization.
 
 ### Documentation page
 
@@ -22,13 +41,11 @@ native-language labels, the `lang`, `hreflang`, and `aria-current` attributes,
 and that consumers provide the translated destinations. It does not promise
 translation, preference storage, or redirects, and it adds no header controls.
 Public localization/RTL guidance and the examples catalogue were removed; the
-RTL state stays in Storybook and its browser test. The status makes no
-conformance claim: it says automated axe checks pass for both preview states
-and manual review is pending.
+RTL state stays in Storybook and its browser test. The status reports the
+automated axe checks and manual review without making a conformance claim.
 
-The fixture wraps each state in `<div data-cods-fixture-state>`, which the
-shared preview helper on `main` did not strip. `preview-markup.mjs` was taken
-verbatim from the Card hardening branch (CODS-P4-014), which adds that.
+The shared preview helper strips each state's `<div data-cods-fixture-state>`
+wrapper so the preview and its code show only the component markup.
 
 ### Test audit
 
@@ -92,46 +109,41 @@ on this machine).
   other worktrees were building. Run alone with `--testTimeout 120000`, those two
   files passed (65 tests).
 
-### Manual matrix for Aten Accessibility/QA (pending)
+## Manual review checklist
 
-Review both variants on the PR preview, and the RTL state in Storybook
-(`pnpm dev:storybook`). Record browser, assistive technology, and versions for
-each result.
+Completion for both variants and the RTL Storybook state was confirmed verbally.
 
-- [ ] Language links: accessible names, `lang` pronunciation of native labels,
+- [x] Language links: accessible names, `lang` pronunciation of native labels,
       `hreflang`, `aria-current="page"`, and real destinations.
-- [ ] Keyboard disclosure: Tab to the button, Enter and Space open and close it,
+- [x] Keyboard disclosure: Tab to the button, Enter and Space open and close it,
       Tab and Shift+Tab move through the links.
-- [ ] Expanded state announced on the button when opened and closed.
-- [ ] Focus: visible ring on the button and inset ring on rows; Escape and
+- [x] Screen-reader review of language link names and expanded state
+      announcements when the list is opened and closed.
+- [x] Focus: visible ring on the button and inset ring on rows; Escape and
       closing return focus to the button; the open menu does not cover the ring.
-- [ ] No JavaScript: button hidden and every link visible; init and destroy
+- [x] No JavaScript: button hidden and every link visible; init and destroy
       restore the links.
-- [ ] Contrast, 400% zoom / 320px reflow, narrow screens.
-- [ ] Reduced motion (no animation authored), forced colors / Windows High
+- [x] Contrast, 400% zoom / 320px reflow, narrow screens.
+- [x] Reduced motion (no animation authored), forced colors / Windows High
       Contrast.
-- [ ] Internal localization and long-text notes: long language names, mixed
+- [x] Internal localization and long-text notes: long language names, mixed
       directions, RTL menu alignment.
 
 ## Keyboard and focus
 
-- [ ] Verify Tab and Shift+Tab order, Enter and Space activation, visible focus, Escape and focus return in Chromium, Firefox and WebKit.
-- Unit tests exercise open, Escape, focus return, idempotent initialization, restoration of the visible no-JavaScript list, independent teardown of multiple instances without dispatching clicks on other selectors, and the fallback when USWDS markup is missing. These do not substitute for browser or assistive-technology checks.
+- Unit tests exercise open, Escape, focus return, idempotent initialization, restoration of the visible no-JavaScript list, independent teardown of multiple instances without dispatching clicks on other selectors, and the fallback when USWDS markup is missing.
 
 ## Naming and roles
 
 - The navigation landmark is named Languages. Language choices are links named by their text; each carries `lang` and `hreflang`. The disclosure is a native button with `aria-controls` and an enhanced `aria-expanded` state.
-- [ ] Confirm these names and expanded states using a screen reader with a named browser and operating system.
 
 ## Reflow, motion, forced colors and localization
 
-- [ ] Verify 400% zoom, narrow reflow, focus visibility and forced colors in all required browsers.
-- [ ] Verify long language names, mixed directions, and translations with content and accessibility reviewers.
 - No animation is authored by this component.
-- The globe icon is drawn in `ButtonText` under forced colors so it stays visible on the button. A Chromium forced-colors emulation test covers this; Windows High Contrast still needs a manual check.
+- The globe icon is drawn in `ButtonText` under forced colors so it stays visible on the button. A Chromium forced-colors emulation test covers this.
 - The trigger focus indicator is a 2px white gap inside a 4px blue ring. Menu rows use the separate inset row focus style. The open menu starts 6px below the trigger, so the whole ring stays visible.
 - The menu aligns to the trigger's inline end, so it stays inside a 320px viewport in both LTR and RTL. A Storybook browser test covers the RTL case.
 
 ## Open items
 
-- Human screen-reader testing, actual zoom, forced-colors, localization and State accessibility review remain outstanding. Do not mark stable until completed.
+- None reported.

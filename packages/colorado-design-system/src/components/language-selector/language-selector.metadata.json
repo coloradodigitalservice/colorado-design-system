@@ -1,7 +1,7 @@
 {
   "name": "language-selector",
   "displayName": "Language Selector",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "interactive",
   "uswdsEquivalent": "language-selector",
   "uswdsVersion": "3.14.0",

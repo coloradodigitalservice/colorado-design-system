@@ -4,7 +4,7 @@ description: Links to available language versions of a page.
 navLabel: Language Selector
 order: 20
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=7188-127
-accessibilityStatus: Automated accessibility checks (axe) pass for both preview states. Manual accessibility review is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for both preview states. Completion of manual accessibility review and authorization to stabilize were confirmed verbally on 2026-12-11.
 ---
 
 ## Guidance
@@ -65,13 +65,13 @@ The controller adds `data-cods-language-selector-enhanced` to an initialized roo
 
 ### Initializing the controller
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The controller bundles the pinned USWDS language selector behavior, so don't load a separate USWDS script or auto-initializer on these roots.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The controller bundles the pinned USWDS language selector behavior, so don't load a separate USWDS script or auto-initializer on these roots.
 
 ```js
 import {
   initAllLanguageSelector,
   destroyLanguageSelector,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 initAllLanguageSelector(document);
 

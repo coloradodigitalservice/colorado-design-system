@@ -6,15 +6,15 @@ The design kit remains in development. The [accepted architecture memo](docs/mem
 
 ## Workspaces
 
-| Directory                         | Workspace                                        | Purpose                                                                  |
-| --------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------ |
-| `packages/colorado-design-tokens` | `@coloradodigitalservice/colorado-design-tokens` | DTCG source and generated consumer formats                               |
-| `packages/colorado-design-system` | `@coloradodigitalservice/colorado-design-system` | Canonical components, styles, controllers, fixtures, metadata, and icons |
-| `apps/web`                        | `@cods-internal/web`                             | Astro static reference website                                           |
-| `apps/storybook`                  | `@cods-internal/storybook`                       | HTML/Vite component workbench                                            |
-| `examples/static-html`            | `@cods-internal/example-static-html`             | Plain HTML consumer example                                              |
+| Directory                         | Workspace                                          | Purpose                                                                  |
+| --------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------ |
+| `packages/colorado-design-tokens` | `@colorado-digital-service/colorado-design-tokens` | DTCG source and generated consumer formats                               |
+| `packages/colorado-design-system` | `@colorado-digital-service/colorado-design-system` | Canonical components, styles, controllers, fixtures, metadata, and icons |
+| `apps/web`                        | `@cods-internal/web`                               | Astro static reference website                                           |
+| `apps/storybook`                  | `@cods-internal/storybook`                         | HTML/Vite component workbench                                            |
+| `examples/static-html`            | `@cods-internal/example-static-html`               | Plain HTML consumer example                                              |
 
-The core package depends on tokens. The apps and example depend on core; the apps also depend directly on tokens for token guidance. All internal dependencies use `workspace:*`. Libraries cannot depend on apps or examples. The two `@coloradodigitalservice` package names are published under an npm scope the project already controls; the project's Senior Developer publishes until the client team takes over. Every workspace is private until the first publication.
+The core package depends on tokens. The apps and example depend on core; the apps also depend directly on tokens for token guidance. All internal dependencies use `workspace:*`. Libraries cannot depend on apps or examples. The two `@colorado-digital-service` packages are prepared for publication under the existing public npm scope; the project's Senior Developer publishes until the client team takes over. Internal app and example workspaces remain private.
 
 ## Contributor setup
 
@@ -77,7 +77,7 @@ pinned version) to cover those files as well.
 
 ```bash
 pnpm build                                                    # Build all packages via Turbo (tokens → design-system)
-pnpm --filter @coloradodigitalservice/colorado-design-system build:watch  # Watch mode for colorado-design-system development
+pnpm --filter @colorado-digital-service/colorado-design-system build:watch  # Watch mode for colorado-design-system development
 pnpm tokens:build                                             # Build design tokens only
 pnpm tokens:check                                             # Validate tokens and compare with committed outputs
 ```
