@@ -22,7 +22,9 @@ These were resolved in-session (not pre-planned) while responding to review feed
 
 Open Sans and Source Code Pro are self-hosted as WOFF2 files in `packages/colorado-design-system/src/assets/fonts/`, copied into `dist/fonts/` by a Vite plugin (`vite.config.ts`), rather than loaded from a third-party CDN. This avoids a third-party network dependency and is consistent with typical `.gov` privacy/reliability practice.
 
-**CODS-P2-009 amendment (2026-11-13):** The project owner reports that the client cannot procure Museo Slab redistribution rights and requests consumer download instructions instead. The project owner approved retaining the existing system-font fallback with optional consumer-supplied Museo Slab. Its binary and generated `@font-face` rule are removed; the family name and h1 weight remain unchanged. Consumers obtain their own suitable web-use license and self-host the provider's font files outside CoDS. See the [licensing decision](../licensing-plan.md) and [consumer setup guide](../../apps/web/src/content/docs/typography.md). CoDS performs no automatic download.
+**CODS-P2-009 amendment (2026-11-13):** The project owner reports that the client cannot procure Museo Slab redistribution rights and requests consumer download instructions instead. The project owner approved retaining the existing system-font fallback with optional consumer-supplied Museo Slab. Its binary and generated `@font-face` rule are removed; the family name and h1 weight remain unchanged. Consumers obtain their own suitable web-use license and self-host the provider's font files outside CoDS. See the [licensing decision](../licensing-plan.md) and [consumer setup guide](../../apps/web/src/content/docs/typography.md). The CoDS package performs no automatic download.
+
+**Documentation site amendment (2026-12-09):** The project owner confirmed authorization for the site to load its hosted Museo Slab 500 normal and italic webfonts. This site-only integration does not change the consumer package's licensing or fallback behavior.
 
 ### 2. Font preparation
 
@@ -52,14 +54,14 @@ Museo Slab is used only at weight 500 in current mocks. Colorado's token set def
 ### Benefits
 
 1. Compiled CSS now names the correct fonts as primary (not USWDS defaults with Colorado fonts as afterthought fallbacks).
-2. Bundled Open Sans and Source Code Pro weights produce real `@font-face` rules (previously silently missing for Open Sans 500/600). Museo Slab deliberately produces no font request.
+2. Bundled Open Sans and Source Code Pro weights produce real `@font-face` rules (previously silently missing for Open Sans 500/600). The consumer package does not request Museo Slab.
 3. No third-party font CDN dependency; consistent with USWDS's own self-hosting model.
 4. Cap-height and other metrics are measured from source-of-truth files rather than guessed, consistent with the "no guesswork" precedent set for color tokens.
 
 ### Costs & risks
 
 1. **Licensing custody:** Open Sans and Source Code Pro copyright notices and SIL OFL 1.1 texts are stored beside their derived WOFF2 files. Museo Slab is excluded from the repository and release artifacts; consumers retain their own web-use acquisition record and comply with the applicable license. See the [CODS-P2-009 licensing plan](../licensing-plan.md).
-2. **Fallback metrics:** h1 uses its existing system-font stack without consumer-supplied Museo Slab. Consumers must check long headings, narrow widths, and zoom with both their chosen font and fallback. Additional Museo Slab weights would require separate consumer acquisition and a design decision.
+2. **Fallback metrics:** h1 uses bundled Roboto Slab Medium (500) before system fonts without consumer-supplied Museo Slab. Consumers must check long headings, narrow widths, and zoom with both their chosen font and fallback. Additional Museo Slab weights would require separate consumer acquisition and a design decision.
 3. **Figma verification gap:** Figma MCP access hit a seat-tier rate limit during this work, so exact typography values were taken from Colorado's existing token package rather than cross-checked live against Figma. Should be spot-checked once access allows.
 4. **USWDS upgrade risk:** the `$theme-font-weight-*` defaulting-to-`false` behavior is undocumented in the settings table's plain-language description (it's implied by the default value, not called out as a gotcha). A future USWDS upgrade could change this default; the upgrade-review checklist (`docs/governance/USWDS-UPGRADE-POLICY.md`) should include a font-weight regression check.
 

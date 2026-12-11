@@ -10,7 +10,7 @@ CoDS bundles Open Sans (body text and h2–h6) and Source Code Pro (code), toget
 
 ## Optional Museo Slab headings
 
-Museo Slab 500 is the brand font for h1. **CoDS does not include or download Museo Slab.** Without a consumer-supplied font, headings use the bundled Roboto Slab Medium (500). If it can't render a character or load, the browser uses the remaining fallback fonts. Heading family tokens retain the brand font name; they do not load a font file.
+Museo Slab 500 is the brand font for h1. This documentation site loads its own hosted Museo Slab fonts by [exljbris](https://www.exljbris.com/). **The CoDS package does not include or download Museo Slab.** Without a consumer-supplied font, headings use the bundled Roboto Slab Medium (500). If it can't render a character or load, the browser uses the remaining fallback fonts. Heading family tokens retain the brand font name; they do not load a font file.
 
 ### Obtain your own webfont
 
@@ -61,6 +61,6 @@ If you cannot obtain suitable web-use rights, leave Museo Slab unconfigured and 
 
 ## Type specimens
 
-These labeled specimens apply the generated mobile and desktop type tokens. They illustrate token values, not additional document headings. The page switches specimens at 64em as an example; check the actual styles and breakpoints in your consuming site. Museo Slab is not bundled, so the H1 specimen uses the fallback unless you supply the licensed font.
+These labeled specimens apply the generated mobile and desktop type tokens. They illustrate token values, not additional document headings. The page switches specimens at 64em as an example; check the actual styles and breakpoints in your consuming site. This site loads Museo Slab for the H1 specimen; consuming sites need to supply their own licensed font.
 
 For readable line lengths, try maximum paragraph widths of 570px for standard body, 785px for large body, and 500px for small body. Adjust to the content and available space. The paragraph specimens below demonstrate these suggested limits.

@@ -12,10 +12,10 @@ test('packaged checkbox glyphs preserve their colors on actual state backgrounds
 test('Astro loads packaged fonts and Phosphor accordion icons', async ({
   page,
 }) => {
-  await expectPackageAssets(page, '/accordion/');
+  await expectPackageAssets(page, '/accordion/', true);
 });
 
-test('h1 loads bundled Roboto Slab 500 and accepts a consumer-supplied heading font', async ({
+test('the documentation site loads both hosted Museo Slab faces', async ({
   page,
 }) => {
   const fontRequests: string[] = [];
@@ -23,6 +23,47 @@ test('h1 loads bundled Roboto Slab 500 and accepts a consumer-supplied heading f
     if (request.resourceType() === 'font') fontRequests.push(request.url());
   });
   await page.goto('/typography/');
+  await expect(
+    page.getByRole('main').getByRole('link', { name: 'exljbris', exact: true }),
+  ).toHaveAttribute('href', 'https://www.exljbris.com/');
+  const heading = page.getByRole('heading', { name: 'Typography', level: 1 });
+  await expect(heading).toHaveCSS('font-weight', '500');
+  await expect(heading).toHaveCSS('font-family', /Museo Slab.*Roboto Slab/);
+  const faces = await page.evaluate(async () => {
+    const normal = await document.fonts.load('normal 500 16px "Museo Slab"');
+    const italic = await document.fonts.load('italic 500 16px "Museo Slab"');
+    return [...normal, ...italic].map(({ style, weight, status }) => ({
+      style,
+      weight,
+      status,
+    }));
+  });
+  expect(faces).toEqual([
+    { style: 'normal', weight: '500', status: 'loaded' },
+    { style: 'italic', weight: '500', status: 'loaded' },
+  ]);
+  expect(fontRequests).toContain(
+    'https://designsystem.colorado.gov/assets/fonts/museo-slab-500.woff2',
+  );
+  expect(fontRequests).toContain(
+    'https://designsystem.colorado.gov/assets/fonts/museo-slab-500-italic.woff2',
+  );
+  await page.goto('/hero-preview/');
+  await expect(page.getByRole('link', { name: 'exljbris' })).toHaveAttribute(
+    'href',
+    'https://www.exljbris.com/',
+  );
+});
+
+test('the static consumer loads bundled Roboto Slab 500 and accepts a consumer-supplied heading font', async ({
+  page,
+}) => {
+  await routeStaticConsumer(page);
+  const fontRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'font') fontRequests.push(request.url());
+  });
+  await page.goto('/__cods_static__/');
   await page.evaluate(() => {
     const prose = document.createElement('div');
     prose.className = 'usa-prose';
@@ -49,12 +90,6 @@ test('h1 loads bundled Roboto Slab 500 and accepts a consumer-supplied heading f
     'Times New Roman',
     'serif',
   ]);
-  const heroHeading = page.getByRole('heading', {
-    name: 'Typography',
-    exact: true,
-  });
-  await expect(heroHeading).toHaveCSS('font-family', /Museo Slab.*Roboto Slab/);
-  await expect(heroHeading).toHaveCSS('font-weight', '500');
   expect(
     await page.evaluate(async () =>
       (await document.fonts.load('500 16px "Roboto Slab"', 'Heading')).some(
@@ -107,9 +142,7 @@ test('h1 loads bundled Roboto Slab 500 and accepts a consumer-supplied heading f
   await expect(heading).toHaveCSS('font-weight', '500');
 });
 
-test('static HTML consumer loads fonts and icons relative to its copied stylesheet', async ({
-  page,
-}) => {
+async function routeStaticConsumer(page: import('@playwright/test').Page) {
   const output = resolve('examples/static-html/dist');
   // Serve the actual static consumer under a nested mount in the existing
   // preview. This exercises its relative URLs without another server/port.
@@ -124,6 +157,12 @@ test('static HTML consumer loads fonts and icons relative to its copied styleshe
     if (!path.startsWith(output + sep)) return route.fulfill({ status: 403 });
     return route.fulfill({ path });
   });
+}
+
+test('static HTML consumer loads fonts and icons relative to its copied stylesheet', async ({
+  page,
+}) => {
+  await routeStaticConsumer(page);
   await expectPackageAssets(page, '/__cods_static__/');
   const cardPhoto = page.locator(
     'img[alt="Colorado mountains reflected in a lake"]',
