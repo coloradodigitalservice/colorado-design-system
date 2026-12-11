@@ -1,20 +1,23 @@
 ---
-import examples from '@coloradodigitalservice/colorado-design-system/examples/button.json';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/button.json';
-import CodeExamples from './CodeExamples.astro';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
-interface Props {
-  mode: 'default' | 'remaining';
-}
-const { mode } = Astro.props;
-const selected = examples.examples.filter((example) =>
-  mode === 'default'
-    ? example.state === 'default'
-    : example.state !== 'default',
-);
+import examples from '@colorado-digital-service/colorado-design-system/examples/button.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/button.json';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
+import ComponentPreview from './ComponentPreview.astro';
 ---
 
-{selected.map((example) => (
-  <div set:html={example.html.replaceAll('/icons/sprite.svg', spriteUrl)} />
-))}
-<CodeExamples metadata={metadata} examples={selected} />
+<ComponentPreview
+  displayName={metadata.displayName}
+  examples={examples.examples}
+  spriteUrl={spriteUrl}
+  variants={[
+    { state: 'default', label: 'Primary' },
+    { state: 'secondary', label: 'Secondary' },
+    { state: 'danger', label: 'Danger' },
+    { state: 'slim', label: 'Slim' },
+    { state: 'disabled-primary', label: 'Disabled' },
+    { state: 'icon-only', label: 'Icon only' },
+    { state: 'primary-medium-icon-start', label: 'With a leading icon' },
+    { state: 'primary-medium-icon-end', label: 'With a trailing icon' },
+    { state: 'link', label: 'Navigation link' },
+  ]}
+/>

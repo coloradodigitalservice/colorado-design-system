@@ -1,7 +1,7 @@
 {
   "name": "button",
   "displayName": "Button",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "button",
   "uswdsVersion": "3.14.0",
@@ -45,6 +45,7 @@
     "hover",
     "active",
     "focus-visible",
+    "disabled-primary",
     "disabled",
     "long-content",
     "rtl"
@@ -203,6 +204,11 @@
       "fixtureState": "focus-visible",
       "setup": "focus",
       "instructions": "Use keyboard navigation to verify visible focus on each button and navigation link."
+    },
+    {
+      "state": "disabled-primary",
+      "fixtureState": "disabled-primary",
+      "setup": "none"
     },
     {
       "state": "disabled",

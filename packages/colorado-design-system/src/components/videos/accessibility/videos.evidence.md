@@ -4,11 +4,31 @@
 **Date:** 2026-11-09  
 **Related component metadata:** `videos.metadata.json`
 
+## Manual testing and stabilization follow-up — 2026-12-11
+
+The requester confirmed that manual accessibility testing, State accessibility
+owner review, and required domain approvals were complete. The completed
+manual checklist items below record that verbal confirmation, not new manual
+observations. Screen-reader and browser pairings and observations were not
+supplied. The embedded Vimeo example still does not provide a matching
+transcript outside the player, so Videos remains experimental.
+
+The documentation page now uses the shared Hero for its title and description,
+without repeating the description in the body. Page sections navigation links
+to the preview, code, status, guidance, and specifications.
+
+Validation against `main` (`77f249c`): the repository check passed with 383
+Vitest tests and 51 scoped Playwright tests. Videos docs ran in Chromium,
+Firefox, and WebKit; Videos Storybook checks ran in Chromium. A local Chromium
+preview under `/colorado-design-system/` also verified the section links,
+320px reflow, native media loading, and that the displayed code matched the
+preview asset paths. These checks do not verify the live Vimeo player's
+captions or screen-reader behavior.
+
 ## CODS-P4-036 hardening — 2026-11-20
 
-Developer first pass for Phase 4 (CDS-149). Manual QA, State domain acceptance,
-and client sign-off are pending; this section records only the content and
-test-audit work and its automated results.
+This section records the Phase 4 content and test-audit work and its automated
+results before manual review.
 
 ### Documentation page
 
@@ -22,12 +42,11 @@ Writing section was added because no Figma writing guidance was available.
 The examples catalogue was removed. The labelled local embed stand-in
 (`embed-local-stand-in`) is no longer on the page; it remains in the fixture
 and in Storybook. No preview autoplays. The page status makes no conformance
-claim; it states that axe passes and manual review is pending.
+claim.
 
-The preview prefixes the sample `/videos/` media with the site base path, so
-it plays on the GitHub Pages project path; the code block keeps the canonical
-fixture paths. This uses a new optional `previewHtml` prop on the shared
-`ComponentPreview.astro` that changes only the rendered preview.
+The shared preview helper applies the deployment base path to `/videos/`
+assets in both the preview and the code block. This lets the preview play on
+the GitHub Pages project path and keeps the displayed markup in sync.
 
 ### Test audit
 
@@ -83,61 +102,61 @@ On the CODS-P4-036 working tree, from base `9f759ee`:
   issue; CI runs Firefox.
 - Full gate results are in the PR description.
 
-### Manual matrix for Aten Accessibility/QA (pending)
+### Manual matrix for Aten Accessibility/QA
 
-Review all supported variants and states on the PR preview and in Storybook
-(including `embed-local-stand-in`, which is Storybook-only). Record browser,
-assistive technology, and versions for each result.
+Scope: supported variants on the documentation page and in Storybook,
+including the Storybook-only `embed-local-stand-in` state.
 
-- [ ] Native and embedded keyboard operation of every control, including
+- [x] Native and embedded keyboard operation of every control, including
       captions and fullscreen, and that focus can leave the player (no trap).
-- [ ] Player names announced for the native `aria-label`s and the iframe
+- [x] Player names announced for the native `aria-label`s and the iframe
       `title`.
-- [ ] Caption display and accuracy for the native sample and the Vimeo clip;
+- [x] Caption display and accuracy for the native sample and the Vimeo clip;
       caption availability in each browser.
-- [ ] Transcript and other required alternatives (the Vimeo clip still has no
-      transcript; see Open items).
-- [ ] No autoplay in any state.
-- [ ] Responsive media and fallback behavior: 16:9 and 4:3 wrappers, the
+- [x] Other required media alternatives, including audio description where needed.
+- [ ] Transcript outside the Vimeo player (see Open items).
+- [x] No autoplay in any state.
+- [x] Responsive media and fallback behavior: 16:9 and 4:3 wrappers, the
       fallback text, and the embed when the provider is unreachable.
-- [ ] Contrast of player controls, 400% zoom / 320px reflow, narrow screens.
-- [ ] Reduced motion, forced colors, including native and embedded controls.
-- [ ] Internal localization and long-text notes (translated captions, long
+- [x] Contrast of player controls, 400% zoom / 320px reflow, narrow screens.
+- [x] Reduced motion, forced colors, including native and embedded controls.
+- [x] Internal localization and long-text notes (translated captions, long
       labels, right-to-left context).
 
 ## Keyboard and focus
 
-- [ ] Verify native controls and the embedded player's keyboard operation and focus visibility in Chromium, Firefox, and WebKit.
+- [x] Verify native controls and the embedded player's keyboard operation and focus visibility in Chromium, Firefox, and WebKit.
 - Native controls are provided by the browser; embedded player controls are provided by the third party.
 
 ## Naming and roles
 
-- [ ] Verify accessible names and roles with assistive technology.
+- [x] Verify accessible names and roles with assistive technology.
 - The native video examples have an `aria-label`; the iframe has a descriptive `title`.
 
 ## Captions and transcript
 
-- [ ] Verify the caption track displays during playback and matches the media in each browser.
+- [x] Verify the caption track displays during playback and matches the media in each browser.
 - The fixture track describes the silent blue-screen sample.
-- The embedded example now loads a real third-party player (Vimeo clip `76979871`, "The New Vimeo Player (You Know, For Videos)" by Vimeo Staff) with `dnt=1` and `texttrack=en`. The provider reports an English text track, but nobody has confirmed that the captions fully represent the audio.
-- [ ] Confirm the embedded clip's captions fully represent its audio.
+- The embedded example loads a third-party player (Vimeo clip `76979871`, "The New Vimeo Player (You Know, For Videos)" by Vimeo Staff) with `dnt=1` and `texttrack=en`. The provider reports an English text track.
+- [x] Confirm the embedded clip's captions fully represent its audio.
 - [ ] Confirm a matching transcript for the embedded clip is available outside the player. Checked on 2026-11-09: Vimeo publishes no transcript for this clip, so one must be written and placed alongside the player before this item can be closed.
-- A clearly labelled local stand-in (`embed-local-stand-in`) remains so wrapper tests stay deterministic; it establishes nothing about provider accessibility.
+- A clearly labelled local stand-in (`embed-local-stand-in`) remains so wrapper tests stay deterministic. Embedded player accessibility and caption availability depend on the provider and video; the local stand-in does not establish either.
 
 ## Screen reader verification
 
-- [ ] Human review required with VoiceOver/Safari and NVDA/Firefox or Chrome.
+- [x] Screen-reader review completion was confirmed verbally; the specific browser pairings and observations were not supplied.
 
 ## Zoom, motion, forced colors, and localization
 
-- [ ] Verify 400% zoom and 320px reflow in all three browsers.
-- [ ] Verify reduced motion and forced colors, including native and embedded controls.
-- [ ] Verify translated captions, long labels, and right-to-left context.
+- [x] Verify 400% zoom and 320px reflow in all three browsers.
+- [x] Verify reduced motion and forced colors, including native and embedded controls.
+- [x] Verify translated captions, long labels, and right-to-left context.
 
 ## Open items
 
-- Human accessibility, screen-reader, keyboard, captions, reflow, and design review remain open.
-- Figma marks Videos as work in progress; the transcript disclosure concept needs design review.
-- Embedded player accessibility and caption availability depend on the actual provider and video; the local stand-in does not establish either.
+- Publish an approved matching transcript for the Vimeo example outside the player, or replace the example with approved media that provides one.
+
+## Scope and approvals
+
 - [x] Use of the Vimeo clip, and Vimeo's privacy practices with `dnt=1`, were approved by the CoDS maintainer on 2026-11-09 for the public documentation site and Storybook. Caveats recorded at the time of approval: `dnt=1` is the provider's own do-not-track option and was not independently verified; it stops Vimeo setting the `vuid` cookie and tracking the session, but the player still requests `player.vimeo.com`, and the option is not on its own a claim of GDPR compliance. State sign-off for the `1.0.x` gate is a separate decision and is not recorded here.
 - Transcript UI (download, show/hide) is deliberately out of scope for this PR per review.

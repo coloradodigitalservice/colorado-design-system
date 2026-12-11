@@ -6,6 +6,41 @@
 import { test, expect, expectAccessible } from './fixtures.js';
 
 const preview = (name: string) => `[data-cods-docs-preview-state="${name}"]`;
+const sections = [
+  ['Component preview', 'component-preview'],
+  ['Component code', 'component-code'],
+  ['Component status', 'component-status'],
+  ['Guidance', 'guidance'],
+  ['Specifications', 'specifications'],
+] as const;
+
+test('videos page has one Hero description and working section navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/videos/');
+  const main = page.getByRole('main');
+  const hero = main.locator(':scope > .cods-hero');
+  const description = 'Present accessible native and embedded video.';
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Videos');
+  await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(description);
+  await expect(main.getByText(description, { exact: true })).toHaveCount(1);
+
+  const navigation = main.getByRole('navigation', { name: 'Page sections' });
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([title]) => title),
+  );
+  for (const [title, id] of sections) {
+    const link = navigation.getByRole('link', { name: title, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(main.locator(`h2#${id}, section#${id} > h2`)).toHaveText(
+      title,
+    );
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
+});
 
 test('videos page follows the component page outline', async ({
   page,
@@ -13,13 +48,7 @@ test('videos page follows the component page outline', async ({
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/videos/');
   const main = page.locator('main');
-  expect(await main.locator('h2').allTextContents()).toEqual([
-    'Component preview',
-    'Component code',
-    'Component status',
-    'Guidance',
-    'Specifications',
-  ]);
+  await expect(main.locator('h2')).toHaveText(sections.map(([title]) => title));
   const subheadings = await main.locator('h3').allTextContents();
   for (const heading of [
     'When to use',
@@ -71,8 +100,12 @@ test('videos page follows the component page outline', async ({
   }
 
   const status = page.locator('[data-cods-docs-status]');
-  await expect(status).toContainText('Manual accessibility review');
-  await expect(status).toContainText('is pending');
+  await expect(status).toContainText(
+    'Manual accessibility testing was reported complete.',
+  );
+  await expect(status).toContainText(
+    'The embedded example still needs a transcript outside the player.',
+  );
   await expect(status).toContainText('Videos is CoDS-authored');
   // The public page omits localization guidance and the examples catalogue.
   await expect(main).not.toContainText(/right-to-left|localization/i);

@@ -5,7 +5,7 @@ navLabel: Getting started
 order: 1
 ---
 
-This page explains how to install the Colorado Design System development release and use [Site Alert](../site-alert/) and [Accordion](../accordion/). Accordion is **stable** and Site Alert is **experimental**. The `0.x` development release is not supported.
+This page explains how to install the Colorado Design System development release and use [Site Alert](../site-alert/) and [Accordion](../accordion/). Both components are **stable**. The `0.x` development release is not supported.
 
 ## Use the design system
 
@@ -13,10 +13,16 @@ The documentation site consumes the design-system package and its generated toke
 
 ## Install the development release
 
-The packages are not yet published to npm. Download the two npm archives (`coloradodigitalservice-colorado-design-tokens-*.tgz` and `coloradodigitalservice-colorado-design-system-*.tgz`) from the GitHub prerelease, verify them against `SHA256SUMS`, and install both together because they depend on each other at an exact version:
+The repository's `0.x` development releases use the `dev` dist-tag. After a release is published, install both packages with that tag:
 
 ```sh
-npm install ./coloradodigitalservice-colorado-design-tokens-<version>.tgz ./coloradodigitalservice-colorado-design-system-<version>.tgz
+npm install @colorado-digital-service/colorado-design-tokens@dev @colorado-digital-service/colorado-design-system@dev
+```
+
+While a release is not yet available from npm, download the `colorado-digital-service-colorado-design-tokens-*.tgz` and `colorado-digital-service-colorado-design-system-*.tgz` archives from the GitHub prerelease, verify them against `SHA256SUMS`, and install both together because they depend on each other at an exact version.
+
+```sh
+npm install ./colorado-digital-service-colorado-design-tokens-<version>.tgz ./colorado-digital-service-colorado-design-system-<version>.tgz
 ```
 
 Consumers without a package manager can use the `colorado-design-system-*.tar.gz` archive from the same release, which contains the built `dist/` files and token outputs. See the repository's release documentation for the full contents and verification steps.
@@ -26,13 +32,13 @@ Consumers without a package manager can use the `colorado-design-system-*.tar.gz
 Load the token custom properties, then the design-system stylesheet, once per page. Components read `--cods-*` custom properties from the tokens, so both are required:
 
 ```js
-import '@coloradodigitalservice/colorado-design-tokens/tokens.css';
-import '@coloradodigitalservice/colorado-design-system/styles.css';
+import '@colorado-digital-service/colorado-design-tokens/tokens.css';
+import '@colorado-digital-service/colorado-design-system/styles.css';
 ```
 
 The stylesheet places USWDS in the lowest cascade layer and CoDS rules in the `cods.*` layers above it, so your own unlayered CSS overrides both.
 
-Open Sans and Source Code Pro are included with their font licenses. Museo Slab is not bundled or downloaded automatically; h1 uses its existing system-font fallback unless you supply a separately licensed webfont. See [Typography](../typography/) for acquisition, self-hosting, and verification instructions.
+Open Sans, Source Code Pro, and Roboto Slab Medium are included with their font licenses. The CoDS package does not bundle or automatically download Museo Slab; h1 uses Roboto Slab Medium unless you supply a separately licensed webfont. This documentation site loads its own hosted Museo Slab fonts. See [Typography](../typography/) for acquisition, self-hosting, and verification instructions.
 
 ## Choose a component
 

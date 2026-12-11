@@ -5,7 +5,11 @@
  * The fixture's demonstration wrapper (`<section>` plus its `<h2>` label) is
  * removed so the preview and the copied code are the component markup only.
  */
-import { componentMarkup, previewCode } from '../lib/preview-markup.mjs';
+import {
+  componentMarkup,
+  previewCode,
+  withAssetBase,
+} from '../lib/preview-markup.mjs';
 
 interface Example {
   state: string;
@@ -13,26 +17,39 @@ interface Example {
 }
 interface Props {
   displayName: string;
+  spriteUrl?: string;
+  cardImageUrl?: string;
   examples: Example[];
   variants: { state: string; label: string }[];
-  /** Adjusts rendered preview markup only (for example asset base paths). */
-  previewHtml?: (markup: string) => string;
+  assetBase?: string;
 }
 
-const { displayName, examples, variants, previewHtml } = Astro.props;
+const { displayName, examples, variants, spriteUrl, cardImageUrl, assetBase } =
+  Astro.props;
 
 const items = variants.map(({ state, label }) => {
   const example = examples.find((candidate) => candidate.state === state);
   if (!example) throw new Error(`Missing ${displayName} example: ${state}`);
-  return { state, label, markup: componentMarkup(example.code) };
+  return {
+    state,
+    label,
+    markup: withAssetBase(
+      componentMarkup(example.code, spriteUrl, cardImageUrl),
+      assetBase,
+    ),
+  };
 });
 const code = previewCode(items);
 ---
 
 <section
+  id="component-preview"
   class="cods-docs-preview"
   aria-labelledby="component-preview-heading"
   data-cods-docs-preview
+  data-cods-docs-preview-asset-base={assetBase}
+  data-cods-docs-preview-sprite={spriteUrl}
+  data-cods-docs-preview-card-image={cardImageUrl}
 >
   <h2 id="component-preview-heading">Component preview</h2>
   {items.map(({ state, label, markup }) => (
@@ -42,11 +59,11 @@ const code = previewCode(items);
       data-cods-docs-preview-label={label}
     >
       <figcaption>{label}</figcaption>
-      <Fragment set:html={previewHtml ? previewHtml(markup) : markup} />
+      <Fragment set:html={markup} />
     </figure>
   ))}
 </section>
-<section aria-labelledby="component-code-heading">
+<section id="component-code" aria-labelledby="component-code-heading">
   <h2 id="component-code-heading">Component code</h2>
   <pre
     tabindex="0"

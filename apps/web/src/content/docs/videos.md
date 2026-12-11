@@ -4,7 +4,7 @@ description: Present accessible native and embedded video.
 navLabel: Videos
 order: 23
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=3728-36680
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review, including keyboard, screen-reader, caption, and transcript checks, is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for the preview. Manual accessibility testing was reported complete. The embedded example still needs a transcript outside the player.
 ---
 
 ## Guidance
@@ -26,8 +26,6 @@ Don't use video when:
 - It is the only way to access essential information. If the same information is clearer as text, an image, or a short list, use that format instead.
 - Meaning depends on sound alone.
 - It would play automatically. Let people choose to start playback.
-
-The Figma design shows an expandable transcript. That treatment is still under review and is not part of this component; provide a readily available transcript alongside the player.
 
 ### Accessibility for videos
 
@@ -87,7 +85,7 @@ Videos has no custom properties.
 
 ### Package files
 
-The fixture, metadata, and examples are available from `@coloradodigitalservice/colorado-design-system` under `fixtures/videos.html`, `metadata/videos.json`, and `examples/videos.json`. The sample `/videos/` media files are for the documentation and Storybook examples only.
+The fixture, metadata, and examples are available from `@colorado-digital-service/colorado-design-system` under `fixtures/videos.html`, `metadata/videos.json`, and `examples/videos.json`. The sample `/videos/` assets are for the documentation and Storybook examples only; provide your own media and provider embed URLs when using the markup.
 
 ### Limitations
 
