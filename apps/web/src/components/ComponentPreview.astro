@@ -5,7 +5,11 @@
  * The fixture's demonstration wrapper (`<section>` plus its `<h2>` label) is
  * removed so the preview and the copied code are the component markup only.
  */
-import { componentMarkup, previewCode } from '../lib/preview-markup.mjs';
+import {
+  componentMarkup,
+  previewCode,
+  withImageBase,
+} from '../lib/preview-markup.mjs';
 
 interface Example {
   state: string;
@@ -17,9 +21,11 @@ interface Props {
   cardImageUrl?: string;
   examples: Example[];
   variants: { state: string; label: string }[];
+  /** Site base path for fixtures with root-relative `/images/` URLs. */
+  imageBase?: string;
 }
 
-const { displayName, examples, variants, spriteUrl, cardImageUrl } =
+const { displayName, examples, variants, spriteUrl, cardImageUrl, imageBase } =
   Astro.props;
 
 const items = variants.map(({ state, label }) => {
@@ -28,7 +34,10 @@ const items = variants.map(({ state, label }) => {
   return {
     state,
     label,
-    markup: componentMarkup(example.code, spriteUrl, cardImageUrl),
+    markup: withImageBase(
+      componentMarkup(example.code, spriteUrl, cardImageUrl),
+      imageBase,
+    ),
   };
 });
 const code = previewCode(items);
@@ -39,6 +48,7 @@ const code = previewCode(items);
   class="cods-docs-preview"
   aria-labelledby="component-preview-heading"
   data-cods-docs-preview
+  data-cods-docs-preview-image-base={imageBase}
   data-cods-docs-preview-sprite={spriteUrl}
   data-cods-docs-preview-card-image={cardImageUrl}
 >

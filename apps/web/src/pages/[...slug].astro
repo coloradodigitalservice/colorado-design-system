@@ -35,6 +35,7 @@ import footerMetadata from '@colorado-digital-service/colorado-design-system/met
 import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
 import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
 import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
+import heroMetadata from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -75,6 +76,7 @@ if (
     'combo-box',
     'divider',
     'footer',
+    'hero',
     'icon-list',
     'input',
     'in-page-alert',
@@ -191,6 +193,15 @@ if (entry.id === 'icon') {
         />
       </>
     )}
+    {entry.id === 'hero' && (
+      <>
+        <HeroExamples />
+        <ComponentStatus
+          metadata={heroMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
+      </>
+    )}
     {entry.id === 'footer' && (
       <>
         <FooterExamples />
@@ -299,9 +310,9 @@ if (entry.id === 'icon') {
         />
       </>
     )}
-    {(entry.id === 'videos' ||
-      entry.id === 'hero' ||
-      entry.id === 'header') && <ComponentSummary component={entry.id} />}
+    {(entry.id === 'videos' || entry.id === 'header') && (
+      <ComponentSummary component={entry.id} />
+    )}
     {entry.id === 'in-page-alert' && (
       <>
         <InPageAlertExamples />
@@ -360,7 +371,6 @@ if (entry.id === 'icon') {
     {entry.id === 'elevation' && <ElevationExamples />}
     {entry.id === 'radius' && <RadiusExamples />}
     {entry.id === 'toast' && <ToastExamples />}
-    {entry.id === 'hero' && <HeroExamples />}
     {entry.id === 'videos' && <VideosExamples />}
     {entry.id === 'icon' && (
       <section id="icon-examples" aria-labelledby="icon-examples-heading">

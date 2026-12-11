@@ -150,6 +150,13 @@ mobile groups into disclosures; Compact needs no JavaScript. The
 the [accessibility evidence](src/components/footer/accessibility/footer.evidence.md)
 records the review.
 
+## Hero (stable)
+
+Hero is a static page introduction and works without a controller. The
+[Hero page](../../apps/web/src/content/docs/hero.md) documents usage, and the
+[accessibility evidence](src/components/hero/accessibility/hero.evidence.md)
+records the review.
+
 ## Link (stable)
 
 Link uses native anchors and works without a controller. The
