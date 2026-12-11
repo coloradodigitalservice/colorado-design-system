@@ -1,5 +1,14 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.26
+
+### Patch Changes
+
+- 1d61657: BREAKING: Accordions now allow multiple panels to stay open by default. Add `data-cods-accordion-single` to retain single-open behavior. Pointer activation no longer shows an extra focus outline; keyboard focus keeps the existing CoDS ring.
+- 1d61657: Update the Button navigation example to read “Start application” and point to a same-page anchor.
+- 1d61657: Bundle Roboto Slab Medium (500) as the first fallback for Museo Slab headings. Museo Slab remains optional and consumer-supplied.
+- @colorado-digital-service/colorado-design-tokens@0.3.26
+
 ## 0.3.25
 
 ### Patch Changes

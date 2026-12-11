@@ -38,7 +38,7 @@ import '@colorado-digital-service/colorado-design-system/styles.css';
 
 The stylesheet places USWDS in the lowest cascade layer and CoDS rules in the `cods.*` layers above it, so your own unlayered CSS overrides both.
 
-Open Sans and Source Code Pro are included with their font licenses. The CoDS package does not bundle or automatically download Museo Slab; h1 uses its existing system-font fallback unless you supply a separately licensed webfont. This documentation site loads its own hosted Museo Slab fonts. See [Typography](../typography/) for acquisition, self-hosting, and verification instructions.
+Open Sans, Source Code Pro, and Roboto Slab Medium are included with their font licenses. The CoDS package does not bundle or automatically download Museo Slab; h1 uses Roboto Slab Medium unless you supply a separately licensed webfont. This documentation site loads its own hosted Museo Slab fonts. See [Typography](../typography/) for acquisition, self-hosting, and verification instructions.
 
 ## Choose a component
 

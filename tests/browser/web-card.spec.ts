@@ -9,7 +9,6 @@ const preview = (name: string) => `[data-cods-docs-preview-state="${name}"]`;
 const pages = [
   {
     path: '/card-default/',
-    figma: 'node-id=1624-459',
     subheadings: [
       'When to use',
       'Accessibility for default cards',
@@ -30,7 +29,6 @@ const pages = [
   },
   {
     path: '/card-icon/',
-    figma: 'node-id=2246-770',
     subheadings: [
       'When to use',
       'Accessibility for icon cards',
@@ -106,10 +104,7 @@ for (const card of pages)
     await expect(
       status.getByRole('link', { name: 'Accessibility evidence' }),
     ).toHaveAttribute('href', /\/card\/accessibility\/card\.evidence\.md$/);
-    const figmaLinks = main.locator('a[href*="figma.com"]');
-    expect(await figmaLinks.count()).toBeGreaterThan(0);
-    for (const link of await figmaLinks.all())
-      await expect(link).toHaveAttribute('href', new RegExp(card.figma));
+    await expect(main.locator('a[href*="figma.com"]')).toHaveCount(0);
 
     // The public page omits localization guidance and the examples catalogue.
     await expect(main).not.toContainText(/right-to-left|localization/i);

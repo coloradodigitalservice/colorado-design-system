@@ -1,5 +1,6 @@
 /* Documentation shell only. Component styles belong to the design-system package. */
 
+/* A font by Jos Buivenga (exljbris) -> www.exljbris.com */
 @font-face {
   font-family: 'Museo Slab';
   src: url('https://designsystem.colorado.gov/assets/fonts/museo-slab-500.woff2')
@@ -112,6 +113,11 @@ main h1 {
 
 .cods-docs-content {
   max-width: 100%;
+}
+
+.cods-hero__intro .cods-link {
+  color: inherit;
+  font-size: inherit;
 }
 
 .cods-docs-logo-example {
@@ -228,6 +234,10 @@ main h1 {
   border-block-end: 1px solid var(--cods-color-border-subtle);
   text-align: start;
   vertical-align: top;
+}
+
+.cods-docs-content :is(th, td):first-child {
+  overflow-wrap: break-word;
 }
 
 .cods-docs-content th {

@@ -49,6 +49,10 @@ $caret-up-path: './icons/caret-up.svg';
     text-align: start;
     overflow-wrap: anywhere;
 
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
     &:focus-visible {
       // The design's 4px is an outer spread: 2px white + 2px blue.
       // Keep an outline for forced-colors modes where shadows are suppressed.

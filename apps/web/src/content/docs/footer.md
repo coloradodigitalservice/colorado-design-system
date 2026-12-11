@@ -79,7 +79,7 @@ The component preview above and the expandable examples below both use the
 canonical fixture; the examples provide copyable markup for both densities.
 
 The documentation site's own footer uses a static, contact-focused Compact
-layout from the [website mockup](https://www.figma.com/design/JLCOTY9jAy5g6vms27Uth4/CDS-Website?node-id=12450-7265).
+layout from the website mockup.
 It includes Contact Us links, State policies, copyright, and the current
 development release. The Google Space link opens the State community space for
 people with access. Its container aligns with the header and main

@@ -24,11 +24,11 @@ test('the documentation site loads both hosted Museo Slab faces', async ({
   });
   await page.goto('/typography/');
   await expect(
-    page.getByRole('link', { name: 'exljbris', exact: true }),
+    page.getByRole('main').getByRole('link', { name: 'exljbris', exact: true }),
   ).toHaveAttribute('href', 'https://www.exljbris.com/');
   const heading = page.getByRole('heading', { name: 'Typography', level: 1 });
   await expect(heading).toHaveCSS('font-weight', '500');
-  await expect(heading).toHaveCSS('font-family', /Museo Slab/);
+  await expect(heading).toHaveCSS('font-family', /Museo Slab.*Roboto Slab/);
   const faces = await page.evaluate(async () => {
     const normal = await document.fonts.load('normal 500 16px "Museo Slab"');
     const italic = await document.fonts.load('italic 500 16px "Museo Slab"');
@@ -55,7 +55,7 @@ test('the documentation site loads both hosted Museo Slab faces', async ({
   );
 });
 
-test('the static consumer uses its fallback and accepts a consumer-supplied heading font', async ({
+test('the static consumer loads bundled Roboto Slab 500 and accepts a consumer-supplied heading font', async ({
   page,
 }) => {
   await routeStaticConsumer(page);
@@ -84,11 +84,27 @@ test('the static consumer uses its fallback and accepts a consumer-supplied head
     ),
   ).toEqual([
     'Museo Slab',
+    'Roboto Slab',
     'Trebuchet MS',
     'Georgia',
     'Times New Roman',
     'serif',
   ]);
+  expect(
+    await page.evaluate(async () =>
+      (await document.fonts.load('500 16px "Roboto Slab"', 'Heading')).some(
+        (face) =>
+          /Roboto Slab/.test(face.family) &&
+          face.weight === '500' &&
+          face.status === 'loaded',
+      ),
+    ),
+  ).toBe(true);
+  expect(
+    fontRequests.some((url) =>
+      new URL(url).pathname.includes('roboto-slab-latin-500-normal'),
+    ),
+  ).toBe(true);
   expect(fontRequests.some((url) => /museo/i.test(url))).toBe(false);
   expect(
     await page.evaluate(() =>

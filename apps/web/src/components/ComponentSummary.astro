@@ -37,7 +37,6 @@ interface Props {
     | 'hero'
     | 'videos'
     | 'tooltip';
-  figma?: string;
 }
 
 const metadata = {
@@ -59,7 +58,6 @@ const metadata = {
   videos,
   tooltip,
 }[Astro.props.component];
-const { figma } = Astro.props;
 const repository =
   'https://github.com/coloradodigitalservice/colorado-design-system/tree/main/packages/colorado-design-system/src/components';
 const source = `${repository}/${metadata.name}`;
@@ -89,7 +87,10 @@ const upstream = metadata.uswdsEquivalent
       <dd>
         {upstream ? (
           <>
-            <a href={upstream}>USWDS {metadata.uswdsEquivalent}</a>, themed
+            <a class="usa-link cods-link" href={upstream}>
+              USWDS {metadata.uswdsEquivalent}
+            </a>
+            , themed
           </>
         ) : (
           'CoDS-authored; no USWDS equivalent'
@@ -103,22 +104,18 @@ const upstream = metadata.uswdsEquivalent
     <div>
       <dt>Source</dt>
       <dd>
-        <a href={source}>Component source</a>
+        <a class="usa-link cods-link" href={source}>
+          Component source
+        </a>
       </dd>
     </div>
     <div>
       <dt>Accessibility evidence</dt>
       <dd>
-        <a href={evidence}>Evidence file</a>
+        <a class="usa-link cods-link" href={evidence}>
+          Evidence file
+        </a>
       </dd>
     </div>
-    {figma && (
-      <div>
-        <dt>Figma</dt>
-        <dd>
-          <a href={figma}>Design file</a>
-        </dd>
-      </div>
-    )}
   </dl>
 </section>

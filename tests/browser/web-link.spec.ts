@@ -19,6 +19,28 @@ const states = [
   'disabled',
 ];
 
+test('reference site styles content links without replacing navigation component styles', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(
+    page.getByRole('link', { name: 'Explore the getting started page.' }),
+  ).toHaveClass(/usa-link cods-link/);
+
+  await page.goto('/button/');
+  const guidance = page
+    .locator('.cods-docs-content')
+    .getByRole('link', { name: 'Link component', exact: true });
+  await expect(guidance).toHaveClass(/usa-link cods-link/);
+  await expect(guidance).toHaveCSS('text-decoration-line', 'underline');
+  await expect(
+    page.getByRole('link', { name: 'Component source' }),
+  ).toHaveClass(/usa-link cods-link/);
+  const navigation = page.getByRole('link', { name: 'Start application' });
+  await expect(navigation).toHaveClass(/cods-button/);
+  await expect(navigation).not.toHaveClass(/cods-link/);
+});
+
 test('link page follows the component page outline', async ({
   page,
 }, testInfo) => {

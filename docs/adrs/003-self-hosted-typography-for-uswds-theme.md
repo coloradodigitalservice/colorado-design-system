@@ -61,7 +61,7 @@ Museo Slab is used only at weight 500 in current mocks. Colorado's token set def
 ### Costs & risks
 
 1. **Licensing custody:** Open Sans and Source Code Pro copyright notices and SIL OFL 1.1 texts are stored beside their derived WOFF2 files. Museo Slab is excluded from the repository and release artifacts; consumers retain their own web-use acquisition record and comply with the applicable license. See the [CODS-P2-009 licensing plan](../licensing-plan.md).
-2. **Fallback metrics:** h1 uses its existing system-font stack without consumer-supplied Museo Slab. Consumers must check long headings, narrow widths, and zoom with both their chosen font and fallback. Additional Museo Slab weights would require separate consumer acquisition and a design decision.
+2. **Fallback metrics:** h1 uses bundled Roboto Slab Medium (500) before system fonts without consumer-supplied Museo Slab. Consumers must check long headings, narrow widths, and zoom with both their chosen font and fallback. Additional Museo Slab weights would require separate consumer acquisition and a design decision.
 3. **Figma verification gap:** Figma MCP access hit a seat-tier rate limit during this work, so exact typography values were taken from Colorado's existing token package rather than cross-checked live against Figma. Should be spot-checked once access allows.
 4. **USWDS upgrade risk:** the `$theme-font-weight-*` defaulting-to-`false` behavior is undocumented in the settings table's plain-language description (it's implied by the default value, not called out as a gotcha). A future USWDS upgrade could change this default; the upgrade-review checklist (`docs/governance/USWDS-UPGRADE-POLICY.md`) should include a font-weight regression check.
 
