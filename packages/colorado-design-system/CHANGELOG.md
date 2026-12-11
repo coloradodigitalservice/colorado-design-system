@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.28
+
+### Patch Changes
+
+- Promote Hero to stable after accessibility review. Update the Hero documentation with a page banner, in-page navigation, and curated examples, and record the completed review in the accessibility evidence.
+- @colorado-digital-service/colorado-design-tokens@0.3.28
+
 ## 0.3.27
 
 ### Patch Changes
