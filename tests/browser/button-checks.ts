@@ -22,14 +22,8 @@ export function buttonChecks(url: string, story = false) {
     ).toBeVisible();
     await expect(
       page.locator('[data-cods-button-fixture="link"] a'),
-    ).toHaveAttribute('href', /(?:^|\/)getting-started\/$/);
-    const href = await page
-      .locator('[data-cods-button-fixture="link"] a')
-      .getAttribute('href');
-    expect(
-      new URL(href!, 'https://example.test/colorado-design-system/button/')
-        .pathname,
-    ).toBe('/colorado-design-system/getting-started/');
+    ).toHaveAttribute('href', '#guidance');
+    await expect(page.locator('#guidance')).toBeVisible();
     for (const icon of await page.locator('.cods-button__icon').all()) {
       await expect(icon).toHaveAttribute('aria-hidden', 'true');
       await expect(icon).toHaveAttribute('focusable', 'false');

@@ -373,7 +373,11 @@ async function openCopiedExample(
   const heading = state === 'default' ? 'examples' : state;
   const script = await page
     .locator(`#${heading}`)
-    .locator('xpath=following-sibling::pre[1]/code')
+    .locator(
+      state === 'default'
+        ? 'xpath=./h2/following-sibling::pre[1]/code'
+        : 'xpath=following-sibling::pre[1]/code',
+    )
     .textContent();
   const markup = await page
     .locator(`[data-cods-example="${state}"] code`)
@@ -383,7 +387,7 @@ async function openCopiedExample(
 
   const importMap = JSON.stringify({
     imports: {
-      '@coloradodigitalservice/colorado-design-system':
+      '@colorado-digital-service/colorado-design-system':
         '/__cods-toast-snippet__/package.mjs',
     },
   });

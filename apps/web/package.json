@@ -15,11 +15,12 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@coloradodigitalservice/colorado-design-system": "workspace:*",
-    "@coloradodigitalservice/colorado-design-tokens": "workspace:*",
-    "astro": "7.4.0"
+    "@colorado-digital-service/colorado-design-system": "workspace:*",
+    "@colorado-digital-service/colorado-design-tokens": "workspace:*",
+    "astro": "7.4.14"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10"
+    "@astrojs/check": "0.9.12",
+    "@astrojs/markdown-satteri": "0.4.10"
   }
 }

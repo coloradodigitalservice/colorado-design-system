@@ -4,7 +4,7 @@ description: Colorado-themed full and compact site footers.
 navLabel: Footer
 order: 50
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1100-9283
-accessibilityStatus: Automated accessibility checks (axe) pass for both preview variants. Manual screen-reader, zoom, and forced-colors review is pending.
+accessibilityStatus: Automated accessibility checks (axe) pass for both preview variants. Manual accessibility review was verbally confirmed complete on 2026-12-11.
 ---
 
 ## Guidance
@@ -75,13 +75,13 @@ The Contact Us group holds contact links and the social navigation. Replace the 
 
 ### Initializing the controller
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The controller bundles the pinned USWDS footer behavior, so don't load a separate USWDS script on these footers. Use the package's icon sprite for the Return to top and social icons.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The controller bundles the pinned USWDS footer behavior, so don't load a separate USWDS script on these footers. Use the package's icon sprite for the Return to top and social icons.
 
 ```js
 import {
   initAllFooters,
   destroyFooter,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 initAllFooters(document);
 

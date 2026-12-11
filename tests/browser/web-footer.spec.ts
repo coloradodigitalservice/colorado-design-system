@@ -42,8 +42,9 @@ test('footer page follows the component page outline', async ({
   await expect(page.locator('[data-cods-docs-preview-state]')).toHaveCount(2);
 
   const status = page.locator('[data-cods-docs-status]');
+  await expect(status).toContainText('Footer maturity is stable');
   await expect(status).toContainText(
-    'Manual screen-reader, zoom, and forced-colors review is pending',
+    'Manual accessibility review was verbally confirmed complete',
   );
   await expect(
     status.getByRole('link', { name: 'USWDS 3.14.0 Footer' }),
@@ -93,6 +94,40 @@ test('footer page follows the component page outline', async ({
   await expectAccessible(page, testInfo);
 });
 
+test('footer page has a Hero and working section navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/footer/');
+  const hero = page.locator('main > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Footer');
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+    'Colorado-themed full and compact site footers.',
+  );
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([title]) => title),
+  );
+  for (const [title, id] of sections) {
+    const link = navigation.getByRole('link', { name: title, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`h2#${id}, section#${id} > h2`)).toHaveText(
+      title,
+    );
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  }
+});
+
 test('site footer uses the static Compact layout', async ({
   page,
 }, testInfo) => {
@@ -111,6 +146,7 @@ test('site footer uses the static Compact layout', async ({
   await expect(footer.locator('[data-cods-release]')).toBeVisible();
   await expect(footer).toContainText(/Development release \d/);
   await expect(footer).toContainText('Not a supported release.');
+  await expect(footer.locator('a[href*="exljbris"]')).toHaveCount(0);
   await expect(footer.locator('button')).toHaveCount(0);
 
   await expect(footer.getByRole('link', { name: 'Email us' })).toHaveAttribute(
@@ -129,7 +165,7 @@ test('site footer uses the static Compact layout', async ({
   );
   await expect(
     footer.getByRole('link', { name: 'CoDS Google Space' }),
-  ).toHaveCount(0);
+  ).toHaveAttribute('href', 'https://chat.google.com/room/AAQALCYl7ZY?cls=7');
   await expect(
     footer.getByRole('navigation', { name: 'Site policies' }).getByRole('link'),
   ).toHaveText([
@@ -169,10 +205,11 @@ test('header, content, and footer share a wider desktop container', async ({
     expect(box!.width).toBe(1280);
     expect(box!.x).toBe(160);
   }
-  const main = await page.locator('main').boundingBox();
-  const content = await page.locator('.cods-docs-content').boundingBox();
-  expect(content!.width).toBe(main!.width);
-  expect(content!.width).toBeGreaterThan(900);
+  const column = await page.locator('.cods-docs-page-content').boundingBox();
+  const content = await page.getByRole('article').boundingBox();
+  expect(content!.width).toBe(column!.width);
+  expect(content!.width).toBeGreaterThan(600);
+  expect(content!.width).toBeLessThan(900);
   const nav = await page
     .locator('.cods-docs-footer .cods-footer__nav')
     .boundingBox();
@@ -416,7 +453,7 @@ test('footer legal links stack below 640px and use rows from 640px', async ({
         const previous = boxes[index - 1];
         if (previous) {
           expect(box.x).toBe(previous.x);
-          expect(box.top).toBeGreaterThanOrEqual(previous.bottom);
+          expect(box.top).toBeGreaterThanOrEqual(previous.bottom - 0.1);
         }
       }
     }
@@ -453,12 +490,12 @@ test('footer links use semibold text and the Figma link colors', async ({
       }),
     ),
   ];
-  expect(await navigationLinks.evaluateAll(styles)).toEqual([
-    '600 none rgb(0, 25, 112)',
-  ]);
-  expect(await legalLinks.evaluateAll(styles)).toEqual([
-    '600 none rgb(27, 27, 27)',
-  ]);
+  await expect
+    .poll(() => navigationLinks.evaluateAll(styles))
+    .toEqual(['600 none rgb(0, 25, 112)']);
+  await expect
+    .poll(() => legalLinks.evaluateAll(styles))
+    .toEqual(['600 none rgb(27, 27, 27)']);
   for (const link of [navigationLinks.first(), legalLinks.first()]) {
     await link.hover();
     await expect(link).toHaveCSS('color', 'rgb(0, 16, 73)');

@@ -34,10 +34,11 @@ test('accordion page follows the component page outline', async ({
 
   const figures = page.locator('[data-cods-docs-preview-state]');
   await expect(figures).toHaveCount(3);
-  for (const state of ['default', 'borderless', 'white'])
-    await expect(
-      page.locator(`${preview(state)} [data-cods-accordion]`),
-    ).toHaveAttribute('data-cods-accordion-enhanced', '');
+  for (const state of ['default', 'borderless', 'white']) {
+    const root = page.locator(`${preview(state)} [data-cods-accordion]`);
+    await expect(root).toHaveAttribute('data-cods-accordion-enhanced', '');
+    await expect(root.getByRole('button')).toHaveCount(3);
+  }
   await expect(page.locator('[data-cods-docs-preview-code]')).toContainText(
     'cods-accordion--white',
   );
@@ -76,14 +77,14 @@ test('preview panels remain readable without CSS or JavaScript', async ({
   if (process.env.CODS_BUILT_FILES === '1') await routeBuiltFiles(page, 'web');
   await page.goto('http://127.0.0.1:4321/accordion/');
   const panels = page.locator('[data-cods-accordion-panel]:visible');
-  await expect(panels).toHaveCount(4);
+  await expect(panels).toHaveCount(9);
   await expect(page.locator('[data-cods-accordion-enhanced]')).toHaveCount(0);
   await page.evaluate(() =>
     document
       .querySelectorAll('style,link[rel="stylesheet"]')
       .forEach((element) => element.remove()),
   );
-  await expect(panels).toHaveCount(4);
+  await expect(panels).toHaveCount(9);
   await testInfo.attach('accordion-unenhanced', {
     body: await page.screenshot({ fullPage: true }),
     contentType: 'image/png',
@@ -119,7 +120,7 @@ test('delayed enhancement preserves focus when initial state hides content', asy
   }
 });
 
-test('keyboard, exclusive state, focus, and bubbling events', async ({
+test('keyboard, default multi-open state, focus, and bubbling events', async ({
   page,
   browserName,
 }, testInfo) => {
@@ -136,7 +137,7 @@ test('keyboard, exclusive state, focus, and bubbling events', async ({
   });
   await buttons.nth(1).focus();
   await page.keyboard.press('Enter');
-  await expect(buttons.nth(0)).toHaveAttribute('aria-expanded', 'false');
+  await expect(buttons.nth(0)).toHaveAttribute('aria-expanded', 'true');
   await expect(buttons.nth(1)).toHaveAttribute('aria-expanded', 'true');
   await expect(buttons.nth(1)).toBeFocused();
   await expect(root.getByRole('link')).toBeVisible();
@@ -158,11 +159,21 @@ test('keyboard, exclusive state, focus, and bubbling events', async ({
         (window as Window & { accordionEvents?: unknown[] }).accordionEvents,
     ),
   ).toEqual([
-    { panelId: 'accordion-default-1', expanded: false },
     { panelId: 'accordion-default-2', expanded: true },
     { panelId: 'accordion-default-2', expanded: false },
   ]);
   await expectAccessible(page, testInfo);
+});
+
+test('pointer activation does not show an extra focus outline', async ({
+  page,
+}) => {
+  await page.goto('/accordion/');
+  const trigger = page.locator(defaultRoot).getByRole('button').first();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger).toHaveCSS('outline-style', 'none');
+  await expect(trigger).toHaveCSS('box-shadow', 'none');
 });
 
 test('focused trigger shows the Colorado focus ring', async ({
@@ -244,17 +255,19 @@ for (const scenario of [
     const root = page.locator(defaultRoot);
     await expect(root).toHaveAttribute('data-cods-accordion-enhanced', '');
     await page.evaluate(
-      async ({ controllerUrl, defaultRoot }) => {
+      async ({ controllerUrl, defaultRoot, singleOpen }) => {
         const api = await import(controllerUrl);
         const original = document.querySelector<HTMLElement>(defaultRoot)!;
         // Reuse rendered canonical markup with a fresh root so the bundled
         // public API owns initialization without the docs script's listeners.
         const freshRoot = original.cloneNode(true) as HTMLElement;
+        if (singleOpen)
+          freshRoot.setAttribute('data-cods-accordion-single', '');
         original.replaceWith(freshRoot);
         api.initAccordion(freshRoot);
         api.setAccordionExpanded(freshRoot, 'accordion-default-2', true);
       },
-      { controllerUrl, defaultRoot },
+      { controllerUrl, defaultRoot, singleOpen: scenario.expanded },
     );
     const trigger = root.getByRole('button').nth(1);
     const link = root.getByRole('link');
