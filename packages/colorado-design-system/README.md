@@ -157,6 +157,15 @@ Hero is a static page introduction and works without a controller. The
 [accessibility evidence](src/components/hero/accessibility/hero.evidence.md)
 records the review.
 
+## In-Page Navigation (stable)
+
+In-Page Navigation uses native links to jump to sections without JavaScript.
+Its optional controller highlights the current section. The
+[In-Page Navigation page](../../apps/web/src/content/docs/in-page-navigation.md)
+documents usage, and the
+[accessibility evidence](src/components/in-page-navigation/accessibility/in-page-navigation.evidence.md)
+records the review.
+
 ## Link (stable)
 
 Link uses native anchors and works without a controller. The

@@ -33,6 +33,7 @@ import comboBoxMetadata from '@colorado-digital-service/colorado-design-system/m
 import dividerMetadata from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
 import footerMetadata from '@colorado-digital-service/colorado-design-system/metadata/footer.json';
 import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
+import inPageNavigationMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-navigation.json';
 import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
 import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
 import heroMetadata from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
@@ -80,6 +81,7 @@ if (
     'icon-list',
     'input',
     'in-page-alert',
+    'in-page-navigation',
     'link',
     'process-list',
     'radio',
@@ -236,7 +238,15 @@ if (entry.id === 'icon') {
       </>
     )}
     {entry.id === 'modal' && <ModalExamples />}
-    {entry.id === 'in-page-navigation' && <InPageNavigationExamples />}
+    {entry.id === 'in-page-navigation' && (
+      <>
+        <InPageNavigationExamples />
+        <ComponentStatus
+          metadata={inPageNavigationMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
+      </>
+    )}
     {entry.id === 'radio' && (
       <>
         <RadioExamples />

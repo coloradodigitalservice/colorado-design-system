@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.29
+
+### Patch Changes
+
+- Mark In-Page Navigation stable after manual review and approval. Add the shared Hero and section navigation to its documentation without repeating the introduction.
+- @colorado-digital-service/colorado-design-tokens@0.3.29
+
 ## 0.3.28
 
 ### Patch Changes
