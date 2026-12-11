@@ -38,6 +38,7 @@ import languageSelectorMetadata from '@colorado-digital-service/colorado-design-
 import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
 import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
 import heroMetadata from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
+import videosMetadata from '@colorado-digital-service/colorado-design-system/metadata/videos.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -91,6 +92,7 @@ if (
     'select',
     'site-alert',
     'tags',
+    'videos',
   ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
@@ -202,6 +204,15 @@ if (entry.id === 'icon') {
         <HeroExamples />
         <ComponentStatus
           metadata={heroMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
+      </>
+    )}
+    {entry.id === 'videos' && (
+      <>
+        <VideosExamples />
+        <ComponentStatus
+          metadata={videosMetadata}
           accessibility={entry.data.accessibilityStatus!}
         />
       </>
@@ -330,9 +341,7 @@ if (entry.id === 'icon') {
         />
       </>
     )}
-    {(entry.id === 'videos' || entry.id === 'header') && (
-      <ComponentSummary component={entry.id} />
-    )}
+    {entry.id === 'header' && <ComponentSummary component="header" />}
     {entry.id === 'in-page-alert' && (
       <>
         <InPageAlertExamples />
@@ -391,7 +400,6 @@ if (entry.id === 'icon') {
     {entry.id === 'elevation' && <ElevationExamples />}
     {entry.id === 'radius' && <RadiusExamples />}
     {entry.id === 'toast' && <ToastExamples />}
-    {entry.id === 'videos' && <VideosExamples />}
     {entry.id === 'icon' && (
       <section id="icon-examples" aria-labelledby="icon-examples-heading">
         <h2 id="icon-examples-heading">Icon examples</h2>

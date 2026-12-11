@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.31
+
+### Patch Changes
+
+- Update the Videos documentation with the shared Hero, in-page navigation, and curated previews with matching copyable markup. Record the manual accessibility review and keep Videos experimental until the embedded example has a transcript.
+- @colorado-digital-service/colorado-design-tokens@0.3.31
+
 ## 0.3.30
 
 ### Patch Changes

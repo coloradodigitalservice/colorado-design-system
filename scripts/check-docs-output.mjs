@@ -8,7 +8,7 @@ import { loadComponents, checkComponentAssets } from './component-fixtures.mjs';
 import {
   componentMarkup,
   previewCode,
-  withImageBase,
+  withAssetBase,
 } from '../apps/web/src/lib/preview-markup.mjs';
 import { docsPages } from '../apps/web/src/lib/docs-pages.mjs';
 
@@ -55,8 +55,8 @@ function checkPage(component, slug, page) {
     const preview = dom.window.document.querySelector(
       '[data-cods-docs-preview]',
     );
-    const imageBase = preview?.getAttribute(
-      'data-cods-docs-preview-image-base',
+    const assetBase = preview?.getAttribute(
+      'data-cods-docs-preview-asset-base',
     );
     const spriteUrl = preview?.getAttribute('data-cods-docs-preview-sprite');
     const cardImageUrl = preview?.getAttribute(
@@ -74,13 +74,13 @@ function checkPage(component, slug, page) {
         failures.push(`${slug}/${state}: unknown preview state`);
         continue;
       }
-      const markup = withImageBase(
+      const markup = withAssetBase(
         componentMarkup(
           example.code,
           spriteUrl ?? undefined,
           cardImageUrl ?? undefined,
         ),
-        imageBase ?? undefined,
+        assetBase ?? undefined,
       );
       const template = dom.window.document.createElement('template');
       template.innerHTML = markup;

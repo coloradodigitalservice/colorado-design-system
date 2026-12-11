@@ -2,7 +2,7 @@ import { loadComponents } from '../../scripts/component-fixtures.mjs';
 import {
   componentMarkup,
   previewCode,
-  withImageBase,
+  withAssetBase,
 } from '../../apps/web/src/lib/preview-markup.mjs';
 import { docsPages } from '../../apps/web/src/lib/docs-pages.mjs';
 import { test, expect } from './fixtures.js';
@@ -32,8 +32,8 @@ for (const component of loadComponents()) {
           );
         expect(figures.length).toBeGreaterThan(0);
         const preview = page.locator('[data-cods-docs-preview]');
-        const imageBase = await preview.getAttribute(
-          'data-cods-docs-preview-image-base',
+        const assetBase = await preview.getAttribute(
+          'data-cods-docs-preview-asset-base',
         );
         const spriteUrl = await preview.getAttribute(
           'data-cods-docs-preview-sprite',
@@ -51,13 +51,13 @@ for (const component of loadComponents()) {
           ).toBeDefined();
           return {
             label,
-            markup: withImageBase(
+            markup: withAssetBase(
               componentMarkup(
                 example!.code,
                 spriteUrl ?? undefined,
                 cardImageUrl ?? undefined,
               ),
-              imageBase ?? undefined,
+              assetBase ?? undefined,
             ),
           };
         });
