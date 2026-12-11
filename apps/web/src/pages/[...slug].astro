@@ -31,6 +31,7 @@ import breadcrumbsMetadata from '@colorado-digital-service/colorado-design-syste
 import checkboxMetadata from '@colorado-digital-service/colorado-design-system/metadata/checkbox.json';
 import comboBoxMetadata from '@colorado-digital-service/colorado-design-system/metadata/combo-box.json';
 import dividerMetadata from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
+import footerMetadata from '@colorado-digital-service/colorado-design-system/metadata/footer.json';
 import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
 import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
 import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
@@ -73,6 +74,7 @@ if (
     'card-icon',
     'combo-box',
     'divider',
+    'footer',
     'icon-list',
     'input',
     'in-page-alert',
@@ -191,11 +193,11 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'footer' && (
       <>
-        <p>
-          Footer maturity is <strong>experimental</strong> in the{' '}
-          <code>0.x</code> development series.
-        </p>
         <FooterExamples />
+        <ComponentStatus
+          metadata={footerMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
       </>
     )}
     {entry.id === 'header' && (
@@ -299,7 +301,6 @@ if (entry.id === 'icon') {
     )}
     {(entry.id === 'videos' ||
       entry.id === 'hero' ||
-      entry.id === 'footer' ||
       entry.id === 'header') && <ComponentSummary component={entry.id} />}
     {entry.id === 'in-page-alert' && (
       <>

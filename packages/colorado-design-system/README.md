@@ -142,6 +142,14 @@ Divider uses semantic HTML and works without a controller. The
 and the [accessibility evidence](src/components/divider/accessibility/divider.evidence.md)
 records the review.
 
+## Footer (stable)
+
+Footer provides Full and Compact layouts. Full progressively enhances its
+mobile groups into disclosures; Compact needs no JavaScript. The
+[Footer page](../../apps/web/src/content/docs/footer.md) documents usage, and
+the [accessibility evidence](src/components/footer/accessibility/footer.evidence.md)
+records the review.
+
 ## Link (stable)
 
 Link uses native anchors and works without a controller. The

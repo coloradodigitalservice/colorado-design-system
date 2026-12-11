@@ -6,7 +6,6 @@ import hero from '@colorado-digital-service/colorado-design-system/metadata/hero
 import select from '@colorado-digital-service/colorado-design-system/metadata/select.json';
 import divider from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
 import accordion from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
-import footer from '@colorado-digital-service/colorado-design-system/metadata/footer.json';
 import header from '@colorado-digital-service/colorado-design-system/metadata/header.json';
 import link from '@colorado-digital-service/colorado-design-system/metadata/link.json';
 
@@ -21,7 +20,6 @@ import tooltip from '@colorado-digital-service/colorado-design-system/metadata/t
 interface Props {
   component:
     | 'accordion'
-    | 'footer'
     | 'header'
     | 'breadcrumbs'
     | 'in-page-alert'
@@ -41,7 +39,6 @@ interface Props {
 
 const metadata = {
   accordion,
-  footer,
   header,
   breadcrumbs,
   'in-page-alert': inPageAlert,

@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.27
+
+### Patch Changes
+
+- Mark Footer stable after manual review and add its documentation Hero and in-page navigation.
+- @colorado-digital-service/colorado-design-tokens@0.3.27
+
 ## 0.3.26
 
 ### Patch Changes
