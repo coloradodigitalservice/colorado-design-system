@@ -280,7 +280,7 @@ function verifyCleanInstall(out, version, tokensFile, systemFile, archiveFile) {
       ],
       { cwd: fixture, stdio: ['ignore', 'ignore', 'inherit'] },
     );
-    const scope = join(fixture, 'node_modules/@coloradodigitalservice');
+    const scope = join(fixture, 'node_modules/@colorado-digital-service');
     for (const [name, files] of [
       [
         'colorado-design-tokens',

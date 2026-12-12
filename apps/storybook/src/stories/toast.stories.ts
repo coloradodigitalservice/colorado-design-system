@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
 import '../../../../packages/colorado-design-system/src/components/toast/toast.scss';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 import fixture from '../../../../packages/colorado-design-system/src/components/toast/toast.fixture.html?raw';
 import {
   initAll,

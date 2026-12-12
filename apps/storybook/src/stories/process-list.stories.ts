@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/process-list.html?raw';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/process-list.json';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/process-list.json';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/process-list.html?raw';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/process-list.json';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 
 const render = (html: string) =>
   html.replaceAll('/icons/sprite.svg', spriteUrl);

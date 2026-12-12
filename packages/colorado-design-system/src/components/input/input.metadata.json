@@ -1,7 +1,7 @@
 {
   "name": "input",
   "displayName": "Input",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "text-input",
   "uswdsVersion": "3.14.0",

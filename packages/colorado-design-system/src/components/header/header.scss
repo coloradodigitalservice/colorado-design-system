@@ -448,6 +448,11 @@
         color: var(--cods-color-text-action-primary);
         padding-inline: 0;
 
+        // USWDS retains its light drawer hover background until 64em.
+        &:hover {
+          background-color: transparent;
+        }
+
         &:focus-visible {
           outline-color: var(--cods-color-focus-gap);
         }

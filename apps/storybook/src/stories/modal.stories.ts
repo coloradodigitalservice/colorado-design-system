@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/modal.json';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/modal.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/modal.html?raw';
-import spriteUrl from '@coloradodigitalservice/colorado-design-system/icons/sprite.svg?url';
+import examples from '@colorado-digital-service/colorado-design-system/examples/modal.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/modal.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/modal.html?raw';
+import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 import {
   destroyModal,
   initModal,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const withSprite = (html: string): string =>
   html.replaceAll('/icons/sprite.svg', spriteUrl);

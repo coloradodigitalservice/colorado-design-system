@@ -98,7 +98,7 @@ The 28 components below are the approved 1.0 inventory (Card - Default and Card 
 **Approach:**
 
 1. Author markup, Sass, and TypeScript controller following CoDS component contract (CODS-P1-004).
-2. Use CoDS tokens (via `@coloradodigitalservice/colorado-design-tokens`) for all design decisions.
+2. Use CoDS tokens (via `@colorado-digital-service/colorado-design-tokens`) for all design decisions.
 3. Compose with USWDS utility classes where appropriate (spacing, typography, focus).
 4. Provide full accessibility evidence (Section 6 of component contract).
 

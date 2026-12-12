@@ -11,6 +11,11 @@ test('checkbox page follows the component page outline', async ({
 }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 800 });
   const main = page.locator('main');
+  await expect(
+    main
+      .locator('.cods-hero__intro')
+      .getByRole('link', { name: 'Radio Buttons' }),
+  ).toHaveAttribute('href', '../radio/');
   expect(await main.locator('h2').allTextContents()).toEqual([
     'Component preview',
     'Component code',
@@ -111,6 +116,21 @@ test('native label, keyboard, disabled, group, validation, and mixed semantics',
     'aria-invalid',
     'true',
   );
+  const errorInput = page.locator('#checkbox-error');
+  const message = page.locator('#checkbox-error-message');
+  await page.keyboard.press('Space');
+  await expect(errorInput).toBeChecked();
+  await expect(errorInput).toBeFocused();
+  await expect(errorInput).not.toHaveAttribute('aria-invalid');
+  await expect(errorInput).not.toHaveAttribute('aria-describedby');
+  await expect(message).toBeHidden();
+  await page.keyboard.press('Space');
+  await expect(errorInput).not.toBeChecked();
+  await expect(errorInput).toHaveAttribute('aria-invalid', 'true');
+  await expect(errorInput).toHaveAccessibleDescription(
+    'Error: Agree to the terms before continuing.',
+  );
+  await expect(message).toBeVisible();
   const mixed = page.locator('#checkbox-indeterminate');
   await expect(mixed).toHaveJSProperty('indeterminate', true);
   await mixed.focus();

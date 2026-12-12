@@ -30,7 +30,7 @@ import {
   // @ts-expect-error The release helpers are plain Node ESM without a TS build.
 } from '../scripts/release-lib.mjs';
 
-const packageChangelog = `# @coloradodigitalservice/colorado-design-system
+const packageChangelog = `# @colorado-digital-service/colorado-design-system
 
 ## 0.0.2
 
@@ -40,7 +40,7 @@ const packageChangelog = `# @coloradodigitalservice/colorado-design-system
   to \`--cods-card-space\`.
 - 5d6e7f8: Add the Tag component.
 - Updated dependencies [1a2b3c4]
-  - @coloradodigitalservice/colorado-design-tokens@0.0.2
+  - @colorado-digital-service/colorado-design-tokens@0.0.2
 
 ## 0.0.1
 
@@ -176,13 +176,13 @@ describe('SBOM validation', () => {
     bomFormat: 'CycloneDX',
     metadata: {
       component: {
-        purl: 'pkg:npm/%40coloradodigitalservice/colorado-design-system@0.0.1',
+        purl: 'pkg:npm/%40colorado-digital-service/colorado-design-system@0.0.1',
       },
     },
     components: [{ name: 'uswds' }],
   };
   const expected = {
-    name: '@coloradodigitalservice/colorado-design-system',
+    name: '@colorado-digital-service/colorado-design-system',
     version: '0.0.1',
     requires: ['uswds'],
   };
@@ -223,13 +223,13 @@ describe('installed browser bundle import', () => {
     const root = fixture();
     const installed = join(
       root,
-      'node_modules/@coloradodigitalservice/colorado-design-system',
+      'node_modules/@colorado-digital-service/colorado-design-system',
     );
     mkdirSync(installed, { recursive: true });
     writeFileSync(
       join(installed, 'package.json'),
       JSON.stringify({
-        name: '@coloradodigitalservice/colorado-design-system',
+        name: '@colorado-digital-service/colorado-design-system',
         type: 'module',
         exports: { '.': { import: './index.mjs' } },
       }),

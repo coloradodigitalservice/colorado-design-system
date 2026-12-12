@@ -1,10 +1,10 @@
 ---
 title: Modal
-description: An experimental, focus-trapped dialog for decisions that must be made before continuing.
+description: Use a modal when someone needs to make a decision before continuing.
 navLabel: Modal
 order: 24
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=3381-4959
-accessibilityStatus: Automated checks cover the modal; manual accessibility review is pending.
+accessibilityStatus: Manual accessibility and design reviews are complete. Automated checks cover keyboard focus and dismissal.
 ---
 
 ## Guidance
@@ -54,8 +54,7 @@ When a modal reports a problem, make the message solution-oriented:
 ### Accessibility for modals
 
 - Focus moves into the dialog, stays inside while it is open, and returns to the trigger when it closes. The page behind it cannot scroll while it is open.
-- The default dialog closes with Escape, the close button, the backdrop, or a marked close action. Forced-action dialogs require a marked action; Escape and backdrop clicks do not close them.
-
+- The default dialog closes with Escape, the close button, the backdrop, or a marked close action. Forced-action dialogs require a marked action. Pressing Escape or clicking the backdrop leaves focus on the current choice.
 - Each dialog needs a unique `id`, an `aria-labelledby` pointing at its heading, and an `aria-describedby` pointing at its description. The controller leaves the markup untouched if any are missing or duplicated rather than failing at runtime. If a dialog, heading, or description ID becomes duplicated after initialization, the existing trigger warns and does not open until the duplicate is removed.
 - Triggers are buttons, not links: they open a dialog rather than navigating.
 - Without JavaScript the dialog content stays inline on the page and the trigger does nothing, so the content must still make sense where you wrote it.
@@ -87,7 +86,7 @@ import {
   openModal,
   closeModal,
   destroyModal,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 // Every modal root on the page:
 initAllModal();

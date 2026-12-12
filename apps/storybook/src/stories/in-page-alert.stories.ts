@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/in-page-alert.json';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/in-page-alert.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/in-page-alert.html?raw';
+import examples from '@colorado-digital-service/colorado-design-system/examples/in-page-alert.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/in-page-alert.html?raw';
 
 function renderState(name: string): string {
   const example = examples.examples.find((example) => example.state === name);

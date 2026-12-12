@@ -1,8 +1,8 @@
-import catalogUrl from '@coloradodigitalservice/colorado-design-system/icons/catalog.json?url';
+import catalogUrl from '@colorado-digital-service/colorado-design-system/icons/catalog.json?url';
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/link.json';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/link.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/link.html?raw';
+import examples from '@colorado-digital-service/colorado-design-system/examples/link.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/link.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/link.html?raw';
 
 function renderState(state: string): string {
   const example = examples.examples.find((example) => example.state === state);

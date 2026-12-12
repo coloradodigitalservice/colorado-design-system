@@ -94,6 +94,10 @@ jobs:
   web:
     needs: scope
     if: needs.scope.outputs.web == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [web, web-firefox, web-webkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     container:
@@ -114,11 +118,13 @@ jobs:
       - run: pnpm lint
       - run: pnpm exec turbo run build --filter=@cods-internal/web... --filter=@cods-internal/example-static-html...
       - run: pnpm fixtures:check
-      - run: pnpm test:browser --project='web*'
+      - run: pnpm test:browser --project="$PLAYWRIGHT_PROJECT"
         env:
+          PLAYWRIGHT_PROJECT: ${{ matrix.project }}
           CODS_BROWSER_TARGET: web
           HOME: /root
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.project == 'web'
         with:
           name: web-preview-${{ github.sha }}
           path: apps/web/dist/
@@ -127,13 +133,14 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: web-browser-results-${{ github.sha }}
+          name: ${{ matrix.project }}-browser-results-${{ github.sha }}
           path: |
             test-results/
             playwright-report/
           retention-days: 7
 
       - name: Validate GitHub Pages deployment paths
+        if: matrix.project == 'web'
         run: pnpm exec turbo run build --filter=@cods-internal/web...
         env:
           PUBLIC_BASE_PATH: /colorado-design-system

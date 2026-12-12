@@ -114,7 +114,7 @@ The completed manual review covers all supported variants and states:
 - Expanded/collapsed state, trigger name, and heading level.
 - Header/panel relationship (`aria-controls`) and panel content.
 - Focus behavior when a panel containing focus closes.
-- Single-open default and `data-cods-accordion-multiple` behavior.
+- Panel expansion behavior (see the current default and single-open opt-in in the public guide).
 - Disabled trigger, no-JS and no-CSS readability, and lifecycle.
 - Contrast, 400% zoom / 320px reflow, and narrow screens.
 - Reduced motion and Windows High Contrast / forced colors.

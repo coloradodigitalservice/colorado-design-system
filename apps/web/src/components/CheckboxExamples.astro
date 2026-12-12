@@ -1,8 +1,8 @@
 ---
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/checkbox.json';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/checkbox.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/checkbox.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/checkbox.json';
 import ComponentPreview from './ComponentPreview.astro';
-import '@coloradodigitalservice/colorado-design-system/styles.css';
+import '@colorado-digital-service/colorado-design-system/styles.css';
 ---
 
 <ComponentPreview
@@ -31,4 +31,24 @@ import '@coloradodigitalservice/colorado-design-system/styles.css';
     .forEach((input) => {
       input.indeterminate = true;
     });
+
+  const errorInput =
+    document.querySelector<HTMLInputElement>('#checkbox-error');
+  const message = document.getElementById('checkbox-error-message');
+  if (!errorInput || !message) {
+    console.warn('Checkbox error demo: missing input or error message.');
+  } else {
+    const updateError = () => {
+      message.hidden = errorInput.checked;
+      if (errorInput.checked) {
+        errorInput.removeAttribute('aria-invalid');
+        errorInput.removeAttribute('aria-describedby');
+      } else {
+        errorInput.setAttribute('aria-invalid', 'true');
+        errorInput.setAttribute('aria-describedby', message.id);
+      }
+    };
+    errorInput.addEventListener('change', updateError);
+    updateError();
+  }
 </script>

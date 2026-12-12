@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/accordion.json';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/accordion.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/accordion.html?raw';
+import examples from '@colorado-digital-service/colorado-design-system/examples/accordion.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/accordion.html?raw';
 import {
   initAllAccordions,
   setAccordionExpanded,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const meta = {
   title: 'Components/Accordion',

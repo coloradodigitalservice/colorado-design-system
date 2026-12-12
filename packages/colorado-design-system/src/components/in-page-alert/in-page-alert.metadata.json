@@ -1,7 +1,7 @@
 {
   "name": "in-page-alert",
   "displayName": "In-Page Alert",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "alert",
   "uswdsVersion": "3.14.0",

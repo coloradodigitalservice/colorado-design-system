@@ -1,7 +1,7 @@
 {
   "name": "site-alert",
   "displayName": "Site Alert",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "site-alert",
   "owners": {

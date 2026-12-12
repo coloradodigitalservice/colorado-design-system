@@ -1,7 +1,7 @@
 {
   "name": "search",
   "displayName": "Search",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "search",
   "uswdsVersion": "3.14.0",

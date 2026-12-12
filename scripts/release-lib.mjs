@@ -55,7 +55,7 @@ export function verifyBrowserImport(cwd) {
         globalThis.window = dom.window;
         globalThis.document = dom.window.document;
         try {
-          await import('@coloradodigitalservice/colorado-design-system');
+          await import('@colorado-digital-service/colorado-design-system');
         } finally {
           dom.window.close();
         }

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/language-selector.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/language-selector.html?raw';
-import { initAllLanguageSelector } from '@coloradodigitalservice/colorado-design-system';
+import examples from '@colorado-digital-service/colorado-design-system/examples/language-selector.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/language-selector.html?raw';
+import { initAllLanguageSelector } from '@colorado-digital-service/colorado-design-system';
 
 const meta = {
   title: 'Components/Language Selector',
