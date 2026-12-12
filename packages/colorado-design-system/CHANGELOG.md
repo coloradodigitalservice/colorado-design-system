@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.33
+
+### Patch Changes
+
+- Stabilize Toast/Snackbar after accessibility and design review, and add the shared Hero and section navigation to its documentation.
+- @colorado-digital-service/colorado-design-tokens@0.3.33
+
 ## 0.3.32
 
 ### Patch Changes

@@ -194,6 +194,15 @@ Tags are static labels and work without a controller. The
 [accessibility evidence](src/components/tags/accessibility/tags.evidence.md)
 records the review.
 
+## Toast/Snackbar (stable)
+
+Toast/Snackbar adds supplemental notifications with JavaScript. Keep the same
+information and actions available in context even if the toast script does not
+run. The [Toast/Snackbar page](../../apps/web/src/content/docs/toast.md)
+documents usage, and the
+[accessibility evidence](src/components/toast/accessibility/toast.evidence.md)
+records the review.
+
 ## Icon (experimental)
 
 The package and static release ship the complete Regular sprite and an ID-only

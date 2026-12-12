@@ -40,6 +40,7 @@ import processListMetadata from '@colorado-digital-service/colorado-design-syste
 import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
 import heroMetadata from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
 import videosMetadata from '@colorado-digital-service/colorado-design-system/metadata/videos.json';
+import toastMetadata from '@colorado-digital-service/colorado-design-system/metadata/toast.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -94,6 +95,7 @@ if (
     'select',
     'site-alert',
     'tags',
+    'toast',
     'videos',
   ].includes(entry.id)
 ) {
@@ -352,6 +354,15 @@ if (entry.id === 'icon') {
         />
       </>
     )}
+    {entry.id === 'toast' && (
+      <>
+        <ToastExamples />
+        <ComponentStatus
+          metadata={toastMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
+      </>
+    )}
     <Content />
     {entry.id === 'typography' && <TypographySpecimens />}
     {entry.id === 'color' && <ColorExamples />}
@@ -400,7 +411,6 @@ if (entry.id === 'icon') {
     )}
     {entry.id === 'elevation' && <ElevationExamples />}
     {entry.id === 'radius' && <RadiusExamples />}
-    {entry.id === 'toast' && <ToastExamples />}
     {entry.id === 'icon' && (
       <section id="icon-examples" aria-labelledby="icon-examples-heading">
         <h2 id="icon-examples-heading">Icon examples</h2>
