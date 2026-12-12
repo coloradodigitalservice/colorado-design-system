@@ -53,6 +53,7 @@ import SearchExamples from '../components/SearchExamples.astro';
 import ProcessListExamples from '../components/ProcessListExamples.astro';
 import TooltipExamples from '../components/TooltipExamples.astro';
 import ModalExamples from '../components/ModalExamples.astro';
+import modalMetadata from '@colorado-digital-service/colorado-design-system/metadata/modal.json';
 import InPageNavigationExamples from '../components/InPageNavigationExamples.astro';
 import LogoExample from '../components/LogoExample.astro';
 import RadiusExamples from '../components/RadiusExamples.astro';
@@ -89,6 +90,7 @@ if (
     'in-page-navigation',
     'language-selector',
     'link',
+    'modal',
     'process-list',
     'radio',
     'search',
@@ -254,7 +256,15 @@ if (entry.id === 'icon') {
         <ComponentSummary component="tooltip" />
       </>
     )}
-    {entry.id === 'modal' && <ModalExamples />}
+    {entry.id === 'modal' && (
+      <>
+        <ModalExamples />
+        <ComponentStatus
+          metadata={modalMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
+      </>
+    )}
     {entry.id === 'in-page-navigation' && (
       <>
         <InPageNavigationExamples />

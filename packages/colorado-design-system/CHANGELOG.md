@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.34
+
+### Patch Changes
+
+- Mark Modal stable and keep keyboard focus on the current action when someone clicks the backdrop of a forced-action dialog.
+- @colorado-digital-service/colorado-design-tokens@0.3.34
+
 ## 0.3.33
 
 ### Patch Changes

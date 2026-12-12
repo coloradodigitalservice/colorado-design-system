@@ -173,6 +173,15 @@ Link uses native anchors and works without a controller. The
 [accessibility evidence](src/components/link/accessibility/link.evidence.md)
 records the review.
 
+## Modal (stable)
+
+Modal supports dismissible and forced-action dialogs. Without JavaScript,
+the content stays inline and the trigger is inert. The
+[Modal page](../../apps/web/src/content/docs/modal.md) documents usage and
+the controller lifecycle, and the
+[accessibility evidence](src/components/modal/accessibility/modal.evidence.md)
+records the review.
+
 ## Radio Buttons (stable)
 
 Radio Buttons use native inputs and work without a controller. The
