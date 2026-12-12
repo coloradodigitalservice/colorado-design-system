@@ -401,7 +401,7 @@ async function openCopiedExample(
 
   const importMap = JSON.stringify({
     imports: {
-      '@coloradodigitalservice/colorado-design-system':
+      '@colorado-digital-service/colorado-design-system':
         '/__cods-toast-snippet__/package.mjs',
     },
   });
@@ -537,23 +537,44 @@ test('the complete copied examples share an area and preserve unrelated notifica
   await expect(toasts.filter({ hasText: 'Response submitted.' })).toBeVisible();
 });
 
-test('page presents preview, status, guidance, and specifications', async ({
+test('toast page has one Hero description and working section navigation', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/toast/');
-  for (const name of [
-    'Component preview',
-    'Component code',
-    'Component status',
-    'Guidance',
-    'Specifications',
-  ]) {
-    await expect(
-      page.getByRole('heading', { name, exact: true }),
-    ).toBeVisible();
+  const main = page.getByRole('main');
+  const hero = main.locator(':scope > .cods-hero');
+  const description =
+    'Guidance for supplemental notifications and accessible alternatives.';
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+    'Toast/Snackbar',
+  );
+  await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(hero.locator('.cods-hero__intro')).toHaveText(description);
+  await expect(main.getByText(description, { exact: true })).toHaveCount(1);
+
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+  ] as const;
+  const titles = sections.map(([title]) => title);
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText(titles);
+  const navigation = main.getByRole('navigation', { name: 'Page sections' });
+  await expect(navigation.getByRole('link')).toHaveText(titles);
+  for (const [title, id] of sections) {
+    const link = navigation.getByRole('link', { name: title, exact: true });
+    await expect(link).toHaveAttribute('href', `#${id}`);
+    await expect(main.locator(`h2#${id}, section#${id} > h2`)).toHaveText(
+      title,
+    );
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
   }
   await expect(page.locator('[data-cods-docs-preview-state]')).toHaveCount(3);
-  await expect(
-    page.getByText(/Human accessibility and design review is pending/),
-  ).toBeVisible();
+  await expect(page.locator('[data-cods-docs-status]')).toContainText(
+    'Toast/Snackbar maturity is stable',
+  );
 });

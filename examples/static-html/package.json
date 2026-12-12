@@ -12,6 +12,6 @@
     "build": "node ../../scripts/build-static-example.mjs"
   },
   "dependencies": {
-    "@coloradodigitalservice/colorado-design-system": "workspace:*"
+    "@colorado-digital-service/colorado-design-system": "workspace:*"
   }
 }

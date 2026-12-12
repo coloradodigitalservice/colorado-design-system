@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/tooltip.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/tooltip.html?raw';
-import { initAllTooltip } from '@coloradodigitalservice/colorado-design-system';
+import examples from '@colorado-digital-service/colorado-design-system/examples/tooltip.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/tooltip.html?raw';
+import { initAllTooltip } from '@colorado-digital-service/colorado-design-system';
 const meta = {
   title: 'Components/Tooltip',
   render: () => fixture,

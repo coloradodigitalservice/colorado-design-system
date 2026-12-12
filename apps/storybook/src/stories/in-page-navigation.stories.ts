@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/in-page-navigation.html?raw';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/in-page-navigation.json';
-import { initAllInPageNavigation } from '@coloradodigitalservice/colorado-design-system';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/in-page-navigation.html?raw';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-navigation.json';
+import { initAllInPageNavigation } from '@colorado-digital-service/colorado-design-system';
 
 const meta = {
   title: 'Components/In-Page Navigation',

@@ -68,20 +68,99 @@ test('the full Header preview does not navigate or submit searches', async ({
   expect(page.url()).toBe(url);
 });
 
+for (const width of [768, 896, 1023, 1024]) {
+  test(`submenu hover contrast meets 4.5:1 at ${width}px`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/header/preview/full/');
+    for (const [menu, label] of [
+      ['Services', 'Taxes'],
+      ['Licenses and permits', 'Building permits'],
+      ['Agencies', 'Revenue'],
+    ] as const) {
+      await page.getByRole('button', { name: menu }).click();
+      const link = page.getByRole('link', { name: label, exact: true });
+      await link.hover();
+      const contrast = await link.evaluate((element) => {
+        const luminance = (color: string) => {
+          const [r, g, b] = color.match(/\d+/g)!.map((channel) => {
+            const value = Number(channel) / 255;
+            return value <= 0.04045
+              ? value / 12.92
+              : ((value + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        let surface: Element = element;
+        while (
+          getComputedStyle(surface).backgroundColor === 'rgba(0, 0, 0, 0)' &&
+          surface.parentElement
+        )
+          surface = surface.parentElement;
+        const foreground = luminance(getComputedStyle(element).color);
+        const background = luminance(getComputedStyle(surface).backgroundColor);
+        return (
+          (Math.max(foreground, background) + 0.05) /
+          (Math.min(foreground, background) + 0.05)
+        );
+      });
+      expect(contrast, `${menu}: ${label}`).toBeGreaterThanOrEqual(4.5);
+      await expect(link).toHaveCSS('text-decoration-line', 'underline');
+      await expectAccessible(page, testInfo, 'header');
+    }
+  });
+}
+
 test('the documentation follows the component page structure', async ({
   page,
 }) => {
   await page.goto('/header/');
-  const headings = await page.locator('main h2, main h3').allTextContents();
+  const main = page.getByRole('main');
+  const hero = main.locator(':scope > .cods-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Header');
+  const intro = hero.locator('.cods-hero__intro');
+  await expect(intro).not.toBeEmpty();
+  await expect(
+    main.getByText(await intro.innerText(), { exact: true }),
+  ).toHaveCount(1);
+
+  const sections = [
+    ['Component preview', 'component-preview'],
+    ['Component code', 'component-code'],
+    ['Component status', 'component-status'],
+    ['Guidance', 'guidance'],
+    ['Specifications', 'specifications'],
+    ['Known limitations', 'known-limitations'],
+  ] as const;
+  const navigation = main.getByRole('navigation', { name: 'Page sections' });
+  await expect(navigation.getByRole('link')).toHaveText(
+    sections.map(([label]) => label),
+  );
+  for (const [label, id] of sections) {
+    await expect(navigation.getByRole('link', { name: label })).toHaveAttribute(
+      'href',
+      `#${id}`,
+    );
+    await expect(
+      main.locator(`section#${id}`).getByRole('heading', { name: label }),
+    ).toBeVisible();
+  }
+  const codeLink = navigation.getByRole('link', { name: 'Component code' });
+  await codeLink.click();
+  await expect(page).toHaveURL(/#component-code$/);
+  await expect(codeLink).toHaveAttribute('aria-current', 'location');
+
+  const subheadings = await main.locator('h3').allTextContents();
   for (const heading of [
-    'Summary',
-    'Guidance',
     'When to use',
     'Writing for headers',
     'Accessibility for headers',
-    'Specifications',
     'Classes',
     'Use your own logo',
   ])
-    expect(headings).toContain(heading);
+    expect(subheadings).toContain(heading);
+  await expect(main.locator('[data-cods-docs-status]')).toContainText(
+    'Header maturity is stable',
+  );
 });

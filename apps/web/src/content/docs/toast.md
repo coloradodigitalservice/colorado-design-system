@@ -4,7 +4,7 @@ description: Guidance for supplemental notifications and accessible alternatives
 navLabel: Toast/Snackbar
 order: 25
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=4179-18149
-accessibilityStatus: Automated checks do not establish accessibility acceptance. Human accessibility and design review is pending.
+accessibilityStatus: Manual accessibility and design reviews are complete. Keep the same information and actions available in context.
 ---
 
 ## Guidance
@@ -23,7 +23,7 @@ An optional duration is intended only for messages whose information remains ava
 
 Use polite announcements for ordinary updates and reserve assertive announcements for urgent interruptions. The live regions must be present before messages are added. Screen-reader behavior varies, so test announcements with people using assistive technology; automated checks cannot confirm that users hear or understand them. Avoid sending several messages in rapid succession. A stack of persistent notifications can cover content or make keyboard navigation harder; dismiss or consolidate obsolete messages and ensure important information remains available in context.
 
-Check keyboard access, focus after dismissal, 400% zoom, reflow, forced colors, reduced motion, and that notifications do not obscure controls. The component is experimental and requires human accessibility and design review.
+Check keyboard access, focus after dismissal, 400% zoom, reflow, forced colors, reduced motion, and that notifications do not obscure controls.
 
 ### Writing for Toast/Snackbar
 
@@ -62,7 +62,7 @@ Initialize the notification area before showing a message. The example uses a ti
 import {
   initToast,
   showToast,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const saveButton = document.querySelector(
   '[data-cods-toast-message="Changes saved."]',
@@ -94,7 +94,7 @@ An optional `iconHref` points to a symbol in the design system's icon sprite. Th
 import {
   initToast,
   showToast,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const submitButton = document.querySelector(
   '[data-cods-toast-message="Response submitted."]',
@@ -126,7 +126,7 @@ import {
   initToast,
   showToast,
   dismissToast,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const updateButton = document.querySelector(
   '[data-cods-toast-message="Contact information has been updated."]',
@@ -170,6 +170,6 @@ Call `initToast(root)` after the notification area is in the document and before
 
 Announcements are queued in order, with a short delay between updates. A dismissed item is skipped if it has not yet been announced. This does not guarantee delivery by assistive technology. Showing a toast does not move focus. When a focused toast is dismissed, focus moves to another toast control, the supplied return target, or the notification area.
 
-Without JavaScript, the notification area does not generate messages. Keep the same information and any action available in context; the example buttons require JavaScript to demonstrate the supplemental notification. The no-JavaScript exception still needs accessibility review.
+Without JavaScript, the notification area does not generate messages. The example buttons require JavaScript to demonstrate the supplemental notification. In your application, make the same information and actions available in context even when the notification script does not run.
 
 The component is CoDS-authored and does not use USWDS classes. `cods-toast` marks the area; `cods-toast__announcer` hides the live regions visually, and `cods-toast__list` holds generated items. The controller creates the item, message, optional icon and action, and dismiss controls. Do not create those items by hand.
