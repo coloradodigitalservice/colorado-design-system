@@ -99,5 +99,8 @@ export const FocusVisible: Story = {
   },
 };
 export const Disabled: Story = { render: () => renderState('disabled') };
+export const DisabledPrimary: Story = {
+  render: () => renderState('disabled-primary'),
+};
 export const LongContent: Story = { render: () => renderState('long-content') };
 export const RightToLeft: Story = { render: () => renderState('rtl') };

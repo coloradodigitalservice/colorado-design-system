@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-description: Allows users to select one or more options from a list. Compare with Radio Buttons, which allow users to select exactly one choice from a group.
+description: Allows users to select one or more options from a list.
 navLabel: Checkbox
 order: 11
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=72-78

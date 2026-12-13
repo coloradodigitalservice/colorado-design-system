@@ -79,7 +79,7 @@ test('unenhanced Storybook story uses the complete package fixture', async ({
       .evaluateAll((panels) => panels.map((panel) => panel.id)),
   ).toEqual(expectedIds);
   await expect(root.locator('[data-cods-accordion-panel]:visible')).toHaveCount(
-    10,
+    expectedIds.length,
   );
   await expect(root.locator('[data-cods-accordion-enhanced]')).toHaveCount(0);
 });
@@ -201,7 +201,7 @@ test('borderless panel reveals the page background', async ({ page }) => {
   await root.evaluate((element) => {
     element.style.backgroundColor = 'rgb(210, 210, 210)';
   });
-  const panel = root.locator('[data-cods-accordion-panel]');
+  const panel = root.locator('#accordion-borderless-1');
   await expect(panel).toBeVisible();
   await expect(panel).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(panel).toHaveCSS('border-left-width', '0px');

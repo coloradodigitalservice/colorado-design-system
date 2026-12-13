@@ -6,7 +6,7 @@ This package owns semantic HTML fixtures, layered CSS, optional TypeScript contr
 
 CoDS is MIT licensed, copyright 2026 State of Colorado. Third-party assets retain their own terms; the package includes an index at `dist/licenses/THIRD-PARTY-LICENSES.md`, font notices in `dist/fonts/`, the Phosphor notice in `dist/icons/LICENSE`, and the State logo trademark notice in `dist/logos/NOTICE.md`.
 
-Open Sans and Source Code Pro are bundled under SIL OFL 1.1. **Museo Slab is not bundled or downloaded automatically.** The existing h1 family stack retains Museo Slab, then Trebuchet MS, Georgia, Times New Roman, and serif. Consumers can obtain their own Museo Slab 500 normal web-use license from a provider linked by the [foundry](https://www.exljbris.com/museoslab.html), host the supplied webfont in their own site, and declare `@font-face` with family `Museo Slab`, style `normal`, and weight `500`. Do not add the font to CoDS packages or release archives. See the [Typography guide](../../apps/web/src/content/docs/typography.md) for the full setup and license precautions.
+Open Sans and Source Code Pro are bundled under SIL OFL 1.1, and Roboto Slab Medium (500) is bundled under Apache 2.0. **Museo Slab is not bundled or downloaded automatically.** The h1 family stack prefers Museo Slab, then Roboto Slab, then system fonts. Consumers can obtain their own Museo Slab 500 normal web-use license from a provider linked by the [foundry](https://www.exljbris.com/museoslab.html), host the supplied webfont in their own site, and declare `@font-face` with family `Museo Slab`, style `normal`, and weight `500`. Do not add the font to CoDS packages or release archives. See the [Typography guide](../../apps/web/src/content/docs/typography.md) for the full setup and license precautions.
 
 ## Build & Development
 
@@ -135,6 +135,16 @@ Checkbox uses native inputs and works without a controller. Set the native
 and the [accessibility evidence](src/components/checkbox/accessibility/checkbox.evidence.md)
 records the review.
 
+## Tooltip (stable)
+
+Tooltip adds a short, supplemental description on hover or focus. Keep
+essential information visible rather than relying on the native `title`
+fallback without JavaScript. The
+[Tooltip page](../../apps/web/src/content/docs/tooltip.md) documents usage and
+the controller lifecycle, and the
+[accessibility evidence](src/components/tooltip/accessibility/tooltip.evidence.md)
+records the review.
+
 ## Divider (stable)
 
 Divider uses semantic HTML and works without a controller. The
@@ -142,11 +152,44 @@ Divider uses semantic HTML and works without a controller. The
 and the [accessibility evidence](src/components/divider/accessibility/divider.evidence.md)
 records the review.
 
+## Footer (stable)
+
+Footer provides Full and Compact layouts. Full progressively enhances its
+mobile groups into disclosures; Compact needs no JavaScript. The
+[Footer page](../../apps/web/src/content/docs/footer.md) documents usage, and
+the [accessibility evidence](src/components/footer/accessibility/footer.evidence.md)
+records the review.
+
+## Hero (stable)
+
+Hero is a static page introduction and works without a controller. The
+[Hero page](../../apps/web/src/content/docs/hero.md) documents usage, and the
+[accessibility evidence](src/components/hero/accessibility/hero.evidence.md)
+records the review.
+
+## In-Page Navigation (stable)
+
+In-Page Navigation uses native links to jump to sections without JavaScript.
+Its optional controller highlights the current section. The
+[In-Page Navigation page](../../apps/web/src/content/docs/in-page-navigation.md)
+documents usage, and the
+[accessibility evidence](src/components/in-page-navigation/accessibility/in-page-navigation.evidence.md)
+records the review.
+
 ## Link (stable)
 
 Link uses native anchors and works without a controller. The
 [Link page](../../apps/web/src/content/docs/link.md) documents usage, and the
 [accessibility evidence](src/components/link/accessibility/link.evidence.md)
+records the review.
+
+## Modal (stable)
+
+Modal supports dismissible and forced-action dialogs. Without JavaScript,
+the content stays inline and the trigger is inert. The
+[Modal page](../../apps/web/src/content/docs/modal.md) documents usage and
+the controller lifecycle, and the
+[accessibility evidence](src/components/modal/accessibility/modal.evidence.md)
 records the review.
 
 ## Radio Buttons (stable)
@@ -168,6 +211,15 @@ records the review.
 Tags are static labels and work without a controller. The
 [Tags page](../../apps/web/src/content/docs/tags.md) documents usage, and the
 [accessibility evidence](src/components/tags/accessibility/tags.evidence.md)
+records the review.
+
+## Toast/Snackbar (stable)
+
+Toast/Snackbar adds supplemental notifications with JavaScript. Keep the same
+information and actions available in context even if the toast script does not
+run. The [Toast/Snackbar page](../../apps/web/src/content/docs/toast.md)
+documents usage, and the
+[accessibility evidence](src/components/toast/accessibility/toast.evidence.md)
 records the review.
 
 ## Icon (experimental)

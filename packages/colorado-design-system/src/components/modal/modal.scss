@@ -22,6 +22,12 @@
     padding: var(--cods-space-md);
   }
 
+  // USWDS disables pointer events on the body. Keep backdrop presses on
+  // the overlay so the controller can prevent focus leaving the dialog.
+  [data-force-action] > .cods-modal__overlay {
+    pointer-events: auto;
+  }
+
   .cods-modal__dialog {
     border-radius: var(--cods-radius-lg);
     background: var(--cods-component-modal-background);

@@ -41,9 +41,7 @@ test('divider page follows the component page outline', async ({
   await expect(status).toContainText(
     'Divider is CoDS-authored; USWDS has no equivalent.',
   );
-  await expect(
-    status.getByRole('link', { name: 'Figma design' }),
-  ).toHaveAttribute('href', /figma\.com/);
+  await expect(page.locator('main a[href*="figma.com"]')).toHaveCount(0);
   await expect(
     status.getByRole('link', { name: 'Component source' }),
   ).toHaveAttribute('href', /components\/divider$/);

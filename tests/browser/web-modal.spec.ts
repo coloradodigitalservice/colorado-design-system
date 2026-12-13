@@ -3,6 +3,37 @@ import { test, expect, expectAccessible } from './fixtures.js';
 const dialog = (page: import('@playwright/test').Page, id: string) =>
   page.locator(`#${id}`);
 
+test('page presents the preview, status, guidance and specifications', async ({
+  page,
+}) => {
+  await page.goto('/modal/');
+  await expect(page.locator('.cods-hero__heading')).toHaveText('Modal');
+  await expect(page.locator('.cods-hero__intro')).toContainText(
+    'before continuing',
+  );
+  await expect(page.locator('article .cods-docs-lead')).toHaveCount(0);
+  const navigation = page.getByRole('navigation', { name: 'Page sections' });
+  for (const heading of [
+    'Component preview',
+    'Component code',
+    'Component status',
+    'Guidance',
+    'Specifications',
+  ]) {
+    const target = `#${heading.toLowerCase().replaceAll(' ', '-')}`;
+    await expect(
+      navigation.getByRole('link', { name: heading }),
+    ).toHaveAttribute('href', target);
+    await expect(page.locator(target)).toContainText(heading);
+  }
+  await expect(page.locator('[data-cods-docs-preview-state]')).toHaveCount(3);
+  const status = page.locator('[data-cods-docs-status]');
+  await expect(status).toContainText('Modal maturity is stable');
+  await expect(status).toContainText(
+    'Manual accessibility and design reviews are complete',
+  );
+});
+
 test('documented modal opens, traps focus and returns focus on close', async ({
   page,
 }, testInfo) => {
@@ -49,12 +80,13 @@ test('every documented close path dismisses the default modal', async ({
   await expect(wrapper).not.toHaveClass(/is-visible/);
 });
 
-test('forced-action modal ignores Escape and overlay clicks', async ({
+test('forced-action modal keeps keyboard focus after backdrop clicks and Escape', async ({
   page,
 }) => {
   await page.goto('/modal/');
   const wrapper = dialog(page, 'cods-modal-forced');
-  await page.getByRole('button', { name: 'Review session timeout' }).click();
+  const trigger = page.getByRole('button', { name: 'Review session timeout' });
+  await trigger.click();
   await expect(wrapper).toHaveClass(/is-visible/);
   await expect(wrapper).toHaveAttribute('data-force-action', 'true');
   // No dismiss affordance is rendered at all.
@@ -64,12 +96,22 @@ test('forced-action modal ignores Escape and overlay clicks', async ({
 
   await page.keyboard.press('Escape');
   await expect(wrapper).toHaveClass(/is-visible/);
+  const stay = wrapper.getByRole('button', { name: 'Yes, stay signed in' });
+  const signOut = wrapper.getByRole('button', { name: 'Sign out' });
+  await expect(stay).toBeFocused();
   await page.mouse.click(5, 5);
   await expect(wrapper).toHaveClass(/is-visible/);
+  await expect(stay).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(signOut).toBeFocused();
+  await page.mouse.click(5, 5);
+  await expect(signOut).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(stay).toBeFocused();
 
-  // Only an in-dialog action closes it.
-  await wrapper.getByRole('button', { name: 'Yes, stay signed in' }).click();
+  await page.keyboard.press('Enter');
   await expect(wrapper).not.toHaveClass(/is-visible/);
+  await expect(trigger).toBeFocused();
 });
 
 test('an open modal hides the rest of the page from assistive technology', async ({

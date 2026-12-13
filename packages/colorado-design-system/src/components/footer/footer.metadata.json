@@ -1,7 +1,7 @@
 {
   "name": "footer",
   "displayName": "Footer",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "interactive",
   "uswdsEquivalent": "footer",
   "uswdsVersion": "3.14.0",
