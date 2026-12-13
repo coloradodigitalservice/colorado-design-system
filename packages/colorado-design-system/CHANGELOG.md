@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.35
+
+### Patch Changes
+
+- Promote Tooltip to stable after manual accessibility review. Update its documentation with a Hero subtitle and in-page navigation while preserving the existing markup and controller API.
+- @colorado-digital-service/colorado-design-tokens@0.3.35
+
 ## 0.3.34
 
 ### Patch Changes

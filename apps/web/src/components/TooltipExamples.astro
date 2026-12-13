@@ -1,12 +1,20 @@
 ---
-import fixture from '@colorado-digital-service/colorado-design-system/fixtures/tooltip.html?raw';
 import metadata from '@colorado-digital-service/colorado-design-system/metadata/tooltip.json';
 import examples from '@colorado-digital-service/colorado-design-system/examples/tooltip.json';
-import CodeExamples from './CodeExamples.astro';
+import ComponentPreview from './ComponentPreview.astro';
 ---
 
-<div set:html={fixture} />
-<CodeExamples metadata={metadata} examples={examples.examples} />
+<ComponentPreview
+  displayName={metadata.displayName}
+  examples={examples.examples}
+  variants={[
+    { state: 'top', label: 'Top' },
+    { state: 'bottom', label: 'Bottom' },
+    { state: 'left', label: 'Left' },
+    { state: 'right', label: 'Right' },
+    { state: 'light', label: 'Light' },
+  ]}
+/>
 
 <script>
   import { initAllTooltip } from '@colorado-digital-service/colorado-design-system';

@@ -16,7 +16,6 @@ import CardExamples from '../components/CardExamples.astro';
 import LinkExamples from '../components/LinkExamples.astro';
 import DividerExamples from '../components/DividerExamples.astro';
 import ElevationExamples from '../components/ElevationExamples.astro';
-import ComponentSummary from '../components/ComponentSummary.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
 import tagsMetadata from '@colorado-digital-service/colorado-design-system/metadata/tags.json';
 import selectMetadata from '@colorado-digital-service/colorado-design-system/metadata/select.json';
@@ -41,6 +40,7 @@ import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/
 import heroMetadata from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
 import videosMetadata from '@colorado-digital-service/colorado-design-system/metadata/videos.json';
 import toastMetadata from '@colorado-digital-service/colorado-design-system/metadata/toast.json';
+import tooltipMetadata from '@colorado-digital-service/colorado-design-system/metadata/tooltip.json';
 import IconExamples from '../components/IconExamples.astro';
 import FooterExamples from '../components/FooterExamples.astro';
 import HeaderExamples from '../components/HeaderExamples.astro';
@@ -98,6 +98,7 @@ if (
     'site-alert',
     'tags',
     'toast',
+    'tooltip',
     'videos',
   ].includes(entry.id)
 ) {
@@ -253,7 +254,10 @@ if (entry.id === 'icon') {
     {entry.id === 'tooltip' && (
       <>
         <TooltipExamples />
-        <ComponentSummary component="tooltip" />
+        <ComponentStatus
+          metadata={tooltipMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
       </>
     )}
     {entry.id === 'modal' && (

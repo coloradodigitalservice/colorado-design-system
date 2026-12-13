@@ -135,6 +135,16 @@ Checkbox uses native inputs and works without a controller. Set the native
 and the [accessibility evidence](src/components/checkbox/accessibility/checkbox.evidence.md)
 records the review.
 
+## Tooltip (stable)
+
+Tooltip adds a short, supplemental description on hover or focus. Keep
+essential information visible rather than relying on the native `title`
+fallback without JavaScript. The
+[Tooltip page](../../apps/web/src/content/docs/tooltip.md) documents usage and
+the controller lifecycle, and the
+[accessibility evidence](src/components/tooltip/accessibility/tooltip.evidence.md)
+records the review.
+
 ## Divider (stable)
 
 Divider uses semantic HTML and works without a controller. The
