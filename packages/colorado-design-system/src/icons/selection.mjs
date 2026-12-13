@@ -127,7 +127,7 @@ export function collectIconReferences(
   }
 
   const imports =
-    /import\s+([$\w]+)\s+from\s+['"]@coloradodigitalservice\/colorado-design-system\/icons\/sprite\.svg(?:\?url)?['"]/g;
+    /import\s+([$\w]+)\s+from\s+['"]@colorado-digital-service\/colorado-design-system\/icons\/sprite\.svg(?:\?url)?['"]/g;
   for (const match of contents.matchAll(imports)) {
     const binding = match[1].replace(/[$]/g, '\\$&');
     const references = new RegExp(

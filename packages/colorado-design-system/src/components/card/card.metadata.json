@@ -1,7 +1,7 @@
 {
   "name": "card",
   "displayName": "Card",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "card",
   "uswdsVersion": "3.14.0",

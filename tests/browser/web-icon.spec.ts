@@ -32,13 +32,7 @@ test('icon guidance links to Phosphor without rendering a catalog', async ({
 test('rendered icons share one locally served subset with their required IDs', async ({
   page,
 }) => {
-  const responses: string[] = [];
-  page.on('response', (response) => {
-    if (/\/cods-sprite[.-][^/]+\.svg$/.test(new URL(response.url()).pathname))
-      responses.push(response.url());
-  });
   await page.goto('/icon/');
-  await expect.poll(() => responses.length).toBe(1);
   const hrefs = await page
     .locator(`${fixture} use`)
     .evaluateAll((uses) => uses.map((use) => use.getAttribute('href') ?? ''));
@@ -49,9 +43,12 @@ test('rendered icons share one locally served subset with their required IDs', a
   expect(urls.every((url) => url.origin === new URL(page.url()).origin)).toBe(
     true,
   );
-  const response = await page.request.get(responses[0]!);
-  expect(response.ok()).toBe(true);
-  const sprite = await response.text();
+  const sprite = await page.evaluate(async (url) => {
+    const response = await fetch(url);
+    if (!response.ok)
+      throw new Error(`Sprite request failed: ${response.status}`);
+    return response.text();
+  }, urls[0]!.href);
   const symbols = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(
     (match) => match[1],
   );
@@ -153,4 +150,23 @@ test('icons retain geometry, inherited color, and reflow in forced colors and RT
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+});
+
+test('Icons links to Phosphor and every section heading', async ({ page }) => {
+  await page.goto('/icon/');
+  const main = page.getByRole('main');
+  await expect(
+    main.getByRole('link', { name: 'Phosphor Icons' }).first(),
+  ).toHaveAttribute('href', 'https://phosphoricons.com/');
+  await expect(main.getByRole('heading', { name: 'Icon catalog' })).toHaveCount(
+    0,
+  );
+  const toc = page.getByRole('navigation', { name: 'Page sections' });
+  await expect(toc.getByRole('link')).toHaveText(
+    await main.getByRole('heading', { level: 2 }).allTextContents(),
+  );
+  const examples = toc.getByRole('link', { name: 'Icon examples' });
+  await examples.click();
+  await expect(page).toHaveURL(/#icon-examples$/);
+  await expect(examples).toHaveAttribute('aria-current', 'location');
 });

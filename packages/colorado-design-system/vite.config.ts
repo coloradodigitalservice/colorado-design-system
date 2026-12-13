@@ -23,6 +23,18 @@ const packageAssets = copiedAssets({
 function componentAssetsPlugin(): Plugin {
   return {
     name: 'component-assets',
+    buildStart() {
+      const source = path.resolve(
+        __dirname,
+        'src/components/card/card-example-lake.jpg',
+      );
+      this.addWatchFile(source);
+      this.emitFile({
+        type: 'asset',
+        fileName: 'fixtures/card-example-lake.jpg',
+        source: readFileSync(source),
+      });
+    },
     closeBundle() {
       writeComponentAssets();
     },
@@ -103,7 +115,7 @@ export default defineConfig({
     rollupOptions: {
       // Mark external dependencies so they aren't bundled
       external: (id) =>
-        id === '@coloradodigitalservice/colorado-design-tokens' ||
+        id === '@colorado-digital-service/colorado-design-tokens' ||
         packageAssets.isExternal(id),
     },
     outDir: 'dist',

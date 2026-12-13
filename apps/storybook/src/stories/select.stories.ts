@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import examples from '@coloradodigitalservice/colorado-design-system/examples/select.json';
-import metadata from '@coloradodigitalservice/colorado-design-system/metadata/select.json';
-import fixture from '@coloradodigitalservice/colorado-design-system/fixtures/select.html?raw';
+import examples from '@colorado-digital-service/colorado-design-system/examples/select.json';
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/select.json';
+import fixture from '@colorado-digital-service/colorado-design-system/fixtures/select.html?raw';
 
 function renderState(state: string): string {
   const example = examples.examples.find((example) => example.state === state);

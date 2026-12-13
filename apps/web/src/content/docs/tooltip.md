@@ -1,10 +1,10 @@
 ---
 title: Tooltip
-description: Supplemental text displayed when a person hovers over or focuses an element.
+description: A tooltip gives a short, supplemental explanation when someone hovers over or focuses a control. Keep essential information visible on the page.
 navLabel: Tooltip
 order: 26
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=2812-8030
-accessibilityStatus: Automated checks cover tooltip behavior and axe; manual accessibility review is pending.
+accessibilityStatus: Automated behavior and axe checks and manual accessibility review are complete. See the evidence for scope and limitations.
 ---
 
 ## Guidance
@@ -55,7 +55,7 @@ Initialize after adding the markup to the document:
 import {
   initAllTooltip,
   destroyTooltip,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 initAllTooltip();
 
@@ -70,6 +70,6 @@ Tooltip replaces the USWDS tooltip script. Do not add the `usa-tooltip` class or
 
 ### Limitations
 
-Tooltip is **experimental** and a **Type C (CoDS divergent)** component. It keeps the USWDS authoring model (`title` text and `data-position`) but uses a CoDS controller and styles in place of the USWDS tooltip. The CoDS version keeps focus on the trigger, works inside scaled containers, avoids covering the trigger, follows scrolling, keeps the arrow on the trigger, reopens consistently after Escape, and adds the light treatment and CoDS elevation. State design and accessibility approved the divergence; individual accessibility checks remain open.
+Tooltip is a **Type C (CoDS divergent)** component. It keeps the USWDS authoring model (`title` text and `data-position`) but uses a CoDS controller and styles in place of the USWDS tooltip. The CoDS version keeps focus on the trigger, works inside scaled containers, avoids covering the trigger, follows scrolling, keeps the arrow on the trigger, reopens consistently after Escape, and adds the light treatment and CoDS elevation. State design and accessibility approved the divergence.
 
-The tooltip is positioned inside its root, so an ancestor with clipped overflow can still cut it off when no side fits. A fixed-position layout can also leave no way to scroll to the full tooltip. Human review, including screen-reader announcements, 400% zoom, forced colors, reduced motion, remains open. Test the component in your service and review the linked accessibility evidence before relying on it.
+The tooltip is positioned inside its root, so an ancestor with clipped overflow can still cut it off when no side fits. A fixed-position layout can also leave no way to scroll to the full tooltip. Test the component in your service and review the linked accessibility evidence before relying on it.

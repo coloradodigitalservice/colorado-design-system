@@ -157,8 +157,8 @@ export function init(root: HTMLElement): void {
     afterClick: () => settle(root),
   };
   instances.set(root, instance);
-  if (root.hasAttribute('data-cods-accordion-multiple'))
-    root.setAttribute('data-allow-multiple', '');
+  const allowMultiple = !root.hasAttribute('data-cods-accordion-single');
+  if (allowMultiple) root.setAttribute('data-allow-multiple', '');
   else root.removeAttribute('data-allow-multiple');
   // Capture focus before hiding content: browsers may move it to the body.
   const focusedItem = items.find(({ panel }) =>
@@ -171,11 +171,7 @@ export function init(root: HTMLElement): void {
   for (const item of items)
     item.button.setAttribute(
       'aria-expanded',
-      String(
-        item.initialExpanded &&
-          (root.hasAttribute('data-cods-accordion-multiple') ||
-            item === lastExpanded),
-      ),
+      String(item.initialExpanded && (allowMultiple || item === lastExpanded)),
     );
   root.addEventListener('click', instance.beforeClick);
   uswdsAccordion.on(root);

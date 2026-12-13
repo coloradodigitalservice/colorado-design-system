@@ -27,6 +27,7 @@ const upstream = metadata.uswdsEquivalent
 ---
 
 <section
+  id="component-status"
   class="cods-docs-status"
   aria-labelledby="component-status-heading"
   data-cods-docs-status
@@ -42,7 +43,7 @@ const upstream = metadata.uswdsEquivalent
       {upstream ? (
         <>
           {metadata.displayName} is based on{' '}
-          <a href={upstream}>
+          <a class="usa-link cods-link" href={upstream}>
             USWDS {metadata.uswdsVersion} {metadata.displayName}
           </a>
           .
@@ -53,12 +54,20 @@ const upstream = metadata.uswdsEquivalent
     </li>
   </ul>
   <p>
-    <a href={evidence}>Accessibility evidence</a> ·{' '}
-    <a href={source}>Component source</a>
+    <a class="usa-link cods-link" href={evidence}>
+      Accessibility evidence
+    </a>{' '}
+    ·{' '}
+    <a class="usa-link cods-link" href={source}>
+      Component source
+    </a>
     {figma && (
       <>
         {' '}
-        · <a href={figma}>Figma design</a>
+        ·{' '}
+        <a class="usa-link cods-link" href={figma}>
+          Figma design
+        </a>
       </>
     )}
   </p>

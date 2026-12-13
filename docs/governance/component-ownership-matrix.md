@@ -98,7 +98,7 @@ The 28 components below are the approved 1.0 inventory (Card - Default and Card 
 **Approach:**
 
 1. Author markup, Sass, and TypeScript controller following CoDS component contract (CODS-P1-004).
-2. Use CoDS tokens (via `@coloradodigitalservice/colorado-design-tokens`) for all design decisions.
+2. Use CoDS tokens (via `@colorado-digital-service/colorado-design-tokens`) for all design decisions.
 3. Compose with USWDS utility classes where appropriate (spacing, typography, focus).
 4. Provide full accessibility evidence (Section 6 of component contract).
 
@@ -114,7 +114,7 @@ The 28 components below are the approved 1.0 inventory (Card - Default and Card 
 
 **Current list:**
 
-- **Tooltip** — keeps the USWDS authoring model (`title` text, `data-position`) but replaces the USWDS tooltip script and body styles with a CoDS controller and styles. Rationale: USWDS moves the trigger during setup (dropping focus) and can clip the tooltip off-screen at constrained viewport sizes and on scroll. The earlier CoDS wrapper also needed fixes for scaled-down hover, arrow alignment, trigger overlap, and reopening after Escape; Figma specifies a light treatment and elevation. Direction approved in PR #98 review (2026-11-18); State design and accessibility approved the divergence, and remaining accessibility checks are tracked in the component's evidence. See `tooltip.metadata.json` `divergenceNotes`.
+- **Tooltip** — keeps the USWDS authoring model (`title` text, `data-position`) but replaces the USWDS tooltip script and body styles with a CoDS controller and styles. Rationale: USWDS moves the trigger during setup (dropping focus) and can clip the tooltip off-screen at constrained viewport sizes and on scroll. The earlier CoDS wrapper also needed fixes for scaled-down hover, arrow alignment, trigger overlap, and reopening after Escape; Figma specifies a light treatment and elevation. Direction approved in PR #98 review (2026-11-18); State design and accessibility approved the divergence. See `tooltip.metadata.json` `divergenceNotes` and the [Tooltip accessibility evidence](../../packages/colorado-design-system/src/components/tooltip/accessibility/tooltip.evidence.md).
 
 - **In-Page Navigation** — Uses authored USWDS-compatible markup and CoDS styling, with a CoDS-authored, instance-scoped scroll tracker instead of the USWDS JavaScript. When initialized with authored links, the USWDS behavior would generate a second navigation, uses document-wide selectors, and does not disconnect its observer on teardown. This divergence was approved by State design, engineering, and accessibility leads on 2026-11-11; see the [component contract](component-contract.md#46-approved-type-c-in-page-navigation).
 

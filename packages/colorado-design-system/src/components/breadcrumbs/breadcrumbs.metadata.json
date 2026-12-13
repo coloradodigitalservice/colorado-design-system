@@ -1,7 +1,7 @@
 {
   "name": "breadcrumbs",
   "displayName": "Breadcrumbs",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "breadcrumb",
   "uswdsVersion": "3.14.0",

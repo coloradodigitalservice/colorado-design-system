@@ -1,11 +1,27 @@
 import { test as base, expect } from '@playwright/test';
 import type { Page, TestInfo } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
+import { resolve } from 'node:path';
 import { routeBuiltFiles } from './built-files.js';
 
 export const test = base.extend<{ consoleErrors: void }>({
   consoleErrors: [
     async ({ page }, use, testInfo) => {
+      // Avoid network dependencies and proprietary font copies in browser tests.
+      await page.route(
+        /^https:\/\/designsystem\.colorado\.gov\/assets\/fonts\/museo-slab-500(?:-italic)?\.woff2$/,
+        (route) =>
+          route.fulfill({
+            path: resolve(
+              'packages/colorado-design-system/src/assets/fonts/open-sans',
+              route.request().url().includes('-italic')
+                ? 'OpenSans-MediumItalic.woff2'
+                : 'OpenSans-Medium.woff2',
+            ),
+            contentType: 'font/woff2',
+            headers: { 'access-control-allow-origin': '*' },
+          }),
+      );
       await page.route('https://player.vimeo.com/video/**', (route) =>
         route.fulfill({
           contentType: 'text/html',

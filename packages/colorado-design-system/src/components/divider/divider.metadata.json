@@ -1,7 +1,7 @@
 {
   "name": "divider",
   "displayName": "Divider",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": null,
   "uswdsVersion": null,

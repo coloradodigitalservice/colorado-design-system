@@ -21,7 +21,7 @@
       "cache": false,
       "outputs": []
     },
-    "@coloradodigitalservice/colorado-design-tokens#build": {
+    "@colorado-digital-service/colorado-design-tokens#build": {
       "dependsOn": ["validate"],
       "outputs": ["generated/**"],
       "inputs": ["$TURBO_DEFAULT$", "!generated/**"]
@@ -50,7 +50,7 @@
       "cache": false,
       "persistent": true
     },
-    "@coloradodigitalservice/colorado-design-tokens#validate": {
+    "@colorado-digital-service/colorado-design-tokens#validate": {
       "inputs": ["$TURBO_DEFAULT$", "!generated/**"],
       "outputs": [],
       "cache": false

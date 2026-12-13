@@ -1,7 +1,7 @@
 {
   "name": "modal",
   "displayName": "Modal",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "interactive",
   "uswdsEquivalent": "modal",
   "uswdsVersion": "3.14.0",
@@ -37,5 +37,5 @@
   ],
   "progressiveEnhancement": "partial",
   "localization": "text-content-only",
-  "description": "An experimental focus-trapped dialog wrapping the USWDS modal behavior, with dismissible and forced-action variants. Without JavaScript the dialog content stays inline on the page and the trigger is inert, so the content must make sense in place. Triggers are buttons rather than USWDS's example anchors: the behavior supports both, and a button avoids the anchor click handler USWDS cannot remove on teardown."
+  "description": "A focus-trapped dialog wrapping the USWDS modal behavior, with dismissible and forced-action variants. Without JavaScript the dialog content stays inline on the page and the trigger is inert, so the content must make sense in place. Triggers are buttons rather than USWDS's example anchors: the behavior supports both, and a button avoids the anchor click handler USWDS cannot remove on teardown."
 }

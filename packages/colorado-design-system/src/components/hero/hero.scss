@@ -117,7 +117,7 @@ $hero-separator-path: './icons/caret-right.svg';
   .cods-hero__heading {
     margin: 0;
     color: inherit;
-    font-family: var(--cods-font-family-heading), serif;
+    font-family: var(--cods-font-family-heading), 'Roboto Slab', serif;
     font-size: var(--cods-font-size-mobile-h1);
     font-weight: var(--cods-font-weight-mobile-h1);
     line-height: var(--cods-line-height-mobile-h1);

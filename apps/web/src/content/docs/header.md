@@ -4,6 +4,7 @@ description: Colorado-themed site identity, primary navigation with optional dro
 navLabel: Header
 order: 49
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1100-8319
+accessibilityStatus: Manual accessibility testing and accessibility-lead approval were confirmed verbally.
 ---
 
 ## Guidance
@@ -129,8 +130,8 @@ names it once. Use only logos your agency is approved to use; see
 ### Use the package
 
 Follow [Getting started](../getting-started/) to load
-`@coloradodigitalservice/colorado-design-tokens/tokens.css` and
-`@coloradodigitalservice/colorado-design-system/styles.css` once. Use the
+`@colorado-digital-service/colorado-design-tokens/tokens.css` and
+`@colorado-digital-service/colorado-design-system/styles.css` once. Use the
 canonical fixture below as a starting point and keep USWDS's `usa-header`,
 `usa-header--basic`, `usa-nav`, and related classes alongside the public
 `cods-header` classes; the USWDS behavior selects on them.
@@ -147,7 +148,7 @@ removing or replacing the markup:
 import {
   destroyHeader,
   initHeader,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 const header = document.querySelector('[data-cods-header]');
 if (header instanceof HTMLElement) initHeader(header);
@@ -228,10 +229,8 @@ pages. The Language Selector links to pages you provide; it does not translate
 content automatically. Use [In-Page Navigation](../in-page-navigation/) to link
 to sections of the current page.
 
-## Known limitations and implementation status
+## Known limitations
 
-- **Status:** implemented as an experimental component in the `0.x`
-  development series.
 - This documentation site uses the Header as its own site header, without
   search or a language control, so the component previews on this page load in
   separate frames.
@@ -246,5 +245,3 @@ to sections of the current page.
 - The package ships only the CoDS logo. Agency lockups shown in Figma, such as
   the Department of Revenue, are supplied by each agency through the logo slot
   and are not bundled.
-- Screen-reader, actual 400% zoom, and manual forced-colors review, plus design
-  approval, remain required before stable maturity.

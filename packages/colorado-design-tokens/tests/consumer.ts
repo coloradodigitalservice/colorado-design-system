@@ -1,5 +1,5 @@
-import tokens from '@coloradodigitalservice/colorado-design-tokens/tokens.json' with { type: 'json' };
-import type { TokenName } from '@coloradodigitalservice/colorado-design-tokens/types';
+import tokens from '@colorado-digital-service/colorado-design-tokens/tokens.json' with { type: 'json' };
+import type { TokenName } from '@colorado-digital-service/colorado-design-tokens/types';
 
 const name: TokenName = 'color-text-primary';
 const color: string = tokens[name];

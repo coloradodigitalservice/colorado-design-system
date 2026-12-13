@@ -6,8 +6,8 @@ This document describes the package build configuration and distribution strateg
 
 The monorepo uses multiple build systems tailored to each package's needs:
 
-- **colorado-design-tokens**: Custom build via [Style Dictionary 5.5.5](https://styledictionary.com/) (generates JSON, CSS, and TypeScript)
-- **colorado-design-system**: [Vite 8.3+](https://vitejs.dev/) in library mode (generates ESM, CSS, and TypeScript declarations)
+- **colorado-design-tokens**: Custom build via [Style Dictionary 5.8.0](https://styledictionary.com/) (generates JSON, CSS, and TypeScript)
+- **colorado-design-system**: [Vite 8.4](https://vitejs.dev/) in library mode (generates ESM, CSS, and TypeScript declarations)
 
 ## Design System Package (`colorado-design-system`)
 
@@ -48,10 +48,10 @@ The package provides controlled subpath exports:
 
 ```typescript
 // Main bundle (components + styles)
-import { initComponentName } from '@coloradodigitalservice/colorado-design-system';
+import { initComponentName } from '@colorado-digital-service/colorado-design-system';
 
 // Styles only
-import '@coloradodigitalservice/colorado-design-system/styles.css';
+import '@colorado-digital-service/colorado-design-system/styles.css';
 ```
 
 The `/styles` subpath remains a compatibility alias for `/styles.css`; both
@@ -129,7 +129,7 @@ cannot be overridden by normal declarations. Token values are unchanged.
 
 ### External Dependencies
 
-The `@coloradodigitalservice/colorado-design-tokens` package is marked external and not bundled; consumers must install it separately.
+The `@colorado-digital-service/colorado-design-tokens` package is marked external and not bundled; consumers must install it separately.
 
 ### Cascade Layers
 
@@ -197,11 +197,11 @@ pnpm build  # Via Turbo
 
 ```typescript
 // TypeScript/JSON
-import tokens from '@coloradodigitalservice/colorado-design-tokens/tokens.json'
-import type { TokenName } from '@coloradodigitalservice/colorado-design-tokens/types'
+import tokens from '@colorado-digital-service/colorado-design-tokens/tokens.json'
+import type { TokenName } from '@colorado-digital-service/colorado-design-tokens/types'
 
 // Sass
-@use '@coloradodigitalservice/colorado-design-tokens' as tokens
+@use '@colorado-digital-service/colorado-design-tokens' as tokens
 ```
 
 ## Monorepo Build
@@ -252,10 +252,10 @@ Both build systems depend on consistent Node.js and tool versions:
 | Dependency       | Version | Used By                       |
 | ---------------- | ------- | ----------------------------- |
 | Node.js          | 24.21.0 | All                           |
-| Vite             | 8.3.0+  | colorado-design-system        |
-| Style Dictionary | 5.5.5   | colorado-design-tokens        |
-| Sass             | 1.104.1 | Both (Vite and build scripts) |
-| TypeScript       | 6.0.2   | All                           |
+| Vite             | 8.4.0   | colorado-design-system        |
+| Style Dictionary | 5.8.0   | colorado-design-tokens        |
+| Sass             | 1.108.2 | Both (Vite and build scripts) |
+| TypeScript       | 6.0.3   | All                           |
 
 Storybook and Astro configurations manage their own Vite instances; see their respective documentation for version alignment.
 

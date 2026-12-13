@@ -16,7 +16,7 @@ Use an accordion when content can be grouped into related, optional sections, su
 Don't use an accordion when:
 
 - Everyone needs to see the information, or people must read it in full to complete a task. Keep crucial information visible.
-- There are three or fewer sections, or there isn't enough content to warrant condensing. Use headings and keep the content visible.
+- There are fewer than three sections, or there isn't enough content to warrant condensing. Use headings and keep the content visible.
 - The goal is navigation. Use links or another page structure instead.
 - You are writing FAQs. Consider organizing the information around what people need to do instead.
 
@@ -28,7 +28,7 @@ Choose a variant that fits the surrounding page:
 | Borderless         | The accordion is the main content on a clean page and should look minimal and integrated, such as in a sidebar. |
 | White              | The accordion sits on a section or page with a background other than white.                                     |
 
-By default, opening one section closes the others. Allow multiple open sections when people need to compare them.
+By default, people can keep multiple sections open so they can compare information.
 
 ### Writing for accordions
 
@@ -68,19 +68,21 @@ Pair each CoDS class with its USWDS class. The `usa-*` classes are the upstream 
 | `data-cods-accordion-trigger`  | Marks each heading button. Also set `aria-controls` and `aria-expanded="true"`.                      |
 | `data-cods-accordion-panel`    | Marks each panel.                                                                                    |
 | `data-cods-accordion-expanded` | Optional initial state after enhancement (`"true"` or `"false"`); otherwise `aria-expanded` is used. |
-| `data-cods-accordion-multiple` | On the root, allows more than one section to be open at once.                                        |
+| `data-cods-accordion-single`   | On the root, limits the accordion to one open section at a time.                                     |
 
 The controller adds `data-cods-accordion-enhanced` to an initialized root. Don't author or change it.
 
-### Allowing multiple open sections
+### Limiting the accordion to one open section
 
-Without `data-cods-accordion-multiple`, opening a section closes its siblings. If more than one section is declared expanded, the last one wins. Any section can also be closed, so all sections may be closed at once.
+Add `data-cods-accordion-single` to make opening a section close its siblings. If more than one section is declared expanded in this mode, the last one wins. Any section can also be closed, so all sections may be closed at once.
+
+If your existing accordion relied on the previous single-open default, add this attribute when upgrading. The old `data-cods-accordion-multiple` attribute is no longer needed; accordions that still include it remain multi-open unless `data-cods-accordion-single` is also present.
 
 ```html
 <div
   class="usa-accordion cods-accordion"
   data-cods-accordion
-  data-cods-accordion-multiple
+  data-cods-accordion-single
 >
   …
 </div>
@@ -88,14 +90,14 @@ Without `data-cods-accordion-multiple`, opening a section closes its siblings. I
 
 ### Initializing the controller
 
-Load `@coloradodigitalservice/colorado-design-tokens/tokens.css` and `@coloradodigitalservice/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The controller bundles the pinned USWDS accordion behavior, so don't load a separate USWDS script or auto-initializer on these roots.
+Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorado-digital-service/colorado-design-system/styles.css` once, as described in [Getting started](../getting-started/). The controller bundles the pinned USWDS accordion behavior, so don't load a separate USWDS script or auto-initializer on these roots.
 
 ```js
 import {
   initAllAccordions,
   destroyAccordion,
   setAccordionExpanded,
-} from '@coloradodigitalservice/colorado-design-system';
+} from '@colorado-digital-service/colorado-design-system';
 
 initAllAccordions(document);
 
