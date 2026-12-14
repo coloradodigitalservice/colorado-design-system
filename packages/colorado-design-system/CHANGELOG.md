@@ -1,5 +1,84 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.36
+
+### Patch Changes
+
+- Update the public documentation home page with links to the Figma kit and GitHub, a showcase of three live Colorado agency sites, and getting-started guidance for developers and designers.
+- @colorado-digital-service/colorado-design-tokens@0.3.36
+
+## 0.3.35
+
+### Patch Changes
+
+- Promote Tooltip to stable after manual accessibility review. Update its documentation with a Hero subtitle and in-page navigation while preserving the existing markup and controller API.
+- @colorado-digital-service/colorado-design-tokens@0.3.35
+
+## 0.3.34
+
+### Patch Changes
+
+- Mark Modal stable and keep keyboard focus on the current action when someone clicks the backdrop of a forced-action dialog.
+- @colorado-digital-service/colorado-design-tokens@0.3.34
+
+## 0.3.33
+
+### Patch Changes
+
+- Stabilize Toast/Snackbar after accessibility and design review, and add the shared Hero and section navigation to its documentation.
+- @colorado-digital-service/colorado-design-tokens@0.3.33
+
+## 0.3.32
+
+### Patch Changes
+
+- Promote Header to stable after manual accessibility review and approval. Update its documentation with the shared Hero, in-page navigation, and completed accessibility evidence. Fix insufficient submenu-link hover contrast between the tablet and desktop breakpoints.
+- @colorado-digital-service/colorado-design-tokens@0.3.32
+
+## 0.3.31
+
+### Patch Changes
+
+- Update the Videos documentation with the shared Hero, in-page navigation, and curated previews with matching copyable markup. Record the manual accessibility review and keep Videos experimental until the embedded example has a transcript.
+- @colorado-digital-service/colorado-design-tokens@0.3.31
+
+## 0.3.30
+
+### Patch Changes
+
+- Mark Language Selector as stable after manual accessibility review. Add the shared Hero and in-page navigation to its documentation without repeating the introduction. Component markup and behavior are unchanged.
+- @colorado-digital-service/colorado-design-tokens@0.3.30
+
+## 0.3.29
+
+### Patch Changes
+
+- Mark In-Page Navigation stable after manual review and approval. Add the shared Hero and section navigation to its documentation without repeating the introduction.
+- @colorado-digital-service/colorado-design-tokens@0.3.29
+
+## 0.3.28
+
+### Patch Changes
+
+- Promote Hero to stable after accessibility review. Update the Hero documentation with a page banner, in-page navigation, and curated examples, and record the completed review in the accessibility evidence.
+- @colorado-digital-service/colorado-design-tokens@0.3.28
+
+## 0.3.27
+
+### Patch Changes
+
+- Mark Footer stable after manual review and add its documentation Hero and in-page navigation.
+- @colorado-digital-service/colorado-design-tokens@0.3.27
+
+## 0.3.26
+
+### Patch Changes
+
+- 1d61657: BREAKING: Accordions now allow multiple panels to stay open by default. Add `data-cods-accordion-single` to retain single-open behavior. Pointer activation no longer shows an extra focus outline; keyboard focus keeps the existing CoDS ring.
+- 1d61657: Update the Button navigation example to read “Start application” and point to a same-page anchor.
+- 1d61657: Bundle Roboto Slab Medium (500) as the first fallback for Museo Slab headings. Museo Slab remains optional and consumer-supplied.
+- @colorado-digital-service/colorado-design-tokens@0.3.26
+
 ## 0.3.25
 
 ### Patch Changes

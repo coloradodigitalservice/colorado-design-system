@@ -180,11 +180,12 @@ export function init(root: HTMLElement): void {
 
   // USWDS nests the dialog in overlay and wrapper, moves the id onto the
   // wrapper and appends it to body, leaving a placeholder in the root.
-  const wrapper = dialog.parentElement?.parentElement;
+  const overlay = dialog.parentElement;
+  const wrapper = overlay?.parentElement;
   const placeholder = root.querySelector<HTMLElement>(
     `[${PLACEHOLDER}="${CSS.escape(modalId)}"]`,
   );
-  if (!wrapper?.classList.contains(WRAPPER) || !placeholder) {
+  if (!overlay || !wrapper?.classList.contains(WRAPPER) || !placeholder) {
     for (const { element } of triggers) {
       element.removeEventListener('click', guard, { capture: true });
       element.removeEventListener('click', guard);
@@ -209,7 +210,21 @@ export function init(root: HTMLElement): void {
     attributeFilter: ['class'],
   });
   // A CoDS hook on the generated overlay; it leaves with the wrapper.
-  dialog.parentElement?.classList.add('cods-modal__overlay');
+  overlay.classList.add('cods-modal__overlay');
+  if (wrapper.hasAttribute('data-force-action')) {
+    // Keep focus on the current action and intercept only direct backdrop
+    // clicks before USWDS's delegated close handler sees them.
+    overlay.addEventListener('mousedown', (event) => {
+      if (event.target === overlay) event.preventDefault();
+    });
+    wrapper.addEventListener(
+      'click',
+      (event) => {
+        if (event.target === overlay) event.stopPropagation();
+      },
+      true,
+    );
+  }
   instances.set(root, instance);
 }
 

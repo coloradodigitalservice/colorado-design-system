@@ -20,6 +20,7 @@
     "astro": "7.4.14"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12"
+    "@astrojs/check": "0.9.12",
+    "@astrojs/markdown-satteri": "0.4.10"
   }
 }

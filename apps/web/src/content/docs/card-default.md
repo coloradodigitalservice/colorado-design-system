@@ -25,8 +25,6 @@ Destination type is separate from the link pattern. A whole-card link or a link 
 
 Place cards in a card group. The group wraps cards into columns where space allows and stacks them in narrow containers. Avoid overcrowding a row; the design recommends three or four cards at most.
 
-See the [Default Card design in Figma](https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=1624-459).
-
 ### Accessibility for default cards
 
 - Cards use native links. Tab moves to each link, and Enter follows it. A whole-card link is one stop in the tab order; a card with links inside has one stop per link.

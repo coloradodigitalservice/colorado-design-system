@@ -96,7 +96,9 @@ const inPageHeadings =
                 </ol>
               </nav>
               <h1 class="cods-hero__heading">{title}</h1>
-              <p class="cods-hero__intro">{description}</p>
+              <p class="cods-hero__intro">
+                <slot name="intro">{description}</slot>
+              </p>
             </div>
           </div>
           <div

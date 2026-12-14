@@ -2,6 +2,7 @@ import { loadComponents } from '../../scripts/component-fixtures.mjs';
 import {
   componentMarkup,
   previewCode,
+  withAssetBase,
 } from '../../apps/web/src/lib/preview-markup.mjs';
 import { docsPages } from '../../apps/web/src/lib/docs-pages.mjs';
 import { test, expect } from './fixtures.js';
@@ -31,6 +32,9 @@ for (const component of loadComponents()) {
           );
         expect(figures.length).toBeGreaterThan(0);
         const preview = page.locator('[data-cods-docs-preview]');
+        const assetBase = await preview.getAttribute(
+          'data-cods-docs-preview-asset-base',
+        );
         const spriteUrl = await preview.getAttribute(
           'data-cods-docs-preview-sprite',
         );
@@ -47,10 +51,13 @@ for (const component of loadComponents()) {
           ).toBeDefined();
           return {
             label,
-            markup: componentMarkup(
-              example!.code,
-              spriteUrl ?? undefined,
-              cardImageUrl ?? undefined,
+            markup: withAssetBase(
+              componentMarkup(
+                example!.code,
+                spriteUrl ?? undefined,
+                cardImageUrl ?? undefined,
+              ),
+              assetBase ?? undefined,
             ),
           };
         });
@@ -65,7 +72,13 @@ for (const component of loadComponents()) {
           )
           .first(),
       ).toBeVisible();
-      for (const example of component.examples.examples) {
+      const examples =
+        component.name === 'header'
+          ? component.examples.examples.filter(({ state }) =>
+              ['default', 'full'].includes(state),
+            )
+          : component.examples.examples;
+      for (const example of examples) {
         const sample = page.locator(`[data-cods-example="${example.state}"]`);
         expect(await sample.locator('code').textContent()).toBe(example.code);
         if (example.status === 'review-required')

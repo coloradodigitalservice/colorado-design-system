@@ -8,6 +8,7 @@ import { loadComponents, checkComponentAssets } from './component-fixtures.mjs';
 import {
   componentMarkup,
   previewCode,
+  withAssetBase,
 } from '../apps/web/src/lib/preview-markup.mjs';
 import { docsPages } from '../apps/web/src/lib/docs-pages.mjs';
 
@@ -54,6 +55,9 @@ function checkPage(component, slug, page) {
     const preview = dom.window.document.querySelector(
       '[data-cods-docs-preview]',
     );
+    const assetBase = preview?.getAttribute(
+      'data-cods-docs-preview-asset-base',
+    );
     const spriteUrl = preview?.getAttribute('data-cods-docs-preview-sprite');
     const cardImageUrl = preview?.getAttribute(
       'data-cods-docs-preview-card-image',
@@ -70,10 +74,13 @@ function checkPage(component, slug, page) {
         failures.push(`${slug}/${state}: unknown preview state`);
         continue;
       }
-      const markup = componentMarkup(
-        example.code,
-        spriteUrl ?? undefined,
-        cardImageUrl ?? undefined,
+      const markup = withAssetBase(
+        componentMarkup(
+          example.code,
+          spriteUrl ?? undefined,
+          cardImageUrl ?? undefined,
+        ),
+        assetBase ?? undefined,
       );
       const template = dom.window.document.createElement('template');
       template.innerHTML = markup;
@@ -92,7 +99,15 @@ function checkPage(component, slug, page) {
     dom.window.close();
     return;
   }
-  for (const example of component.examples.examples) {
+  // Header previews live in separate documents: expanded states reuse the same
+  // authored markup as default and full, so only those two samples are shown.
+  const examples =
+    component.name === 'header'
+      ? component.examples.examples.filter(({ state }) =>
+          ['default', 'full'].includes(state),
+        )
+      : component.examples.examples;
+  for (const example of examples) {
     const code = dom.window.document.querySelector(
       `[data-cods-example="${example.state}"] code`,
     );

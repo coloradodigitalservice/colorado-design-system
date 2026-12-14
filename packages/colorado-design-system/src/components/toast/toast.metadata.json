@@ -1,7 +1,7 @@
 {
   "name": "toast",
   "displayName": "Toast/Snackbar",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "interactive",
   "uswdsEquivalent": null,
   "uswdsVersion": null,
@@ -15,9 +15,10 @@
   "divergenceApproved": false,
   "divergenceNotes": null,
   "states": ["default", "icon", "action"],
-  "progressiveEnhancement": "partial",
+  "progressiveEnhancement": "none",
+  "progressiveEnhancementException": "Accepted for supplemental runtime notifications only. Keep equivalent information and actions available in context without the toast script.",
   "localization": "text-content-only",
-  "description": "Experimental supplemental notifications. Prefer persistent, contextual feedback; transient messages must duplicate information available elsewhere.",
+  "description": "Supplemental notifications. Prefer persistent, contextual feedback; transient messages must duplicate information available elsewhere.",
   "examples": [
     {
       "state": "default",
