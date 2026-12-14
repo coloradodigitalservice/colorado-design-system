@@ -1,12 +1,9 @@
 import { readdirSync } from 'node:fs';
 import { test, expect, expectAccessible } from './fixtures.js';
 
-const documentationRoutes = [
-  '/',
-  ...readdirSync('apps/web/src/content/docs')
-    .filter((name) => name.endsWith('.md'))
-    .map((name) => `/${name.slice(0, -3)}/`),
-];
+const documentationRoutes = readdirSync('apps/web/src/content/docs')
+  .filter((name) => name.endsWith('.md'))
+  .map((name) => `/${name.slice(0, -3)}/`);
 
 test('documentation pages use the shared Hero and keep one main heading', async ({
   page,

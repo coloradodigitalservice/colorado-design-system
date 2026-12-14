@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.36
+
+### Patch Changes
+
+- Update the public documentation home page with links to the Figma kit and GitHub, a showcase of three live Colorado agency sites, and getting-started guidance for developers and designers.
+- @colorado-digital-service/colorado-design-tokens@0.3.36
+
 ## 0.3.35
 
 ### Patch Changes
