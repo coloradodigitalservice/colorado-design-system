@@ -17,6 +17,7 @@
   "states": [
     "default",
     "checked",
+    "with-hint",
     "indeterminate",
     "disabled",
     "disabled-checked",
@@ -28,6 +29,7 @@
     "rtl",
     "card",
     "card-checked",
+    "card-with-hint",
     "card-disabled",
     "card-indeterminate",
     "card-disabled-checked"
@@ -44,6 +46,11 @@
     {
       "state": "checked",
       "fixtureState": "checked",
+      "setup": "none"
+    },
+    {
+      "state": "with-hint",
+      "fixtureState": "with-hint",
       "setup": "none"
     },
     {
@@ -101,6 +108,11 @@
     {
       "state": "card-checked",
       "fixtureState": "card-checked",
+      "setup": "none"
+    },
+    {
+      "state": "card-with-hint",
+      "fixtureState": "card-with-hint",
       "setup": "none"
     },
     {

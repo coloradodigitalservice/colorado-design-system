@@ -31,13 +31,14 @@ Use mixed (indeterminate) state only for a parent checkbox whose child options a
 - Use sentence case, starting with a capital letter: "Option 1", not "option 1".
 - Don't put punctuation at the end of each option: "Red", not "Red;" or "Red,".
 - Use the first person when the checkbox asks people to agree to terms: "I agree to the Terms of Service", not "You agree to the Terms of Service".
+- Keep hints to a short sentence that adds what the label can't, such as a consequence. Screen readers read the hint after the label.
 
 ### Accessibility for checkboxes
 
 - Every checkbox needs a visible label associated by matching the input's unique `id` and the label's `for`. Clicking the label toggles its input.
 - Put related checkboxes in a native `<fieldset>` with a visible `<legend>`. The legend names the group; it doesn't replace each checkbox's own label.
 - Tab and Shift+Tab move between enabled checkboxes. Space toggles the focused checkbox, and focus stays in place. There is no arrow-key navigation. On macOS WebKit, use Option+Tab or turn on full keyboard navigation.
-- Associate hints and errors with `aria-describedby`. Keep any existing hint IDs in the space-separated value when you add an error ID.
+- Associate hints and errors with `aria-describedby`. Keep any existing hint IDs in the space-separated value when you add an error ID, with the hint first. Put the hint inside the label, so clicking it toggles the checkbox, with `aria-hidden="true"` so it isn't read twice: once in the name and again as the description.
 - Mark an invalid checkbox with `aria-invalid="true"`, and begin the visible error text with "Error" so color isn't the only cue. Don't mark untouched optional inputs invalid.
 - Use the native `disabled` attribute. It removes the checkbox from the tab order and from form submission. `aria-disabled` alone doesn't disable a native checkbox.
 - Set mixed state with the native `indeterminate` property, which also supplies the accessible mixed state. Don't add `aria-checked="mixed"`.
@@ -55,6 +56,7 @@ Pair each CoDS class with its USWDS class. The `usa-*` classes are the upstream 
 | `cods-checkbox--card`   | Card style on the wrapper, with the label as the clickable card.                  |
 | `cods-checkbox__input`  | Native `type="checkbox"` input; pair with `usa-checkbox__input`.                  |
 | `cods-checkbox__label`  | Label immediately after its input; pair with `usa-checkbox__label`.               |
+| `cods-checkbox__hint`   | Smaller text after the label; pair with `usa-checkbox__label-description`.        |
 | `cods-checkbox__group`  | Native `<fieldset>` around related checkboxes; pair with `usa-fieldset`.          |
 | `cods-checkbox__legend` | Visible `<legend>` that names the group; pair with `usa-legend`.                  |
 | `cods-checkbox__error`  | Visible error text after the label, referenced by the input's `aria-describedby`. |
