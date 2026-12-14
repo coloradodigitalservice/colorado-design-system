@@ -17,7 +17,7 @@
   "dependencies": {
     "@colorado-digital-service/colorado-design-system": "workspace:*",
     "@colorado-digital-service/colorado-design-tokens": "workspace:*",
-    "astro": "7.4.14"
+    "astro": "7.5.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
