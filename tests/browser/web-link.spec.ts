@@ -23,9 +23,15 @@ test('reference site styles content links without replacing navigation component
   page,
 }) => {
   await page.goto('/');
-  await expect(
-    page.getByRole('link', { name: 'Explore the getting started page.' }),
-  ).toHaveClass(/usa-link cods-link/);
+  const gettingStarted = page.getByRole('region', { name: 'Getting Started' });
+  for (const name of [
+    'Getting Started guide',
+    'Colorado Design System in Figma',
+  ]) {
+    const link = gettingStarted.getByRole('link', { name, exact: true });
+    await expect(link).toHaveClass(/usa-link cods-link/);
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+  }
 
   await page.goto('/button/');
   const guidance = page
