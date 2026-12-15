@@ -20,12 +20,12 @@ Ports 6006 and 4321 must be free and no interactive preview may be running (see 
 
 ## Triage
 
-| Result                    | Action                                                                                                                                                                                                                                 |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Violation                 | Fix the markup or style in the component. Follow the rule's help URL. Do not exclude the rule or the element.                                                                                                                          |
-| Incomplete                | Review each manually; axe could not decide (often contrast over images or hidden content). Record the conclusion in the evidence file.                                                                                                 |
-| Violation in USWDS markup | Check whether the pinned USWDS version produces it. If so, this is a type C divergence or an upstream issue; escalate rather than overriding silently ([ownership matrix](../../../../docs/governance/component-ownership-matrix.md)). |
-| Fails only in a scaffold  | A freshly scaffolded component has an empty button; resolve the `TODO`s first.                                                                                                                                                         |
+| Result                    | Action                                                                                                                                                                                                |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Violation                 | Fix the markup or style in the component. Follow the rule's help URL. Do not exclude the rule or the element.                                                                                         |
+| Incomplete                | Review each manually; axe could not decide (often contrast over images or hidden content). Record the conclusion in the evidence file.                                                                |
+| Violation in USWDS markup | Check whether the pinned USWDS version produces it. If so, escalate rather than overriding silently. Follow the [USWDS divergence guidance](../../create-cods-component/references/uswds-wrapper.md). |
+| Fails only in a scaffold  | A freshly scaffolded component has an empty button; resolve the `TODO`s first.                                                                                                                        |
 
 ## Contrast
 

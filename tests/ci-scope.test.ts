@@ -16,18 +16,19 @@ import { selectScope } from '../scripts/ci-scope.mjs';
 
 describe('CI job selection', () => {
   it.each([
-    ['docs/BUILD.md', [false, false, false]],
+    ['README.md', [false, false, false]],
+    ['CONTRIBUTING.md', [false, false, false]],
+    ['GOVERNANCE.md', [false, false, false]],
+    ['RELEASE.md', [false, false, false]],
+    ['examples/react/README.md', [false, false, false]],
     ['apps/web/src/content/docs/getting-started.md', [false, true, false]],
-    ['apps/storybook/src/stories/tag.stories.ts', [false, false, true]],
+    ['apps/storybook/src/stories/tags.stories.ts', [false, false, true]],
     [
       'packages/colorado-design-tokens/src/color.tokens.json',
       [true, true, true],
     ],
     ['packages/colorado-design-system/src/index.ts', [true, true, true]],
-    [
-      'docs/governance/component-contract-samples/static/tag/tag.scss',
-      [true, true, true],
-    ],
+    ['examples/react/index.ts', [true, true, true]],
     ['pnpm-lock.yaml', [true, true, true]],
     ['new-workspace/index.ts', [true, true, true]],
   ])('selects downstream validation for %s', (path, expected) => {
@@ -44,7 +45,7 @@ describe('CI scope CLI with real Git renames', () => {
   it.each([
     [
       'apps/web/example.md',
-      'docs/example.md',
+      'README.md',
       'code=false\nweb=true\nstorybook=false\n',
     ],
     [
@@ -54,7 +55,7 @@ describe('CI scope CLI with real Git renames', () => {
     ],
     [
       'packages/example.ts',
-      'docs/example.ts',
+      'scripts/example.ts',
       'code=true\nweb=true\nstorybook=true\n',
     ],
   ])('validates both areas when %s moves to %s', (from, to, expected) => {

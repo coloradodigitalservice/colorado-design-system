@@ -1,8 +1,8 @@
 # Themed USWDS components (type A, and divergent type C)
 
-Use this when the component has a USWDS equivalent in the [component ownership matrix](../../../../docs/governance/component-ownership-matrix.md). Pass `--uswds <id>` to the scaffold script; it sets `componentType: "A"` and reads `uswdsVersion` from the design-system `package.json`. Use `--component-type C` for an intentional divergence.
+Use this when the component has a USWDS equivalent. Pass `--uswds <id>` to the scaffold script; it sets `componentType: "A"` and reads `uswdsVersion` from the design-system `package.json`. Use `--component-type C` for an intentional divergence.
 
-Authoritative sources: [ADR-002](../../../../docs/adrs/002-uswds-foundational-dependency.md), [ADR-006](../../../../docs/adrs/006-uswds-javascript-ingestion.md) and [contract section 4.5](../../../../docs/governance/component-contract.md#45-wrapping-uswds-javascript) for JavaScript, the ownership matrix, and the [USWDS upgrade policy](../../../../docs/governance/USWDS-UPGRADE-POLICY.md). This file only sequences the work; it does not restate them.
+See the [component checklist](../../../../CONTRIBUTING.md#component-checklist) and [USWDS upgrade guidance](../../../../GOVERNANCE.md#uswds-upgrades).
 
 ## What is already in place (verified 2026-10-02)
 
@@ -11,7 +11,7 @@ Authoritative sources: [ADR-002](../../../../docs/adrs/002-uswds-foundational-de
 - USWDS theme settings accept only USWDS system color tokens, so they approximate the Colorado palette. Exact Colorado colors come from `_cods-color-overrides.scss`, which re-declares `.usa-*` selectors with `--cods-*` custom properties and wins by specificity and source order within the `uswds` layer, not `!important`, so USWDS's higher-specificity variant, state, and `:visited` rules still apply. Do not move these overrides into a `cods.*` layer. The file ends with a "Known gaps" list of roles deliberately left at USWDS defaults.
 - The Storybook preview imports the compiled package stylesheet, so a story already receives USWDS and override styles.
 - **USWDS JavaScript is ingested per component** (ADR-006): a controller imports only the behavior it wraps, and Vite bundles it into the package's ES module. The global bundle and `uswds-init.js` are never used. No wrapper exists yet; the first interactive type A component in the Phase 2 vertical slice becomes the reference implementation.
-- **USWDS is compiled into the lowest `uswds` layer** below the `cods.*` layers ([ADR-007](../../../../docs/adrs/007-cascade-layer-order.md)), so a `cods.components` rule overrides a `.usa-*` rule without `!important` or extra specificity. USWDS utility classes use `!important`, which layer order cannot override with normal declarations.
+- **USWDS is compiled into the lowest `uswds` layer** below the `cods.*` layers, so a `cods.components` rule overrides a `.usa-*` rule without `!important` or extra specificity. USWDS utility classes use `!important`, which layer order cannot override with normal declarations.
 
 ## Procedure
 
@@ -24,7 +24,7 @@ Authoritative sources: [ADR-002](../../../../docs/adrs/002-uswds-foundational-de
    4. A new token. Stop and follow the [token change skill](../../cods-token-change/SKILL.md); do not hard-code a value.
 4. **Check the "Known gaps" list** in `_cods-color-overrides.scss`. If the component depends on a gap (visited links, alert tints, most focus-ring colors), record it in the metadata `description` or evidence file instead of guessing a color.
 5. **Wrap USWDS's JavaScript.** Reuse as much of USWDS as possible, including behavior; do not reimplement an interaction USWDS already provides. Follow [Wrapping a USWDS behavior](#wrapping-a-uswds-behavior) below.
-6. **Preserve behavior.** Keep USWDS's ARIA roles and keyboard model. Any change is a divergence: set `componentType: "C"`, fill `divergenceNotes`, and get State design and accessibility sign-off before setting `divergenceApproved: true` ([ownership matrix, Type C](../../../../docs/governance/component-ownership-matrix.md)).
+6. **Preserve behavior.** Keep USWDS's ARIA roles and keyboard model. Any change is a divergence: set `componentType: "C"`, fill `divergenceNotes`, and get State design and accessibility sign-off before setting `divergenceApproved: true`.
 7. **Set the metadata to match.** USWDS panels are visible without JavaScript, but state such as `aria-expanded` is only accurate once the controller runs, so an accordion declares `progressiveEnhancement: "partial"` (ADR-006).
 8. **Record accessibility.** USWDS conformance is a baseline, not a replacement. The evidence file is still required in full, and the [accessibility review skill](../../cods-accessibility-review/SKILL.md) still applies.
 
@@ -119,7 +119,7 @@ Checked by reading the USWDS 3.14.0 source; none has a CoDS wrapper yet.
 ## Decisions and follow-ups
 
 - **Class naming** (decided 2026-10-01 by the project lead; recorded in contract section 4.5). Keep USWDS's `usa-*` classes and add `cods-*` classes alongside; do not rename or replace USWDS classes. `usa-*` is covered by USWDS's stability; `cods-*` is the CoDS public surface, and `data-cods-*` remains the controller hook.
-- **Cascade layers** ([ADR-007](../../../../docs/adrs/007-cascade-layer-order.md)). A component that extends a USWDS component must be able to override USWDS, so USWDS is loaded into a lowest `uswds` layer below the `cods.*` layers, and the color and typography overrides stay in that layer after USWDS, so they keep USWDS's specificity-based variant and state behavior. Caveat: USWDS utility classes use `!important`, which layer order cannot override with normal declarations.
+- **Cascade layers.** USWDS is loaded in the lowest `uswds` layer, below `cods.*`. Color and typography overrides that preserve USWDS variant and state behavior stay in the `uswds` layer after USWDS. Normal declarations cannot override USWDS `!important` utilities.
 - **Metadata shape.** The scaffold follows the ownership matrix schema. A formal JSON Schema and validator is a follow-up.
 - **No USWDS-specific scaffold template.** Only the accordion case has been exercised; revisit when the Accordion is implemented and a second wrapper shows which parts repeat. Until then this document is the template.
 - **`uswds-init.js` is not needed.** It only supports the global bundle.

@@ -201,7 +201,7 @@ so the visited-link rule is verified by reading the compiled rule: the last
 `.usa-link:visited` rule must sit in the `uswds` layer and use
 `--cods-color-text-action-link-visited`. `storybook-accordion.spec.ts` checks the
 focused trigger's ring and its forced-colors system highlight. Build the design
-system (`pnpm build`) before running it. See [ADR-007](../docs/adrs/007-cascade-layer-order.md).
+system (`pnpm build`) before running it. See the [cascade layer order](../packages/colorado-design-system/src/styles/_cods-layers.scss).
 
 The documentation shell renders `<main id="main-content" class="cods-docs-main"
 tabindex="-1">` as the skip link's destination. The negative tabindex is
@@ -257,7 +257,7 @@ the failure path with a temporary spec: emit `console.error` to check console
 capture, and render an image without alt text in a real loaded page to check axe
 output. Confirm a nonzero exit and attachments, then remove the temporary spec.
 
-See [Foundation CI](../docs/CI.md) for job selection and artifacts.
+See the [Foundation workflow](../.github/workflows/foundation.yml) for job selection and artifacts.
 
 ### Accordion verification without preview servers
 

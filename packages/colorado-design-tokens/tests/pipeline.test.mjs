@@ -238,24 +238,6 @@ describe('State design references and consumers', () => {
     expect(result.css).toContain('color: #1b1b1b');
     expect(result.css).toContain('padding: 12px');
   });
-  it('compiles both complete contract Sass samples with documented focus treatment', () => {
-    const options = {
-      loadPaths: [join(packageRoot, '../colorado-design-system/node_modules')],
-    };
-    const samples = join(
-      packageRoot,
-      '../../docs/governance/component-contract-samples',
-    );
-    const tag = sass.compile(join(samples, 'static/tag/tag.scss'), options).css;
-    const disclosure = sass.compile(
-      join(samples, 'interactive/disclosure/disclosure.scss'),
-      options,
-    ).css;
-    expect(tag).toContain('#aacdec');
-    expect(disclosure).toContain('outline-offset: 2px');
-    expect(disclosure).toContain('box-shadow: 0 0 0 2px #ffffff');
-    expect(disclosure).toContain('4px');
-  });
   it('compiles the interactive scaffold template with the complete focus treatment', async () => {
     const template = await readFile(
       join(

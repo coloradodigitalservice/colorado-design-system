@@ -27,4 +27,4 @@ The CI jobs run on Linux, and the tests README says baselines must come from the
 
 ## When Playwright is upgraded
 
-Browser rendering can change with the browser revision. After a Playwright upgrade, rerun the visual tests, review every diff image, and regenerate baselines deliberately in the same PR. See the [dependency update policy](../../../../docs/governance/dependency-update-policy.md#upgrade-coupling).
+Browser rendering can change with the browser revision. After a Playwright upgrade, rerun the visual tests, review every diff image, and regenerate baselines deliberately in the same PR. See the [browser setup guide](../../../../tests/README.md#browser-setup-and-execution).

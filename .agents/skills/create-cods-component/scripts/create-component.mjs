@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Scaffolds a new CoDS component directory that conforms to the canonical
-// component contract (docs/governance/component-contract.md). See
-// ../SKILL.md for usage.
+// component contract. See ../SKILL.md for usage.
 
 import {
   existsSync,
@@ -23,8 +22,8 @@ const designSystemRoot = join(repoRoot, 'packages/colorado-design-system');
 const componentsRoot = join(designSystemRoot, 'src/components');
 const storiesRoot = join(repoRoot, 'apps/storybook/src/stories');
 const evidenceTemplatePath = join(
-  repoRoot,
-  'docs/governance/templates/accessibility-evidence-template.md',
+  skillRoot,
+  'assets/accessibility-evidence-template.md',
 );
 const COMPONENT_TYPES = ['A', 'B', 'C'];
 
@@ -57,7 +56,7 @@ function printUsage() {
       'Scaffolds packages/colorado-design-system/src/components/<name>/ from the contract templates in ./assets,',
       'writes the Storybook story, and (interactive only) registers the controller in components/index.ts.',
       '',
-      '--component-type follows docs/governance/component-ownership-matrix.md (A themed USWDS, B CoDS-authored,',
+      '--component-type identifies the implementation (A themed USWDS, B CoDS-authored,',
       'C divergent). It defaults to A when --uswds is given and B otherwise.',
     ].join('\n'),
   );
@@ -87,15 +86,10 @@ function readUswdsVersion() {
   return version;
 }
 
-// The governance template is the single source for evidence checklists.
 function writeEvidence(targetDir, name) {
   const template = readFileSync(evidenceTemplatePath, 'utf8');
   const content = template
     .replace('experimental | stable | deprecated', 'experimental')
-    .replace(
-      /^Copy this template into `[^`]+` for the component being reviewed\.\s*/m,
-      '',
-    )
     .split('<component-name>')
     .join(name);
   const evidenceDir = join(targetDir, 'accessibility');
@@ -255,15 +249,13 @@ function main() {
   console.log(
     'Next: fill in the TODOs, then satisfy every item in the contract checklist:',
   );
-  console.log(
-    '  docs/governance/component-contract.md#7-acceptance-criteria-checklist',
-  );
+  console.log('  CONTRIBUTING.md#component-checklist');
   console.log(
     'Not automated: registering the Sass partial in the package stylesheet and the browser spec; see SKILL.md.',
   );
   if (args.type === 'interactive' && componentType !== 'B') {
     console.log(
-      'Type A/C interactive: replace the generated controller with a thin wrapper over the USWDS behavior (contract section 4.5; references/uswds-wrapper.md).',
+      'Type A/C interactive: follow the USWDS wrapper and divergence guidance in references/uswds-wrapper.md.',
     );
   }
 }

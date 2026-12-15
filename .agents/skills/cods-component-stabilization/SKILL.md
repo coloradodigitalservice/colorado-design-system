@@ -11,7 +11,7 @@ them. Accordion is the reference: its metadata, accessibility evidence, public
 page, package README, and browser tests were updated together.
 
 1. **Confirm readiness.** Read the component's metadata, evidence, docs, and
-   tests, and check the [component contract](../../../docs/governance/component-contract.md#5-metadata-and-maturity-model).
+   tests, and check the [component checklist](../../../CONTRIBUTING.md#component-checklist).
    Confirm the contract criteria and required human accessibility and domain
    approvals are complete. An explicit user confirmation that all required
    human checks and approvals are complete may be recorded as verbal
@@ -39,7 +39,7 @@ page, package README, and browser tests were updated together.
    Chromium, Firefox, and WebKit. Run `pnpm lint`, `pnpm typecheck`,
    `pnpm format:check`, and `pnpm --filter @cods-internal/web validate`.
    Report exact results and any checks that could not run.
-5. **Prepare the release.** Follow the [release workflow](../../../docs/RELEASE.md):
+5. **Prepare the release.** Follow the [release workflow](../../../RELEASE.md):
    a task-level package change needs a patch changeset and, before merge,
    `pnpm release:version` to consume it and update both fixed-group package
    versions and changelogs. Check for existing changesets first; versioning

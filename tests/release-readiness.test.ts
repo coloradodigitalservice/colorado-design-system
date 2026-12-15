@@ -58,7 +58,7 @@ describe('release readiness CLI', () => {
   });
 
   it.each([
-    'docs/RELEASE.md',
+    'RELEASE.md',
     'apps/web/src/content/docs/example.md',
     'apps/storybook/example.ts',
     '.github/workflows/foundation.yml',
