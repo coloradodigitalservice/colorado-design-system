@@ -1,16 +1,52 @@
 # How to Contribute
 
-We're so thankful you're considering contributing to this open source project\! If you're unsure about anything, just ask. Submit an issue or pull request or send an email to [designsystem@state.co.us](mailto:designsystem@state.co.us). The worst that can happen is you'll be politely asked to change something. We appreciate all friendly contributions.
-
-We encourage you to read this project's CONTRIBUTING policy (you are here), its [LICENSE](./LICENSE), its [CODE\_OF\_CONDUCT](./CODE_OF_CONDUCT.md) and its [README](./README.md).
+Thank you for contributing to the Colorado Design System. We welcome bug reports, design feedback, documentation improvements, and code. Read the [Code of Conduct](./CODE_OF_CONDUCT.md) before participating. For general questions, email [designsystem@state.co.us](mailto:designsystem@state.co.us).
 
 ## Getting Started
 
-### Team Specific Guidelines
-
 This project is maintained by the [Colorado Digital Service](https://oit.colorado.gov/about-us/programs-initiatives/colorado-digital-service) in collaboration with other stakeholders.
 
-For information about building the software, see the project [README](./README.md).
+See [Governance](./GOVERNANCE.md) for project roles, decision-making, and review standards. For using CoDS in another project rather than developing it here, start with the [README](./README.md).
+
+### Local development
+
+1. Install the Node version in [`.nvmrc`](./.nvmrc), then run `nvm use`.
+2. Run `corepack enable` to use the pnpm version pinned in [`package.json`](./package.json).
+3. Install [Betterleaks](https://github.com/betterleaks/betterleaks) (for example, `brew install betterleaks`) for the pre-commit secret scan.
+4. From the repository root, run `pnpm install --frozen-lockfile`, then `pnpm test:browser:install` to install the test browsers. See [browser setup](./tests/README.md#browser-setup-and-execution) for Linux dependencies.
+5. Run `pnpm check` with ports 4321 and 6006 free.
+
+The Husky pre-commit hook runs Betterleaks on staged changes and then runs lint-staged. Don't bypass the hook. If Betterleaks flags a false positive, use a `betterleaks:allow` comment on the affected line.
+
+| Command              | Purpose                                                       |
+| -------------------- | ------------------------------------------------------------- |
+| `pnpm dev`           | Run the reference site and Storybook with dependency rebuilds |
+| `pnpm dev:web`       | Run only the reference site at <http://127.0.0.1:4321/>       |
+| `pnpm dev:storybook` | Run only Storybook at <http://127.0.0.1:6006/>                |
+| `pnpm tokens:build`  | Regenerate committed token output after editing token sources |
+| `pnpm check`         | Run the full repository gate, including browser tests         |
+
+Use one root dev command per checkout. These commands build dependencies before starting the apps and watch tokens, component styles and controllers, fixtures, and metadata. Direct app dev scripts skip dependency builds and watches.
+
+### Build and continuous integration
+
+`pnpm build` checks token drift and runs Turborepo in dependency order. Style Dictionary builds the [token package](./packages/colorado-design-tokens/) from DTCG sources. Regenerate and review its tracked output rather than editing it by hand. Vite builds the [design system](./packages/colorado-design-system/) before the apps and static example consume it.
+
+Run `pnpm format:check` for Markdown edits. For code changes, use `pnpm lint`, `pnpm typecheck`, and `pnpm test` for targeted feedback. Run `pnpm check` before review; it includes the builds and [browser tests](./tests/README.md).
+
+[Foundation CI](./.github/workflows/foundation.yml) always checks workspace boundaries, formatting, and release readiness. [Changed paths](./scripts/ci-scope.mjs) select additional code, reference site, and Storybook jobs. The site runs in Chromium, Firefox, and WebKit; Storybook runs in Chromium. Check the combined `foundation` result, not just an individual job.
+
+Changes under either published package require [release preparation](./RELEASE.md#prepare-a-development-release) on the same pull request, even for package documentation. Pending changesets block all pull requests.
+
+### Component checklist
+
+Use [Site Alert](./packages/colorado-design-system/src/components/site-alert/) as a static example and [Accordion](./packages/colorado-design-system/src/components/accordion/) as an interactive example.
+
+- Keep the semantic HTML fixture, Sass, metadata, and any controller and tests together under `src/components/<name>/` in the design-system package. Put shared behavior in `shared/` rather than importing another component.
+- Keep fixture IDs unique and match every supported metadata state to an example. Reuse those fixtures in Storybook, the public reference site, and tests. Document the experience without JavaScript and any exceptions.
+- Use the `cods.components` cascade layer and `cods-` names for public classes, `--cods-` custom properties, and `data-cods-` hooks. Retain required `usa-` selectors for USWDS wrappers.
+- For interactive components, initialize each connected root independently. Test repeated initialization and teardown, restoration of the original markup, and documented `cods-<component>:<event>` events. Wrap the individual USWDS behavior where applicable, not the global bundle.
+- For experimental and stable components, record keyboard, focus, accessible naming, screen-reader, 400% zoom/reflow, reduced-motion, forced-colors, and localization results in `accessibility/<name>.evidence.md`. Keep outstanding human checks visible; do not mark a component stable until reviewers complete them.
 
 ### Workflow and Branching
 
@@ -48,11 +84,13 @@ Some important notes regarding the summary line:
 
 - Do not end in a period — this is a title/subject
 
-- Prefix the subject with its scope. See our [Pull Request Template](./.github/pull_request_template.md) for more examples.
+- Prefix the subject with its scope.
+
+In the pull request, explain the user-facing problem, the change, and how you verified it. Flag changes to published markup, styles, tokens, or controller APIs. For component changes, include any required updates to usage guidance and accessibility evidence.
 
 ## Documentation
 
-We also welcome improvements to the project documentation or to the existing docs. Please file an issue or pull request.
+Edit [public guidance](./apps/web/src/content/docs/) for instructions that appear on the reference site. Follow the [site authoring guide](./apps/web/README.md) and preview with `pnpm dev:web`. Use [Storybook](./apps/storybook/README.md) to demonstrate component states for development and testing.
 
 ## Policies
 
@@ -62,6 +100,4 @@ For information about our Security, Vulnerability, and Responsible Disclosure Po
 
 ## License
 
-This project is primarily licensed under the Apache 2.0 License, though see the [LICENSE](./LICENSE) for more details.
-
-All contributions to this project will be released under the Apache 2.0 License. By submitting a pull request or issue, you are agreeing to comply with this license. If there is some element of the pull request that is not or cannot be licensed this way, please explain the incompatibility in the pull request.
+CoDS is licensed under the [MIT License](./LICENSE). Third-party assets may have separate terms; check the [third-party license index](./packages/colorado-design-system/src/assets/licenses/THIRD-PARTY-LICENSES.md). Flag any licensing incompatibility in your pull request.
