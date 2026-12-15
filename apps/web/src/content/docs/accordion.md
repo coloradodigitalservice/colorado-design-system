@@ -11,30 +11,35 @@ accessibilityStatus: Automated accessibility checks (axe) pass for every preview
 
 ### When to use
 
-Use an accordion when content can be grouped into related, optional sections, such as supporting details. People can scan the section headings and open only the sections that matter to them.
+Use an accordion when people need specific pieces of information rather than reading a whole page linearly. Accordions can present a large amount of content in a limited vertical area when headings provide enough context to navigate, and can hide secondary information until it is needed.
 
 Don't use an accordion when:
 
 - Everyone needs to see the information, or people must read it in full to complete a task. Keep crucial information visible.
-- There are fewer than three sections, or there isn't enough content to warrant condensing. Use headings and keep the content visible.
+- There are three or fewer sections, or there isn't enough content to warrant condensing. Use headings and keep the content visible.
+- People need to see or compare information from multiple sections simultaneously to complete a task.
+- The list of collapsed headings requires significant scrolling. Split the content across pages or tabs instead.
+- You are presenting complex questions or large forms, or the volume of hidden content would negatively affect page load times.
 - The goal is navigation. Use links or another page structure instead.
 - You are writing FAQs. Consider organizing the information around what people need to do instead.
+- Accordions add cognitive load and interaction cost: people must decide which headings to open.
 
 Choose a variant that fits the surrounding page:
 
-| Variant            | Use when                                                                                                        |
-| ------------------ | --------------------------------------------------------------------------------------------------------------- |
-| Bordered (default) | The accordion is a standalone container, especially on dense pages, complex forms, or data-heavy content.       |
-| Borderless         | The accordion is the main content on a clean page and should look minimal and integrated, such as in a sidebar. |
-| White              | The accordion sits on a section or page with a background other than white.                                     |
+| Variant            | Use when                                                                                                                                     |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bordered (default) | The accordion is a standalone container, especially on dense pages, complex forms, or data-heavy content.                                    |
+| Borderless         | The accordion is the main content on a clean page and should look minimal and integrated, such as simple FAQs, marketing pages, or sidebars. |
+| White              | The accordion sits on a section or page with a background other than white.                                                                  |
 
-By default, people can keep multiple sections open so they can compare information.
+By default, people can keep multiple sections open.
 
 ### Writing for accordions
 
 - Keep crucial information outside collapsed sections.
 - Keep the hierarchy flat. Use simple content and links, and avoid tables, subheadings, complex structures, and nested accordions inside sections.
 - Write clear, descriptive headings in sentence case using fewer than seven words. Keep them short enough to avoid wrapping.
+- If clear heading text is hard to write, reconsider how the content is divided.
 - Consider simplifying the content, separating it with headings, splitting it across pages, or linking to sections on the same page.
 
 ### Accessibility for accordions

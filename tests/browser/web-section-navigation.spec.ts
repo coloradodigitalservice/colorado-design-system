@@ -6,13 +6,12 @@ test('foundation and component pages show their own navigation and section links
   await page.goto('/typography/');
   const sidebar = page.getByRole('navigation', { name: 'Documentation' });
   const sidebarMenu = sidebar.locator('details:visible');
-  await expect(
-    sidebarMenu.getByText('Foundations', { exact: true }),
-  ).toBeVisible();
+  await expect(sidebar.locator('summary:visible')).toHaveCount(0);
   await expect(
     sidebar.getByRole('link', { name: 'Typography' }),
   ).toHaveAttribute('aria-current', 'page');
   await expect(sidebar.getByRole('link', { name: 'Accordion' })).toHaveCount(0);
+  await expect(sidebar.getByRole('link', { name: 'Logos' })).toHaveCount(0);
   await expect(
     page.getByRole('navigation', { name: 'Page sections' }).getByRole('link', {
       name: 'Type specimens',
@@ -20,12 +19,13 @@ test('foundation and component pages show their own navigation and section links
   ).toHaveAttribute('href', '#type-specimens');
 
   await page.goto('/accordion/');
-  await expect(
-    sidebarMenu.getByText('Components', { exact: true }),
-  ).toBeVisible();
+  await expect(sidebar.locator('summary:visible')).toHaveCount(0);
   await expect(
     sidebar.getByRole('link', { name: 'Accordion' }),
   ).toHaveAttribute('aria-current', 'page');
+  await expect(
+    sidebar.getByRole('link', { name: 'Side Navigation' }),
+  ).toHaveAttribute('href', '/side-navigation/');
   await expectAccessible(page, testInfo, '.cods-docs-nav');
   await expect(sidebar.getByRole('link', { name: 'Typography' })).toHaveCount(
     0,

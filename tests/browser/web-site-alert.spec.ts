@@ -13,20 +13,20 @@ test.beforeEach(async ({ page }) => {
   await routeBuiltFiles(page, 'web');
 });
 
-test('hero and page sections link to the site alert documentation', async ({
+test('page heading and section links follow the site alert documentation outline', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/site-alert/');
   const main = page.getByRole('main');
-  const hero = main.locator(':scope > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+  const heading = main.locator('.cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText(
     'Site Alert',
   );
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'A sitewide informational, warning, or emergency notice shown above the page header.',
   );
-  await expect(main.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(main.locator('article .cods-docs-lead')).toHaveCount(0);
 
   const sections = [
     ['Component preview', 'component-preview'],

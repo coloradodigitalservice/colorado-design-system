@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { siteLinkAttributes } from '../lib/site-links.mjs';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+const { href, ...attributes } = Astro.props;
+---
+
+<a href={href} {...attributes} {...siteLinkAttributes(href)}>
+  <slot />
+</a>

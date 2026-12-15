@@ -19,6 +19,31 @@ const states = [
   'disabled',
 ];
 
+test('site links distinguish external web destinations from internal links and email', async ({
+  page,
+}) => {
+  for (const path of ['/', '/grids-spacing/', '/in-page-alert/']) {
+    await page.goto(path);
+    const external = page.locator(
+      'main a[href^="https:"]:not([data-cods-docs-preview] a), .cods-docs-footer a[href^="https:"]',
+    );
+    expect(await external.count()).toBeGreaterThan(0);
+    for (const link of await external.all()) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+      await expect(link).toHaveAccessibleDescription('Opens in a new tab');
+    }
+    await expect(
+      page.locator(
+        'a:is([href^="/"], [href^="#"], [href^="mailto:"])[target="_blank"]',
+      ),
+    ).toHaveCount(0);
+  }
+  await expect(
+    page.locator('[data-cods-docs-preview] a').first(),
+  ).not.toHaveAttribute('target');
+});
+
 test('reference site styles content links without replacing navigation component styles', async ({
   page,
 }) => {
@@ -110,19 +135,19 @@ test('link page follows the component page outline', async ({
   await expectAccessible(page, testInfo);
 });
 
-test('Link page uses the shared Hero and section navigation', async ({
+test('Link page uses the shared page heading and section navigation', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/link/');
-  const hero = page.locator('main > .cods-hero');
+  const heading = page.locator('main .cods-docs-page-heading');
   await expect(
-    hero.getByRole('heading', { level: 1, name: 'Link' }),
+    heading.getByRole('heading', { level: 1, name: 'Link' }),
   ).toBeVisible();
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'Native navigation links with inline, standalone, and external variants.',
   );
-  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(1);
   const toc = page.getByRole('navigation', { name: 'Page sections' });
   for (const [name, id] of [
     ['Component preview', 'component-preview'],

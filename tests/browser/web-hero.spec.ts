@@ -97,14 +97,14 @@ test('hero page follows the component page outline', async ({
   await expectAccessible(page, testInfo, 'article');
 });
 
-test('Hero page has a page Hero and working section navigation', async ({
+test('Hero documentation has a page heading and working section navigation', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/hero/');
-  const pageHero = page.locator('main > .cods-hero');
-  await expect(pageHero.getByRole('heading', { level: 1 })).toHaveText('Hero');
-  const description = await pageHero.locator('.cods-hero__intro').innerText();
+  const heading = page.locator('.cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText('Hero');
+  const description = await heading.locator('.cods-docs-lead').innerText();
   expect(description.trim()).not.toBe('');
   await expect(page.locator('article')).not.toContainText(description);
 

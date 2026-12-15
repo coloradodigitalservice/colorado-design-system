@@ -1,5 +1,12 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.37
+
+### Patch Changes
+
+- 9a08fda: Add experimental USWDS-based Side Navigation.
+- @colorado-digital-service/colorado-design-tokens@0.3.37
+
 ## 0.3.36
 
 ### Patch Changes

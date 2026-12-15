@@ -1,5 +1,23 @@
 import { test, expect, expectAccessible } from './fixtures.js';
 
+test('pointer focus uses the Colorado ring on the logo and navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/about/');
+  for (const selector of ['.cods-header__home', '.cods-header__link']) {
+    const link = page.locator(`#top ${selector}`).first();
+    await link.hover();
+    await page.mouse.down();
+    // WebKit does not focus links on pointer down on every platform.
+    await link.focus();
+    await expect(link).toHaveCSS('outline-style', 'solid');
+    await expect(link).toHaveCSS('outline-color', 'rgb(23, 59, 179)');
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+  }
+});
+
 test('the site header is the Header component on every page', async ({
   page,
 }, testInfo) => {
@@ -118,9 +136,9 @@ test('the documentation follows the component page structure', async ({
 }) => {
   await page.goto('/header/');
   const main = page.getByRole('main');
-  const hero = main.locator(':scope > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Header');
-  const intro = hero.locator('.cods-hero__intro');
+  const heading = main.locator('.cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText('Header');
+  const intro = heading.locator('.cods-docs-lead');
   await expect(intro).not.toBeEmpty();
   await expect(
     main.getByText(await intro.innerText(), { exact: true }),

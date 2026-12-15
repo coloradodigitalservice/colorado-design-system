@@ -4,11 +4,11 @@ test('tooltip documentation renders working examples and canonical markup', asyn
   page,
 }, testInfo) => {
   await page.goto('/tooltip/');
-  const hero = page.locator('main .cods-hero');
+  const heading = page.locator('main .cods-docs-page-heading');
   await expect(
-    hero.getByRole('heading', { name: 'Tooltip', exact: true, level: 1 }),
+    heading.getByRole('heading', { name: 'Tooltip', exact: true, level: 1 }),
   ).toBeVisible();
-  const intro = hero.locator('.cods-hero__intro');
+  const intro = heading.locator('.cods-docs-lead');
   await expect(intro).toContainText('Keep essential information visible');
   await expect(page.getByRole('article')).not.toContainText(
     await intro.innerText(),

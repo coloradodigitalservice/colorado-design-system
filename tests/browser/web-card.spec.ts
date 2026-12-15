@@ -48,9 +48,9 @@ for (const card of pages)
   }, testInfo) => {
     await page.goto(card.path);
     const main = page.locator('main');
-    const heroDescription = await main.locator('.cods-hero__intro').innerText();
-    expect(heroDescription.trim()).not.toBe('');
-    await expect(main.locator('article')).not.toContainText(heroDescription);
+    const introDescription = await main.locator('.cods-docs-lead').innerText();
+    expect(introDescription.trim()).not.toBe('');
+    await expect(main.locator('article')).not.toContainText(introDescription);
     expect(await main.locator('h2').allTextContents()).toEqual([
       'Component preview',
       'Component code',

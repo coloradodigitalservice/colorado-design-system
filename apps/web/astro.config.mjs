@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { siteLinkAttributes } from './src/lib/site-links.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { codsIcons } from '@colorado-digital-service/colorado-design-system/icons/vite';
 
@@ -17,6 +18,11 @@ export default defineConfig({
             filter: ['a'],
             visit(node, context) {
               if (typeof node.properties.href !== 'string') return;
+              for (const [key, value] of Object.entries(
+                siteLinkAttributes(node.properties.href),
+              )) {
+                context.setProperty(node, key, value);
+              }
               const existing = node.properties.className;
               const classes = Array.isArray(existing)
                 ? existing

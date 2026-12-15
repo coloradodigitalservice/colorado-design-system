@@ -29,13 +29,13 @@ test('language selector page follows the component page outline', async ({
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/language-selector/');
   const main = page.getByRole('main');
-  const hero = main.locator(':scope > .cods-hero');
+  const heading = main.locator('.cods-docs-page-heading');
   const description = 'Links to available language versions of a page.';
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText(
     'Language Selector',
   );
   await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(description);
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(description);
   await expect(main.getByText(description, { exact: true })).toHaveCount(1);
 
   const navigation = main.getByRole('navigation', { name: 'Page sections' });
@@ -63,7 +63,7 @@ test('language selector page follows the component page outline', async ({
 
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/language-selector/');
-  await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(heading.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(main.locator('h2')).toHaveText(sections.map(([label]) => label));
   const subheadings = await main.locator('h3').allTextContents();
   for (const heading of [

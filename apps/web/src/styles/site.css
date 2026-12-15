@@ -66,6 +66,13 @@ body {
   outline: none;
 }
 
+/* Replace USWDS fallback rings without overriding component-specific focus styles. */
+@layer cods.base {
+  :focus {
+    outline-color: var(--cods-color-bg-action-focus);
+  }
+}
+
 a:where(
     :not(.cods-link, .cods-breadcrumbs__link, .cods-site-alert__link)
   ):focus-visible {
@@ -115,6 +122,19 @@ main h1 {
   max-width: 100%;
 }
 
+.cods-docs-page-heading {
+  margin-block-end: var(--cods-space-xl);
+}
+
+.cods-docs-lead {
+  font-size: var(--cods-font-size-mobile-body-lg);
+  line-height: var(--cods-line-height-mobile-body-lg);
+}
+
+.cods-docs-lead .cods-link {
+  font-size: inherit;
+}
+
 .cods-hero__intro .cods-link {
   color: inherit;
   font-size: inherit;
@@ -148,8 +168,17 @@ main h1 {
 }
 
 @media (width >= 48rem) {
+  .cods-docs-lead {
+    font-size: var(--cods-font-size-desktop-body-lg);
+    line-height: var(--cods-line-height-desktop-body-lg);
+  }
+
   .cods-docs-grid {
     grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  }
+
+  .cods-docs-grid--no-sidebar {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cods-docs-sidebar--mobile {
@@ -160,7 +189,7 @@ main h1 {
     display: block;
   }
 
-  .cods-docs-nav-browse {
+  .cods-docs-sidebar--desktop > summary {
     display: none;
   }
 }

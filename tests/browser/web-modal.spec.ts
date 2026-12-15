@@ -7,8 +7,8 @@ test('page presents the preview, status, guidance and specifications', async ({
   page,
 }) => {
   await page.goto('/modal/');
-  await expect(page.locator('.cods-hero__heading')).toHaveText('Modal');
-  await expect(page.locator('.cods-hero__intro')).toContainText(
+  await expect(page.locator('.cods-docs-page-heading h1')).toHaveText('Modal');
+  await expect(page.locator('.cods-docs-lead')).toContainText(
     'before continuing',
   );
   await expect(page.locator('article .cods-docs-lead')).toHaveCount(0);
