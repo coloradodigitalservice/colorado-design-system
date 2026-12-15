@@ -1,6 +1,6 @@
 ---
 title: In-Page Alert
-description: Contextual information, success, warning, and urgent notices.
+description: Contextual information, warnings, and urgent notices.
 navLabel: In-Page Alert
 order: 19
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=2769-6573
@@ -11,7 +11,7 @@ accessibilityStatus: Automated accessibility checks (axe) pass for every preview
 
 ### When to use
 
-Use an in-page alert beside the form, task, or section its message concerns, such as requirements to review before starting, confirmation that a step is complete, or a problem that needs attention.
+Use an in-page alert beside the form, task, or section its message concerns, such as requirements to review before starting or a problem that needs attention.
 
 Don't use an in-page alert when:
 
@@ -21,12 +21,11 @@ Don't use an in-page alert when:
 
 Choose the severity that matches the message:
 
-| Variant | Use when                               | Don't use when                      |
-| ------- | -------------------------------------- | ----------------------------------- |
-| Info    | Explaining requirements or context.    | The message is a warning.           |
-| Success | Confirming a task or step is complete. | The task still needs action.        |
-| Warning | A condition needs attention.           | The message is urgent.              |
-| Urgent  | Rare, time-sensitive service news.     | The message is routine. Use rarely. |
+| Variant | Use when                            | Don't use when                      |
+| ------- | ----------------------------------- | ----------------------------------- |
+| Info    | Explaining requirements or context. | The message is a warning.           |
+| Warning | A condition needs attention.        | The message is urgent.              |
+| Urgent  | Rare, time-sensitive service news.  | The message is routine. Use rarely. |
 
 Add a heading when the message is longer than about two lines. Without a heading, the alert uses a compact layout with a smaller icon. The icon can be removed when it would repeat nearby content; the severity wording stays.
 
@@ -57,7 +56,6 @@ Pair each CoDS class with its USWDS class. The `usa-*` classes are the upstream 
 | Class                                         | Use                                                                            |
 | --------------------------------------------- | ------------------------------------------------------------------------------ |
 | `cods-in-page-alert cods-in-page-alert--info` | Info alert (default); pair with `usa-alert usa-alert--info`.                   |
-| `cods-in-page-alert--success`                 | Success alert; pair with `usa-alert--success`.                                 |
 | `cods-in-page-alert--warning`                 | Warning alert; pair with `usa-alert--warning`.                                 |
 | `cods-in-page-alert--urgent`                  | Urgent alert; pair with `usa-alert--error`.                                    |
 | `cods-in-page-alert--no-icon`                 | Removes the decorative icon and its space; pair with `usa-alert--no-icon`.     |
@@ -74,17 +72,17 @@ Load `@colorado-digital-service/colorado-design-tokens/tokens.css` and `@colorad
 
 ### Announcing dynamic updates
 
-| When the message appears                                   | Role                | Application responsibility                                                   |
-| ---------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------- |
-| Initial page render                                        | No live-region role | Place it near the relevant content.                                          |
-| Nonurgent update after load (info, success, most warnings) | `role="status"`     | Mount an empty region first, then update its content. Announced politely.    |
-| Urgent update that needs immediate attention               | `role="alert"`      | Mount an empty region first, then update its content. Announced assertively. |
+| When the message appears                          | Role                | Application responsibility                                                   |
+| ------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------- |
+| Initial page render                               | No live-region role | Place it near the relevant content.                                          |
+| Nonurgent update after load (info, most warnings) | `role="status"`     | Mount an empty region first, then update its content. Announced politely.    |
+| Urgent update that needs immediate attention      | `role="alert"`      | Mount an empty region first, then update its content. Announced assertively. |
 
 Severity alone doesn't decide announcement urgency. A live region inserted with its content already in place may not be announced, so render the empty region with the page and fill it later:
 
 ```html
 <div
-  class="usa-alert usa-alert--success cods-in-page-alert cods-in-page-alert--success"
+  class="usa-alert usa-alert--info cods-in-page-alert cods-in-page-alert--info"
   role="status"
 >
   <div class="usa-alert__body cods-in-page-alert__body">
@@ -108,7 +106,7 @@ Set these on the root to adjust the approved token-based styling:
 | `--cods-in-page-alert-icon-size`  | Icon size, `space.xl`                              |
 | `--cods-in-page-alert-inset`      | Icon inset from the leading edge, `space.sm`       |
 
-Success, Warning, and Urgent set the background and accent to their matching `bg-alert-*` and `border-alert-*` tokens. Keep text, links, icons, and focus readable when you override them.
+Warning and Urgent set the background and accent to their matching `bg-alert-*` and `border-alert-*` tokens. Keep text, links, icons, and focus readable when you override them.
 
 ### Limitations
 

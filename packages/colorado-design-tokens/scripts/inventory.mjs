@@ -90,6 +90,7 @@ export function validateComponentInventory(
   for (const component of [
     ...inventory.components,
     ...(inventory.sharedFoundations ?? []),
+    ...(inventory.experimentalComponents ?? []),
   ]) {
     if (names.has(component.name))
       throw new Error(`Duplicate inventory component: ${component.name}`);
@@ -98,7 +99,9 @@ export function validateComponentInventory(
       (component.name === 'Maps' &&
         component.designCoverage === 'reference-only') ||
       (component.name === 'Videos' &&
-        component.designCoverage === 'design-incomplete');
+        component.designCoverage === 'design-incomplete') ||
+      (inventory.experimentalComponents?.includes(component) &&
+        component.designCoverage === 'upstream-only');
     if (!component.tokens.length && !incomplete)
       throw new Error(
         `${component.name}: specify token dependencies or an explicit design gap`,

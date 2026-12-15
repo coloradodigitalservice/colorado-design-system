@@ -1,0 +1,14 @@
+---
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/side-navigation.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/side-navigation.json';
+import ComponentPreview from './ComponentPreview.astro';
+---
+
+<ComponentPreview
+  displayName={metadata.displayName}
+  examples={examples.examples}
+  variants={[
+    { state: 'default', label: 'Default' },
+    { state: 'long-content', label: 'Long labels' },
+  ]}
+/>

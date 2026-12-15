@@ -125,7 +125,7 @@ approved logo by changing three things in the logo link:
 The header scales any logo to at most 48px tall and the available width, so no
 CSS changes are needed. Keep the image's `alt` empty: the link's `aria-label`
 names it once. Use only logos your agency is approved to use; see
-[Logos](../logos/) for brand rules.
+[State branding guidance](https://dcs.colorado.gov/ids/state-branding) for brand rules.
 
 ### Use the package
 

@@ -13,7 +13,7 @@ test('checkbox page follows the component page outline', async ({
   const main = page.locator('main');
   await expect(
     main
-      .locator('.cods-hero__intro')
+      .locator('.cods-docs-lead')
       .getByRole('link', { name: 'Radio Buttons' }),
   ).toHaveAttribute('href', '../radio/');
   expect(await main.locator('h2').allTextContents()).toEqual([

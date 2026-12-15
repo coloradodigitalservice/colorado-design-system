@@ -41,17 +41,17 @@ test('select page follows the component page outline', async ({
   await expectAccessible(page, testInfo);
 });
 
-test('select page includes the shared hero and working section navigation', async ({
+test('select page includes the shared page heading and working section navigation', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/select/');
-  const hero = page.locator('main > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Select');
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  const heading = page.locator('main .cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText('Select');
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'A native single-choice dropdown with a visible label, hint, and validation message.',
   );
-  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(1);
   const navigation = page.getByRole('navigation', { name: 'Page sections' });
   const sections = [
     ['Component preview', 'component-preview'],

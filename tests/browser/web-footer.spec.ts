@@ -94,17 +94,17 @@ test('footer page follows the component page outline', async ({
   await expectAccessible(page, testInfo);
 });
 
-test('footer page has a Hero and working section navigation', async ({
+test('footer page has a heading and working section navigation', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/footer/');
-  const hero = page.locator('main > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Footer');
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  const heading = page.locator('main .cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText('Footer');
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'Colorado-themed full and compact site footers.',
   );
-  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(page.locator('article .cods-docs-lead')).toHaveCount(0);
 
   const navigation = page.getByRole('navigation', { name: 'Page sections' });
   const sections = [

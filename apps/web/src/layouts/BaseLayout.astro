@@ -4,6 +4,7 @@ import '@colorado-digital-service/colorado-design-tokens/tokens.css';
 import '@colorado-digital-service/colorado-design-system/styles.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteSideNavigation from '../components/SiteSideNavigation.astro';
 import '../styles/site.css';
 
 interface Props {
@@ -14,26 +15,15 @@ interface Props {
 }
 
 const { title, description, headings = [], landing = false } = Astro.props;
-const docs = (await getCollection('docs')).sort(
-  (a, b) =>
-    a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
-);
+const docs = await getCollection('docs', ({ data }) => !data.draft);
 const baseUrl = import.meta.env.BASE_URL;
 const pathname = Astro.url.pathname.startsWith(baseUrl)
   ? `/${Astro.url.pathname.slice(baseUrl.length)}`
   : Astro.url.pathname;
 const currentId = pathname.replace(/^\/+|\/+$/g, '');
 const currentDoc = docs.find((entry) => entry.id === currentId);
-const section =
-  currentId === 'getting-started' ? undefined : currentDoc?.data.section;
-const sectionDocs = section
-  ? docs
-      .filter(
-        (entry) =>
-          entry.data.section === section && entry.id !== 'getting-started',
-      )
-      .sort((a, b) => a.data.navLabel.localeCompare(b.data.navLabel))
-  : docs;
+const showHero = currentId === 'getting-started';
+const section = showHero ? undefined : currentDoc?.data.section;
 const breadcrumbParent =
   section === 'component'
     ? { label: 'Components', href: `${baseUrl}components/` }
@@ -42,9 +32,11 @@ const breadcrumbParent =
           label: 'Design System Foundations',
           href: `${baseUrl}components/#foundations`,
         }
-      : currentId
-        ? { label: 'Home', href: baseUrl }
-        : undefined;
+      : undefined;
+const breadcrumbAncestors = [
+  { label: 'Home', href: baseUrl },
+  ...(breadcrumbParent ? [breadcrumbParent] : []),
+];
 const inPageHeadings =
   section === 'component' ||
   [
@@ -74,87 +66,86 @@ const inPageHeadings =
       Skip to main content
     </a>
     <SiteHeader pathname={pathname} />
+    <span hidden id="cods-new-tab">
+      Opens in a new tab
+    </span>
     <main id="main-content" class="cods-docs-main" tabindex="-1">
       {landing ? (
         <slot />
       ) : (
         <>
-          <div class="cods-hero">
-            <div class="cods-hero__content">
-              <nav class="cods-hero__breadcrumbs" aria-label="Breadcrumb">
-                <ol class="cods-hero__breadcrumb-list">
-                  {breadcrumbParent && (
+          {showHero ? (
+            <div class="cods-hero">
+              <div class="cods-hero__content">
+                <nav class="cods-hero__breadcrumbs" aria-label="Breadcrumb">
+                  <ol class="cods-hero__breadcrumb-list">
                     <li class="cods-hero__breadcrumb-item">
-                      <a href={breadcrumbParent.href}>
-                        {breadcrumbParent.label}
+                      <a href={baseUrl}>Home</a>
+                    </li>
+                    <li class="cods-hero__breadcrumb-item" aria-current="page">
+                      {title}
+                    </li>
+                  </ol>
+                </nav>
+                <h1 class="cods-hero__heading">{title}</h1>
+                <p class="cods-hero__intro">
+                  <slot name="intro">{description}</slot>
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div class="cods-docs-container padding-top-2">
+              <nav
+                class="usa-breadcrumb cods-breadcrumbs"
+                aria-label="Breadcrumb"
+              >
+                <ol class="usa-breadcrumb__list cods-breadcrumbs__list">
+                  {breadcrumbAncestors.map(({ href, label }, index) => (
+                    <li class="usa-breadcrumb__list-item cods-breadcrumbs__item">
+                      <a
+                        class="usa-breadcrumb__link cods-breadcrumbs__link"
+                        href={href}
+                      >
+                        {index === breadcrumbAncestors.length - 1 ? (
+                          <>
+                            <span class="cods-breadcrumbs__previous">
+                              Previous level:{' '}
+                            </span>
+                            <span class="cods-breadcrumbs__ancestor">
+                              {label}
+                            </span>
+                          </>
+                        ) : (
+                          <span>{label}</span>
+                        )}
                       </a>
                     </li>
-                  )}
-                  <li class="cods-hero__breadcrumb-item" aria-current="page">
-                    {title}
+                  ))}
+                  <li
+                    class="usa-breadcrumb__list-item cods-breadcrumbs__item usa-current"
+                    aria-current="page"
+                  >
+                    <span>{title}</span>
                   </li>
                 </ol>
               </nav>
-              <h1 class="cods-hero__heading">{title}</h1>
-              <p class="cods-hero__intro">
-                <slot name="intro">{description}</slot>
-              </p>
             </div>
-          </div>
+          )}
           <div
             class:list={[
               'cods-docs-container',
               'cods-docs-grid',
+              { 'cods-docs-grid--no-sidebar': !section },
               { 'cods-docs-grid--with-toc': inPageHeadings.length >= 2 },
             ]}
           >
-            <nav class="cods-docs-nav" aria-label="Documentation">
-              {['mobile', 'desktop'].map((viewport) => (
-                <details
-                  class={`cods-docs-sidebar--${viewport}`}
-                  open={viewport === 'desktop'}
-                  data-cods-docs-sidebar
-                >
-                  <summary class="cods-docs-nav-title">
-                    <span class="cods-docs-nav-browse">Browse </span>
-                    <span>
-                      {section === 'foundation'
-                        ? 'Foundations'
-                        : section === 'component'
-                          ? 'Components'
-                          : 'Documentation'}
-                    </span>
-                  </summary>
-                  <ul class="usa-sidenav">
-                    {!section && (
-                      <li>
-                        <a
-                          href={baseUrl}
-                          aria-current={pathname === '/' ? 'page' : undefined}
-                        >
-                          Overview
-                        </a>
-                      </li>
-                    )}
-                    {sectionDocs.map((entry) => (
-                      <li class="usa-sidenav__item">
-                        <a
-                          href={`${baseUrl}${entry.id}/`}
-                          class:list={[
-                            { 'usa-current': pathname === `/${entry.id}/` },
-                          ]}
-                          aria-current={
-                            pathname === `/${entry.id}/` ? 'page' : undefined
-                          }
-                        >
-                          {entry.data.navLabel}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ))}
-            </nav>
+            {section && (
+              <SiteSideNavigation
+                docs={docs}
+                section={section}
+                currentId={currentId}
+              />
+            )}
             {inPageHeadings.length >= 2 && (
               <nav
                 class="usa-in-page-nav cods-in-page-navigation cods-docs-toc"
@@ -179,6 +170,14 @@ const inPageHeadings =
               </nav>
             )}
             <div class="cods-docs-page-content">
+              {!showHero && (
+                <div class="usa-prose cods-docs-page-heading">
+                  <h1>{title}</h1>
+                  <p class="cods-docs-lead">
+                    <slot name="intro">{description}</slot>
+                  </p>
+                </div>
+              )}
               <slot />
             </div>
           </div>

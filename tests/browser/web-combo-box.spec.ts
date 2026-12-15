@@ -9,10 +9,12 @@ test('combo box page follows the component page outline', async ({
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/combo-box/');
   const main = page.locator('main');
-  await expect(main.locator('.cods-hero h1')).toHaveText('Combo Box');
-  const heroDescription = await main.locator('.cods-hero__intro').innerText();
-  expect(heroDescription.trim()).not.toBe('');
-  await expect(main.locator('article')).not.toContainText(heroDescription);
+  await expect(main.locator('.cods-docs-page-heading h1')).toHaveText(
+    'Combo Box',
+  );
+  const introDescription = await main.locator('.cods-docs-lead').innerText();
+  expect(introDescription.trim()).not.toBe('');
+  await expect(main.locator('article')).not.toContainText(introDescription);
   expect(await main.locator('h2').allTextContents()).toEqual([
     'Component preview',
     'Component code',

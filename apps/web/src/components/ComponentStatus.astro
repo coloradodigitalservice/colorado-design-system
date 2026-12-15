@@ -1,4 +1,5 @@
 ---
+import SiteLink from './SiteLink.astro';
 /**
  * Component Status for a hardened component page. Maturity and the USWDS
  * basis come from package metadata; the accessibility statement comes from
@@ -42,9 +43,9 @@ const upstream = metadata.uswdsEquivalent
       {upstream ? (
         <>
           {metadata.displayName} is based on{' '}
-          <a class="usa-link cods-link" href={upstream}>
-            USWDS {metadata.uswdsVersion} {metadata.displayName}
-          </a>
+          <SiteLink class="usa-link cods-link" href={upstream}>
+            {`USWDS ${metadata.uswdsVersion} ${metadata.displayName}`}
+          </SiteLink>
           .
         </>
       ) : (
@@ -53,12 +54,12 @@ const upstream = metadata.uswdsEquivalent
     </li>
   </ul>
   <p>
-    <a class="usa-link cods-link" href={evidence}>
+    <SiteLink class="usa-link cods-link" href={evidence}>
       Accessibility evidence
-    </a>{' '}
+    </SiteLink>{' '}
     ·{' '}
-    <a class="usa-link cods-link" href={source}>
+    <SiteLink class="usa-link cods-link" href={source}>
       Component source
-    </a>
+    </SiteLink>
   </p>
 </section>

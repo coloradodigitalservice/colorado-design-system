@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteLink from '../components/SiteLink.astro';
 import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 const contacts = [
   {
@@ -11,7 +12,6 @@ const contacts = [
     href: 'https://chat.google.com/room/AAQALCYl7ZY?cls=7',
     iconHref: `${spriteUrl}#chat`,
     label: 'Join Community',
-    target: '_blank',
   },
 ];
 ---
@@ -38,17 +38,17 @@ const contacts = [
         The Colorado Design System is built by a community of designers,
         developers, product managers, and more from across the State of
         Colorado. It is administered by the{' '}
-        <a href="https://oit.colorado.gov/about-us/programs-initiatives/colorado-digital-service">
+        <SiteLink href="https://oit.colorado.gov/about-us/programs-initiatives/colorado-digital-service">
           Colorado Digital Service
-        </a>
+        </SiteLink>
         , and built using the Department of Personnel and Administration’s{' '}
-        <a href="https://dcs.colorado.gov/ids/digital-guidelines-and-design-system">
+        <SiteLink href="https://dcs.colorado.gov/ids/digital-guidelines-and-design-system">
           State of Colorado Digital Guidelines
-        </a>{' '}
+        </SiteLink>{' '}
         and{' '}
-        <a href="https://dcs.colorado.gov/ids/state-branding">
+        <SiteLink href="https://dcs.colorado.gov/ids/state-branding">
           State Branding Guidelines
-        </a>
+        </SiteLink>
         .
       </p>
     </section>
@@ -60,13 +60,11 @@ const contacts = [
         Contact Us
       </h2>
       <ul class="usa-list--unstyled grid-row grid-gap-3">
-        {contacts.map(({ href, iconHref, label, target }) => (
+        {contacts.map(({ href, iconHref, label }) => (
           <li class="usa-card cods-card cods-card--icon margin-top-1 margin-bottom-1 tablet:grid-col-6 desktop:grid-col-3">
-            <a
+            <SiteLink
               class="usa-card__container cods-card__container cods-card__link"
               href={href}
-              target={target}
-              rel={target ? 'noopener' : undefined}
             >
               <span class="cods-card__icon">
                 <svg
@@ -80,13 +78,8 @@ const contacts = [
                   <use href={iconHref}></use>
                 </svg>
               </span>
-              <span class="cods-card__icon-title">
-                {label}
-                {target && (
-                  <span class="usa-sr-only"> (opens in a new tab)</span>
-                )}
-              </span>
-            </a>
+              <span class="cods-card__icon-title">{label}</span>
+            </SiteLink>
           </li>
         ))}
       </ul>
@@ -155,13 +148,13 @@ const contacts = [
         contributing, please email us at{' '}
         <a href="mailto:designsystem@state.co.us">designsystem@state.co.us</a>,
         then check out our{' '}
-        <a href="https://github.com/coloradodigitalservice/colorado-design-system#contributor-setup">
+        <SiteLink href="https://github.com/coloradodigitalservice/colorado-design-system#contributor-setup">
           contributor setup instructions
-        </a>{' '}
+        </SiteLink>{' '}
         and{' '}
-        <a href="https://github.com/coloradodigitalservice/colorado-design-system/issues">
+        <SiteLink href="https://github.com/coloradodigitalservice/colorado-design-system/issues">
           open issues
-        </a>
+        </SiteLink>
         .
       </p>
     </section>
@@ -175,18 +168,18 @@ const contacts = [
       <p>
         The Colorado Design System abides by the Colorado OIT Open Source Policy
         and all other relevant{' '}
-        <a href="https://oit.colorado.gov/standards-policies-guides">
+        <SiteLink href="https://oit.colorado.gov/standards-policies-guides">
           State of Colorado policies
-        </a>
+        </SiteLink>
         .
       </p>
       <p>
         The Colorado Design System could not exist without many open source
         projects and contributors. These projects and accompanying licenses are
         documented in our{' '}
-        <a href="https://github.com/coloradodigitalservice/colorado-design-system/tree/main">
+        <SiteLink href="https://github.com/coloradodigitalservice/colorado-design-system/tree/main">
           Github repository
-        </a>
+        </SiteLink>
         .
       </p>
     </section>

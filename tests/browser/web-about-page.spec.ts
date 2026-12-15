@@ -9,13 +9,13 @@ test('About page assembles the planned content and principles', async ({
     .getByRole('banner')
     .getByRole('navigation', { name: 'Primary' });
   await expect(nav.getByRole('link')).toHaveText([
-    'Design System Foundations',
+    'Getting Started',
     'Components',
     'About',
   ]);
   await expect(
-    nav.getByRole('link', { name: 'Design System Foundations' }),
-  ).toHaveAttribute('href', '/components/#foundations');
+    nav.getByRole('link', { name: 'Getting Started' }),
+  ).toHaveAttribute('href', '/getting-started/');
   await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute(
     'aria-current',
     'page',
@@ -42,9 +42,7 @@ test('About page assembles the planned content and principles', async ({
     'https://chat.google.com/room/AAQALCYl7ZY?cls=7',
   );
   await expect(community).toHaveAttribute('target', '_blank');
-  await expect(community).toHaveAccessibleName(
-    'Join Community (opens in a new tab)',
-  );
+  await expect(community).toHaveAccessibleDescription('Opens in a new tab');
   for (const [name, href] of [
     [
       'Colorado Digital Service',

@@ -11,13 +11,13 @@ test('the Hero and page navigation introduce and link to the documentation', asy
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/in-page-navigation/');
   const main = page.getByRole('main');
-  const hero = main.locator(':scope > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+  const heading = main.locator('.cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText(
     'In-Page Navigation',
   );
   const description =
     'Links that help people jump to sections on the current page.';
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(description);
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(description);
   await expect(main.getByText(description, { exact: true })).toHaveCount(1);
 
   const navigation = main.getByRole('navigation', { name: 'Page sections' });

@@ -34,6 +34,7 @@ import footerMetadata from '@colorado-digital-service/colorado-design-system/met
 import headerMetadata from '@colorado-digital-service/colorado-design-system/metadata/header.json';
 import inPageAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-alert.json';
 import inPageNavigationMetadata from '@colorado-digital-service/colorado-design-system/metadata/in-page-navigation.json';
+import sideNavigationMetadata from '@colorado-digital-service/colorado-design-system/metadata/side-navigation.json';
 import languageSelectorMetadata from '@colorado-digital-service/colorado-design-system/metadata/language-selector.json';
 import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
 import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
@@ -55,6 +56,7 @@ import TooltipExamples from '../components/TooltipExamples.astro';
 import ModalExamples from '../components/ModalExamples.astro';
 import modalMetadata from '@colorado-digital-service/colorado-design-system/metadata/modal.json';
 import InPageNavigationExamples from '../components/InPageNavigationExamples.astro';
+import SideNavigationExamples from '../components/SideNavigationExamples.astro';
 import LogoExample from '../components/LogoExample.astro';
 import RadiusExamples from '../components/RadiusExamples.astro';
 import ToastExamples from '../components/ToastExamples.astro';
@@ -63,7 +65,7 @@ import ColorExamples from '../components/ColorExamples.astro';
 import GridSpacingExamples from '../components/GridSpacingExamples.astro';
 
 export async function getStaticPaths() {
-  const docs = await getCollection('docs');
+  const docs = await getCollection('docs', ({ data }) => !data.draft);
   return docs.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
@@ -96,6 +98,7 @@ if (
     'search',
     'select',
     'site-alert',
+    'side-navigation',
     'tags',
     'toast',
     'tooltip',
@@ -274,6 +277,15 @@ if (entry.id === 'icon') {
         <InPageNavigationExamples />
         <ComponentStatus
           metadata={inPageNavigationMetadata}
+          accessibility={entry.data.accessibilityStatus!}
+        />
+      </>
+    )}
+    {entry.id === 'side-navigation' && (
+      <>
+        <SideNavigationExamples />
+        <ComponentStatus
+          metadata={sideNavigationMetadata}
           accessibility={entry.data.accessibilityStatus!}
         />
       </>

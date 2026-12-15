@@ -579,6 +579,17 @@ describe('component inventory completeness', () => {
       validateComponentInventory(inventory, catalog, implementations),
     ).toThrow('Icon: stylesheet dependency icon-size.small is undocumented');
   });
+  it('tracks experimental implementations separately from the approved inventory', async () => {
+    const inventory = await readInventory();
+    expect(inventory.components).toHaveLength(28);
+    expect(inventory.experimentalComponents[0].name).toBe('Side Navigation');
+    inventory.experimentalComponents = [];
+    expect(() =>
+      validateComponentInventory(inventory, catalog, implementations),
+    ).toThrow(
+      'Side Navigation: implemented component is absent from inventory',
+    );
+  });
   it('rejects empty token coverage without an explicit design gap', async () => {
     const inventory = await readInventory();
     inventory.components.find((entry) => entry.name === 'Modal').tokens = [];

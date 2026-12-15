@@ -60,9 +60,9 @@ test('breadcrumbs page follows the component page outline', async ({
 }, testInfo) => {
   await page.goto('/breadcrumbs/');
   const main = page.locator('main');
-  const heroDescription = await main.locator('.cods-hero__intro').innerText();
-  expect(heroDescription.trim()).not.toBe('');
-  await expect(main.locator('article')).not.toContainText(heroDescription);
+  const introDescription = await main.locator('.cods-docs-lead').innerText();
+  expect(introDescription.trim()).not.toBe('');
+  await expect(main.locator('article')).not.toContainText(introDescription);
   expect(await main.locator('h2').allTextContents()).toEqual([
     'Component preview',
     'Component code',
@@ -199,7 +199,7 @@ test('keyboard order, focus tokens, and link activation work without a controlle
   browserName,
 }) => {
   await page.goto('/breadcrumbs/');
-  const links = page.locator('.cods-breadcrumbs').first().getByRole('link');
+  const links = page.locator(preview('default')).getByRole('link');
   const next =
     process.platform === 'darwin' && browserName === 'webkit'
       ? 'Alt+Tab'
@@ -282,7 +282,9 @@ test('all ancestors and current text remain available without CSS and JavaScript
     for (const item of await page.locator('.cods-breadcrumbs__item').all())
       await expect(item).toBeVisible();
     await expect(
-      page.locator('.cods-breadcrumbs [aria-current="page"]'),
+      page.locator(
+        '[data-cods-docs-preview] .cods-breadcrumbs [aria-current="page"]',
+      ),
     ).toHaveCount(3);
   } finally {
     await context.close();

@@ -9,19 +9,18 @@ test('components directory lists foundations and components in order', async ({
   ).toBeVisible();
   const sections = page.getByRole('main').locator('section');
   await expect(sections).toHaveCount(2);
-  await expect(sections.nth(0).locator('.usa-card')).toHaveCount(8);
-  await expect(sections.nth(0).locator('a.cods-card__link')).toHaveCount(8);
+  await expect(sections.nth(0).locator('.usa-card')).toHaveCount(7);
+  await expect(sections.nth(0).locator('a.cods-card__link')).toHaveCount(7);
   await expect(
     page.getByRole('main').getByText('Card text', { exact: true }),
   ).toHaveCount(0);
-  await expect(sections.nth(1).locator('.usa-card')).toHaveCount(27);
+  await expect(sections.nth(1).locator('.usa-card')).toHaveCount(28);
   await expect(sections.nth(0).locator('h3')).toHaveText([
     'Color',
     'Elevation',
     'Focus States',
     'Grids & Spacing',
     'Icons',
-    'Logos',
     'Radius',
     'Typography',
   ]);
@@ -49,6 +48,7 @@ test('components directory lists foundations and components in order', async ({
     'Select (Dropdown)',
     'Search',
     'Site Alert',
+    'Side Navigation',
     'Tags',
     'Toasts',
     'Videos',
@@ -77,7 +77,10 @@ test('components directory lists foundations and components in order', async ({
   ).toHaveAttribute('href', '/search/');
   await expect(
     sections.nth(0).getByRole('link', { name: /^Logos/ }),
-  ).toHaveAttribute('href', '/logos/');
+  ).toHaveCount(0);
+  await expect(
+    sections.nth(1).getByRole('link', { name: /^Side Navigation/ }),
+  ).toHaveAttribute('href', '/side-navigation/');
   await expect(
     sections.nth(1).getByRole('link', { name: /^Card / }),
   ).toHaveAttribute('href', /^\/card(?:-default)?\/$/);
@@ -102,6 +105,19 @@ test('components directory lists foundations and components in order', async ({
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
     const cards = sections.nth(0).locator('.usa-card__container');
+    const rows = await sections
+      .locator('.usa-card__container')
+      .evaluateAll((items) =>
+        items.map((item) => {
+          const { top, height } = item.getBoundingClientRect();
+          return { top, height };
+        }),
+      );
+    const heights = new Map<number, number>();
+    for (const { top, height } of rows) {
+      if (!heights.has(top)) heights.set(top, height);
+      expect(height).toBe(heights.get(top));
+    }
     const first = await cards.nth(0).boundingBox();
     expect(first?.width).toBeGreaterThan(150);
     if (width === 1440) {
