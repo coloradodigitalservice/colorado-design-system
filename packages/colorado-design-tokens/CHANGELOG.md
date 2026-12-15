@@ -1,5 +1,9 @@
 # @colorado-digital-service/colorado-design-tokens
 
+## 0.3.37
+
+No changes in this release.
+
 ## 0.3.36
 
 No changes in this release.
