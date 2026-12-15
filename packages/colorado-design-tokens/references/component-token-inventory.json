@@ -1843,6 +1843,57 @@
     "border/bottom": "Decorative separator. Contrast depends on the actual underlying surface; opaque pair checks do not approve it.",
     "color/shadow": "Light-theme elevation; decorative, not a substitute for control boundaries or focus."
   },
+  "experimentalComponents": [
+    {
+      "name": "Side Navigation",
+      "source": "https://designsystem.digital.gov/components/side-navigation/",
+      "designCoverage": "upstream-only",
+      "tokens": [
+        "border.card-width",
+        "color.bg-action-focus",
+        "color.bg-surface-secondary",
+        "color.border-card-default",
+        "color.elevation-shadow",
+        "color.surface-nav-active",
+        "color.surface-nav-default",
+        "color.surface-nav-heel",
+        "color.text-primary",
+        "elevation.low-blur",
+        "elevation.low-spread",
+        "elevation.low-x",
+        "elevation.low-y",
+        "focus.ring-width",
+        "font.weight-semibold",
+        "radius.lg",
+        "space.2xs",
+        "space.sm",
+        "space.xs"
+      ],
+      "componentTokens": [],
+      "implementationDirectory": "side-navigation",
+      "implementationTokens": [
+        "border.card-width",
+        "color.bg-action-focus",
+        "color.bg-surface-secondary",
+        "color.border-card-default",
+        "color.elevation-shadow",
+        "color.surface-nav-active",
+        "color.surface-nav-default",
+        "color.surface-nav-heel",
+        "color.text-primary",
+        "elevation.low-blur",
+        "elevation.low-spread",
+        "elevation.low-x",
+        "elevation.low-y",
+        "focus.ring-width",
+        "font.weight-semibold",
+        "radius.lg",
+        "space.2xs",
+        "space.sm",
+        "space.xs"
+      ]
+    }
+  ],
   "sharedFoundations": [
     {
       "name": "Icon",

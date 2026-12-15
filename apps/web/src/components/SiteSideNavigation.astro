@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  docs: CollectionEntry<'docs'>[];
+  section: CollectionEntry<'docs'>['data']['section'];
+  currentId: string;
+}
+
+const { docs, section, currentId } = Astro.props;
+const entries = docs
+  .filter(
+    (entry) => entry.data.section === section && entry.id !== 'getting-started',
+  )
+  .sort((a, b) => a.data.navLabel.localeCompare(b.data.navLabel));
+---
+
+<nav class="cods-docs-nav cods-side-navigation" aria-label="Documentation">
+  {['mobile', 'desktop'].map((viewport) => (
+    <details
+      class={`cods-docs-sidebar--${viewport}`}
+      open={viewport === 'desktop'}
+      data-cods-docs-sidebar
+    >
+      <summary class="cods-docs-nav-title">
+        Browse
+        <span>{section === 'foundation' ? 'Foundations' : 'Components'}</span>
+      </summary>
+      <ul class="usa-sidenav cods-side-navigation__list">
+        {entries.map(({ id, data }) => (
+          <li class="usa-sidenav__item cods-side-navigation__item">
+            <a
+              href={`${import.meta.env.BASE_URL}${id}/`}
+              class:list={[
+                'cods-side-navigation__link',
+                { 'usa-current': id === currentId },
+              ]}
+              aria-current={id === currentId ? 'page' : undefined}
+            >
+              {data.navLabel}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ))}
+</nav>

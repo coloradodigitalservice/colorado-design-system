@@ -14,14 +14,14 @@ test('hero and page sections link to the alert documentation', async ({
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/in-page-alert/');
   const main = page.getByRole('main');
-  const hero = main.locator(':scope > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+  const heading = main.locator('.cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText(
     'In-Page Alert',
   );
-  await expect(hero.locator('.cods-hero__intro')).toContainText(
-    'Contextual information, success, warning, and urgent notices.',
+  await expect(heading.locator('.cods-docs-lead')).toContainText(
+    'Contextual information, warnings, and urgent notices.',
   );
-  await expect(main.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(main.locator('.cods-docs-lead')).toHaveCount(1);
   const navigation = page.getByRole('navigation', { name: 'Page sections' });
   for (const [label, id] of [
     ['Component preview', 'component-preview'],
@@ -64,7 +64,6 @@ test('in-page alert page follows the component page outline', async ({
 
   const states = [
     'info',
-    'success',
     'warning',
     'urgent',
     'without-heading',
@@ -95,7 +94,7 @@ test('in-page alert page follows the component page outline', async ({
     /\/in-page-alert\/accessibility\/in-page-alert\.evidence\.md$/,
   );
   // The public page omits localization guidance and the examples catalogue.
-  await expect(main).not.toContainText(/right-to-left|localization/i);
+  await expect(main).not.toContainText(/right-to-left|localization|success/i);
   await expect(page.locator('[data-cods-fixture-state]')).toHaveCount(0);
 
   expect(
@@ -106,7 +105,7 @@ test('in-page alert page follows the component page outline', async ({
   await expectAccessible(page, testInfo);
 });
 
-test('four severity colors, distinct shipped icons, and keyboard focus', async ({
+test('three severity colors, distinct shipped icons, and keyboard focus', async ({
   page,
   browserName,
 }) => {
@@ -114,13 +113,12 @@ test('four severity colors, distinct shipped icons, and keyboard focus', async (
   const masks: string[] = [];
   const backgrounds: string[] = [];
   const accents: string[] = [];
-  for (const variant of ['info', 'success', 'warning', 'urgent']) {
+  for (const variant of ['info', 'warning', 'urgent']) {
     const alert = page.locator(preview(variant));
     await expectPhosphorMask(
       alert.locator('.cods-in-page-alert__body'),
       {
         info: 'info',
-        success: 'check-circle',
         warning: 'warning',
         urgent: 'warning-circle',
       }[variant]!,
@@ -168,9 +166,9 @@ test('four severity colors, distinct shipped icons, and keyboard focus', async (
     await expect(link).toBeFocused();
     await expect(link).toHaveCSS('outline-width', '4px');
   }
-  expect(new Set(masks).size).toBe(4);
-  expect(new Set(backgrounds).size).toBe(4);
-  expect(new Set(accents).size).toBe(4);
+  expect(new Set(masks).size).toBe(3);
+  expect(new Set(backgrounds).size).toBe(3);
+  expect(new Set(accents).size).toBe(3);
 });
 
 test('320px reflow, forced colors, and reduced motion', async ({
@@ -189,7 +187,6 @@ test('320px reflow, forced colors, and reduced motion', async ({
   }
   for (const [state, icon] of [
     ['info', 'info'],
-    ['success', 'check-circle'],
     ['warning', 'warning'],
     ['urgent', 'warning-circle'],
   ]) {

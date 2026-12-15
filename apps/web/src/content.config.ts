@@ -10,6 +10,7 @@ const docs = defineCollection({
     navLabel: z.string().trim().min(1),
     order: z.number().int().nonnegative(),
     section: z.enum(['foundation', 'component']).default('component'),
+    draft: z.boolean().default(false),
     figma: z.url().optional(),
     // Evidence-backed accessibility statement for the Component Status block.
     accessibilityStatus: z.string().trim().min(1).optional(),

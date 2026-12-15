@@ -7,14 +7,14 @@ test('search page follows the component page outline and submits the entered que
 }, testInfo) => {
   await page.goto('/search/');
   const main = page.locator('main');
-  const hero = main.locator('.cods-hero');
+  const heading = main.locator('.cods-docs-page-heading');
   await expect(
-    hero.getByRole('heading', { name: 'Search', level: 1 }),
+    heading.getByRole('heading', { name: 'Search', level: 1 }),
   ).toBeVisible();
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'Let people search site content.',
   );
-  await expect(main.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(main.locator('.cods-docs-lead')).toHaveCount(1);
   const toc = page.getByRole('navigation', { name: 'Page sections' });
   const sections = [
     ['Component preview', 'component-preview'],
