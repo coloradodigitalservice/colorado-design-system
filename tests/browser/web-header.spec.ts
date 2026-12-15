@@ -118,9 +118,9 @@ test('the documentation follows the component page structure', async ({
 }) => {
   await page.goto('/header/');
   const main = page.getByRole('main');
-  const hero = main.locator(':scope > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Header');
-  const intro = hero.locator('.cods-hero__intro');
+  const heading = main.locator('.cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText('Header');
+  const intro = heading.locator('.cods-docs-lead');
   await expect(intro).not.toBeEmpty();
   await expect(
     main.getByText(await intro.innerText(), { exact: true }),

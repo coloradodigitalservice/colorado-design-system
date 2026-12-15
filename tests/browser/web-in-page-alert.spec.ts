@@ -14,14 +14,14 @@ test('hero and page sections link to the alert documentation', async ({
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/in-page-alert/');
   const main = page.getByRole('main');
-  const hero = main.locator(':scope > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+  const heading = main.locator('.cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText(
     'In-Page Alert',
   );
-  await expect(hero.locator('.cods-hero__intro')).toContainText(
+  await expect(heading.locator('.cods-docs-lead')).toContainText(
     'Contextual information, success, warning, and urgent notices.',
   );
-  await expect(main.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(main.locator('.cods-docs-lead')).toHaveCount(1);
   const navigation = page.getByRole('navigation', { name: 'Page sections' });
   for (const [label, id] of [
     ['Component preview', 'component-preview'],

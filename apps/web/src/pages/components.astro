@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const docs = await getCollection('docs');
+const docs = await getCollection('docs', ({ data }) => !data.draft);
 const descriptions = new Map(
   docs.map((entry) => [entry.id, entry.data.description]),
 );
@@ -13,7 +13,6 @@ const foundations = [
   ['Focus States', 'focus-states'],
   ['Grids & Spacing', 'grids-spacing'],
   ['Icons', 'icon'],
-  ['Logos', 'logos'],
   ['Radius', 'radius'],
   ['Typography', 'typography'],
 ];
@@ -41,6 +40,7 @@ const components = [
   ['Select (Dropdown)', 'select'],
   ['Search', 'search'],
   ['Site Alert', 'site-alert'],
+  ['Side Navigation', 'side-navigation'],
   ['Tags', 'tags'],
   ['Toasts', 'toast'],
   ['Videos', 'videos'],

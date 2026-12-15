@@ -4,12 +4,12 @@ test('native input states, labels, descriptions, focus, and reflow', async ({
   page,
 }, testInfo) => {
   await page.goto('/input/');
-  const hero = page.locator('main > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Input');
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  const heading = page.locator('main .cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText('Input');
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'Native text inputs with labels, hints, and validation feedback.',
   );
-  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(1);
   const navigation = page.getByRole('navigation', { name: 'Page sections' });
   const sections = [
     ['Component preview', 'component-preview'],

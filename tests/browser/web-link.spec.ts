@@ -110,19 +110,19 @@ test('link page follows the component page outline', async ({
   await expectAccessible(page, testInfo);
 });
 
-test('Link page uses the shared Hero and section navigation', async ({
+test('Link page uses the shared page heading and section navigation', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/link/');
-  const hero = page.locator('main > .cods-hero');
+  const heading = page.locator('main .cods-docs-page-heading');
   await expect(
-    hero.getByRole('heading', { level: 1, name: 'Link' }),
+    heading.getByRole('heading', { level: 1, name: 'Link' }),
   ).toBeVisible();
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'Native navigation links with inline, standalone, and external variants.',
   );
-  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(1);
   const toc = page.getByRole('navigation', { name: 'Page sections' });
   for (const [name, id] of [
     ['Component preview', 'component-preview'],

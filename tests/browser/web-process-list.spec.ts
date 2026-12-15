@@ -11,19 +11,19 @@ const previewCounts = [
   ['with-alert', 2],
 ] as const;
 
-test('process list page has a Hero and working section navigation', async ({
+test('process list page has a heading and working section navigation', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/process-list/');
-  const hero = page.locator('main > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+  const heading = page.locator('main .cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText(
     'Process List',
   );
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'Show the steps in a process in the order people should complete them.',
   );
-  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(page.locator('article .cods-docs-lead')).toHaveCount(0);
 
   const navigation = page.getByRole('navigation', { name: 'Page sections' });
   const sections = [

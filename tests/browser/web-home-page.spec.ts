@@ -48,7 +48,7 @@ test('Home page assembles the planned sections and live site image cards', async
     .getByRole('banner')
     .getByRole('navigation', { name: 'Primary' });
   await expect(nav.getByRole('link')).toHaveText([
-    'Design System Foundations',
+    'Getting Started',
     'Components',
     'About',
   ]);

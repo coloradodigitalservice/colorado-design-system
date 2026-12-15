@@ -141,12 +141,29 @@ for (const page of pages) {
       failures.push(`${label}: expected exactly one ${landmark} landmark`);
   }
   if (
-    !['index.html', 'about/index.html', 'components/index.html'].includes(
-      pagePath,
-    ) &&
+    ![
+      'index.html',
+      'about/index.html',
+      'components/index.html',
+      'getting-started/index.html',
+    ].includes(pagePath) &&
     document.querySelectorAll('nav[aria-label="Documentation"]').length !== 1
   )
     failures.push(`${label}: missing labeled documentation navigation`);
+  for (const sidebar of document.querySelectorAll('.cods-docs-nav')) {
+    const links = sidebar.querySelectorAll('a');
+    const componentLinks = sidebar.querySelectorAll(
+      '.usa-sidenav.cods-side-navigation__list > .usa-sidenav__item.cods-side-navigation__item > a.cods-side-navigation__link',
+    );
+    if (
+      !sidebar.matches('nav.cods-side-navigation') ||
+      !links.length ||
+      componentLinks.length !== links.length
+    )
+      failures.push(
+        `${label}: sidebar must use Side Navigation for every link`,
+      );
+  }
   if (document.querySelectorAll('h1').length !== 1)
     failures.push(`${label}: expected exactly one h1`);
   const release = document.querySelector('footer [data-cods-release]');

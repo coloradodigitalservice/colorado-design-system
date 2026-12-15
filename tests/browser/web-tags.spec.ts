@@ -62,17 +62,17 @@ test('tags page follows the outline and previews each token color', async ({
   await expectAccessible(page, testInfo);
 });
 
-test('tags page uses the shared Hero and section navigation', async ({
+test('tags page uses the shared page heading and section navigation', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/tags/');
-  const hero = page.locator('main > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Tags');
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  const heading = page.locator('main .cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText('Tags');
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'Draw attention to a short category or status label.',
   );
-  await expect(page.locator('.cods-docs-lead')).toHaveCount(0);
+  await expect(page.locator('.cods-docs-lead')).toHaveCount(1);
   const navigation = page.getByRole('navigation', { name: 'Page sections' });
   const sections = [
     ['Component preview', 'component-preview'],

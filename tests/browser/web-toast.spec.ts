@@ -543,14 +543,14 @@ test('toast page has one Hero description and working section navigation', async
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/toast/');
   const main = page.getByRole('main');
-  const hero = main.locator(':scope > .cods-hero');
+  const heading = main.locator('.cods-docs-page-heading');
   const description =
     'Guidance for supplemental notifications and accessible alternatives.';
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText(
     'Toast/Snackbar',
   );
   await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(description);
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(description);
   await expect(main.getByText(description, { exact: true })).toHaveCount(1);
 
   const sections = [

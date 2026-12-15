@@ -1,0 +1,25 @@
+{
+  "name": "side-navigation",
+  "displayName": "Side Navigation",
+  "maturity": "experimental",
+  "type": "static",
+  "uswdsEquivalent": "sidenav",
+  "uswdsVersion": "3.14.0",
+  "componentType": "A",
+  "owners": {
+    "responsible": "Aten component lead",
+    "accountable": "State technical owner",
+    "consulted": "State design owner, accessibility lead",
+    "informed": "Component contributors, product owner"
+  },
+  "divergenceApproved": false,
+  "divergenceNotes": null,
+  "states": ["default", "long-content"],
+  "progressiveEnhancement": "full",
+  "localization": "layout-sensitive",
+  "description": "A list of links to related pages within a section.",
+  "examples": [
+    { "state": "default", "fixtureState": "default", "setup": "none" },
+    { "state": "long-content", "fixtureState": "long-content", "setup": "none" }
+  ]
+}

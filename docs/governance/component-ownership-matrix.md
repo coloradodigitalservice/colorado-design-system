@@ -27,6 +27,10 @@ Type A, B, or C, and is not included in the 28-component count.
 
 The 28 components below are the approved 1.0 inventory (Card - Default and Card - Icon are counted separately). The Tag and Disclosure contract samples illustrate the [component contract](component-contract.md) and are not inventory items.
 
+Side Navigation is being developed as an experimental Type A component using
+USWDS `sidenav`. It is not included in the approved 28-component inventory
+until the inventory is amended through governance.
+
 | Component          | Type | Ownership  | USWDS Equivalent                                                                        | Notes                                                                                                 |
 | ------------------ | ---- | ---------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Accordion          | A    | Aten/State | [`accordion`](https://designsystem.digital.gov/components/accordion/)                   | Reuse USWDS markup; style with CoDS tokens                                                            |

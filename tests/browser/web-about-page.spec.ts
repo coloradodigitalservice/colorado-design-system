@@ -9,13 +9,13 @@ test('About page assembles the planned content and principles', async ({
     .getByRole('banner')
     .getByRole('navigation', { name: 'Primary' });
   await expect(nav.getByRole('link')).toHaveText([
-    'Design System Foundations',
+    'Getting Started',
     'Components',
     'About',
   ]);
   await expect(
-    nav.getByRole('link', { name: 'Design System Foundations' }),
-  ).toHaveAttribute('href', '/components/#foundations');
+    nav.getByRole('link', { name: 'Getting Started' }),
+  ).toHaveAttribute('href', '/getting-started/');
   await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute(
     'aria-current',
     'page',

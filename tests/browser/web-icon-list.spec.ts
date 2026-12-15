@@ -75,9 +75,11 @@ test('hero and page navigation cover the icon list sections', async ({
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/icon-list/');
-  const hero = page.locator('main > .cods-hero');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Icon List');
-  await expect(hero.locator('.cods-hero__intro')).toHaveText(
+  const heading = page.locator('main .cods-docs-page-heading');
+  await expect(heading.getByRole('heading', { level: 1 })).toHaveText(
+    'Icon List',
+  );
+  await expect(heading.locator('.cods-docs-lead')).toHaveText(
     'Unordered lists with decorative icons that reinforce each item.',
   );
   await expect(page.locator('article .cods-docs-lead')).toHaveCount(0);
