@@ -66,6 +66,9 @@ const inPageHeadings =
       Skip to main content
     </a>
     <SiteHeader pathname={pathname} />
+    <span hidden id="cods-new-tab">
+      Opens in a new tab
+    </span>
     <main id="main-content" class="cods-docs-main" tabindex="-1">
       {landing ? (
         <slot />

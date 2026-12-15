@@ -1,5 +1,6 @@
 ---
 import { version } from '@colorado-digital-service/colorado-design-system/package.json';
+import SiteLink from './SiteLink.astro';
 import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sprite.svg?url';
 
 const year = new Date().getFullYear();
@@ -66,7 +67,7 @@ const policyLinks = [
         <ul class="usa-list usa-list--unstyled cods-footer__links">
           {contactLinks.map(({ label, href }) => (
             <li>
-              <a href={href}>{label}</a>
+              <SiteLink href={href}>{label}</SiteLink>
             </li>
           ))}
         </ul>
@@ -83,7 +84,7 @@ const policyLinks = [
           <ul class="cods-footer__legal-list">
             {policyLinks.map(({ label, href }) => (
               <li>
-                <a href={href}>{label}</a>
+                <SiteLink href={href}>{label}</SiteLink>
               </li>
             ))}
           </ul>

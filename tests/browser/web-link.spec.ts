@@ -19,6 +19,31 @@ const states = [
   'disabled',
 ];
 
+test('site links distinguish external web destinations from internal links and email', async ({
+  page,
+}) => {
+  for (const path of ['/', '/grids-spacing/', '/in-page-alert/']) {
+    await page.goto(path);
+    const external = page.locator(
+      'main a[href^="https:"]:not([data-cods-docs-preview] a), .cods-docs-footer a[href^="https:"]',
+    );
+    expect(await external.count()).toBeGreaterThan(0);
+    for (const link of await external.all()) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+      await expect(link).toHaveAccessibleDescription('Opens in a new tab');
+    }
+    await expect(
+      page.locator(
+        'a:is([href^="/"], [href^="#"], [href^="mailto:"])[target="_blank"]',
+      ),
+    ).toHaveCount(0);
+  }
+  await expect(
+    page.locator('[data-cods-docs-preview] a').first(),
+  ).not.toHaveAttribute('target');
+});
+
 test('reference site styles content links without replacing navigation component styles', async ({
   page,
 }) => {

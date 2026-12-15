@@ -1,5 +1,23 @@
 import { test, expect, expectAccessible } from './fixtures.js';
 
+test('pointer focus uses the Colorado ring on the logo and navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/about/');
+  for (const selector of ['.cods-header__home', '.cods-header__link']) {
+    const link = page.locator(`#top ${selector}`).first();
+    await link.hover();
+    await page.mouse.down();
+    // WebKit does not focus links on pointer down on every platform.
+    await link.focus();
+    await expect(link).toHaveCSS('outline-style', 'solid');
+    await expect(link).toHaveCSS('outline-color', 'rgb(23, 59, 179)');
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+  }
+});
+
 test('the site header is the Header component on every page', async ({
   page,
 }, testInfo) => {

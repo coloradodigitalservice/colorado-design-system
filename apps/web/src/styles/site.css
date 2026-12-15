@@ -66,6 +66,13 @@ body {
   outline: none;
 }
 
+/* Replace USWDS fallback rings without overriding component-specific focus styles. */
+@layer cods.base {
+  :focus {
+    outline-color: var(--cods-color-bg-action-focus);
+  }
+}
+
 a:where(
     :not(.cods-link, .cods-breadcrumbs__link, .cods-site-alert__link)
   ):focus-visible {

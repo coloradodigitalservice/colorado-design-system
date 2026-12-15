@@ -105,6 +105,19 @@ test('components directory lists foundations and components in order', async ({
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
     const cards = sections.nth(0).locator('.usa-card__container');
+    const rows = await sections
+      .locator('.usa-card__container')
+      .evaluateAll((items) =>
+        items.map((item) => {
+          const { top, height } = item.getBoundingClientRect();
+          return { top, height };
+        }),
+      );
+    const heights = new Map<number, number>();
+    for (const { top, height } of rows) {
+      if (!heights.has(top)) heights.set(top, height);
+      expect(height).toBe(heights.get(top));
+    }
     const first = await cards.nth(0).boundingBox();
     expect(first?.width).toBeGreaterThan(150);
     if (width === 1440) {

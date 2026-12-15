@@ -42,9 +42,7 @@ test('About page assembles the planned content and principles', async ({
     'https://chat.google.com/room/AAQALCYl7ZY?cls=7',
   );
   await expect(community).toHaveAttribute('target', '_blank');
-  await expect(community).toHaveAccessibleName(
-    'Join Community (opens in a new tab)',
-  );
+  await expect(community).toHaveAccessibleDescription('Opens in a new tab');
   for (const [name, href] of [
     [
       'Colorado Digital Service',
