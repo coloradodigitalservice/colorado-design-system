@@ -12,3 +12,11 @@ import ComponentPreview from './ComponentPreview.astro';
     { state: 'long-content', label: 'Long labels' },
   ]}
 />
+
+<script>
+  for (const link of document.querySelectorAll(
+    '[data-cods-docs-preview] .cods-side-navigation a',
+  )) {
+    link.addEventListener('click', (event) => event.preventDefault());
+  }
+</script>

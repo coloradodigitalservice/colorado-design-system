@@ -33,7 +33,7 @@ test('Home page assembles the planned sections and live site image cards', async
   ] as const) {
     const card = cards.nth(index);
     await expect(card.getByRole('heading', { name: title })).toBeVisible();
-    await expect(card).toContainText('Now Live');
+    await expect(card.locator('.cods-card__body')).toHaveCount(0);
     await expect(card.getByRole('link')).toHaveAttribute('href', href);
     const screenshot = card.locator('img');
     await expect(screenshot).toHaveAttribute('alt', '');

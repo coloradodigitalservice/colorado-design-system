@@ -1,6 +1,6 @@
 ---
 title: Radius
-description: Corner-radius tokens for Colorado digital services.
+description: Five radius tokens function across structural and interactive UI elements.
 navLabel: Radius
 section: foundation
 order: 32

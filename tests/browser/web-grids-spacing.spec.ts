@@ -63,7 +63,6 @@ test('Grids and Spacing documents shipped tokens and reflows in order', async ({
     .getByRole('list', { name: 'Responsive grid example' })
     .locator('li');
   await expect(items).toHaveText(['First item', 'Second item', 'Third item']);
-  await main.getByText('View and copy grid HTML').click();
   const exampleCode = main
     .getByRole('region', { name: 'Responsive grid HTML' })
     .locator('code');

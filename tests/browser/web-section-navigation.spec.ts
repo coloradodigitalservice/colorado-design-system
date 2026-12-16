@@ -1,5 +1,19 @@
 import { test, expect, expectAccessible } from './fixtures.js';
 
+test('Button and Checkbox section links cover every section in order', async ({
+  page,
+}) => {
+  for (const path of ['/button/', '/checkbox/']) {
+    await page.goto(path);
+    const links = page
+      .getByRole('navigation', { name: 'Page sections' })
+      .getByRole('link');
+    await expect(links).toHaveText(
+      await page.locator('main h2').allTextContents(),
+    );
+  }
+});
+
 test('foundation and component pages show their own navigation and section links', async ({
   page,
 }, testInfo) => {

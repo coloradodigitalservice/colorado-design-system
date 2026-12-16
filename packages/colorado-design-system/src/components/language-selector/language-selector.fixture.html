@@ -3,10 +3,14 @@
     class="usa-language-container cods-language-selector"
     aria-label="Languages"
   >
+    <span hidden id="language-links-new-tab">Opens in a new tab</span>
     <ul class="usa-list usa-list--unstyled cods-language-selector__links">
       <li>
         <a
           href="https://example.com/en/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-describedby="language-links-new-tab"
           lang="en"
           hreflang="en"
           aria-current="page"
@@ -14,7 +18,15 @@
         >
       </li>
       <li>
-        <a href="https://example.com/es/" lang="es" hreflang="es">Español</a>
+        <a
+          href="https://example.com/es/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-describedby="language-links-new-tab"
+          lang="es"
+          hreflang="es"
+          >Español</a
+        >
       </li>
     </ul>
   </nav>
@@ -25,6 +37,7 @@
     aria-label="Languages"
     data-cods-language-selector
   >
+    <span hidden id="language-menu-new-tab">Opens in a new tab</span>
     <ul class="usa-language__primary usa-accordion">
       <li class="usa-language__primary-item">
         <button
@@ -42,13 +55,25 @@
           data-cods-language-selector-panel
         >
           <li class="usa-language__submenu-item">
-            <a href="https://example.com/ar/" lang="ar" hreflang="ar"
+            <a
+              href="https://example.com/ar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-describedby="language-menu-new-tab"
+              lang="ar"
+              hreflang="ar"
               ><strong lang="ar">العربية</strong>
               <span lang="en">(Arabic)</span></a
             >
           </li>
           <li class="usa-language__submenu-item">
-            <a href="https://example.com/zh/" lang="zh-Hans" hreflang="zh-Hans"
+            <a
+              href="https://example.com/zh/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-describedby="language-menu-new-tab"
+              lang="zh-Hans"
+              hreflang="zh-Hans"
               ><strong lang="zh-Hans">简体字</strong>
               <span lang="en">(Chinese - Simplified)</span></a
             >
@@ -56,6 +81,9 @@
           <li class="usa-language__submenu-item">
             <a
               href="https://example.com/en/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-describedby="language-menu-new-tab"
               hreflang="en"
               lang="en"
               aria-current="page"
@@ -63,31 +91,61 @@
             >
           </li>
           <li class="usa-language__submenu-item">
-            <a href="https://example.com/es/" lang="es" hreflang="es"
+            <a
+              href="https://example.com/es/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-describedby="language-menu-new-tab"
+              lang="es"
+              hreflang="es"
               ><strong lang="es">Español</strong>
               <span lang="en">(Spanish)</span></a
             >
           </li>
           <li class="usa-language__submenu-item">
-            <a href="https://example.com/fr/" lang="fr" hreflang="fr"
+            <a
+              href="https://example.com/fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-describedby="language-menu-new-tab"
+              lang="fr"
+              hreflang="fr"
               ><strong lang="fr">Français</strong>
               <span lang="en">(French)</span></a
             >
           </li>
           <li class="usa-language__submenu-item">
-            <a href="https://example.com/it/" lang="it" hreflang="it"
+            <a
+              href="https://example.com/it/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-describedby="language-menu-new-tab"
+              lang="it"
+              hreflang="it"
               ><strong lang="it">Italiano</strong>
               <span lang="en">(Italian)</span></a
             >
           </li>
           <li class="usa-language__submenu-item">
-            <a href="https://example.com/ru/" lang="ru" hreflang="ru"
+            <a
+              href="https://example.com/ru/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-describedby="language-menu-new-tab"
+              lang="ru"
+              hreflang="ru"
               ><strong lang="ru">Русский</strong>
               <span lang="en">(Russian)</span></a
             >
           </li>
           <li class="usa-language__submenu-item">
-            <a href="https://example.com/languages/" lang="en" hreflang="en"
+            <a
+              href="https://example.com/languages/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-describedby="language-menu-new-tab"
+              lang="en"
+              hreflang="en"
               >Selected content in additional languages</a
             >
           </li>

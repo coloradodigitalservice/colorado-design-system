@@ -29,6 +29,10 @@ test('language selector page follows the component page outline', async ({
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/language-selector/');
   const main = page.getByRole('main');
+  for (const link of await main.locator('[data-cods-docs-preview] a').all()) {
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  }
   const heading = main.locator('.cods-docs-page-heading');
   const description = 'Links to available language versions of a page.';
   await expect(heading.getByRole('heading', { level: 1 })).toHaveText(

@@ -128,6 +128,16 @@ test('footer page has a heading and working section navigation', async ({
   }
 });
 
+test('site footer uses the current year without a rebuild', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2032, 0, 2));
+  await page.goto('/');
+  await expect(
+    page.locator('.cods-docs-footer .cods-footer__copyright'),
+  ).toHaveText('Copyright © 2032 State of Colorado');
+});
+
 test('site footer uses the static Compact layout', async ({
   page,
 }, testInfo) => {
@@ -151,7 +161,7 @@ test('site footer uses the static Compact layout', async ({
 
   await expect(footer.getByRole('link', { name: 'Email us' })).toHaveAttribute(
     'href',
-    'mailto:oit@state.co.us',
+    'mailto:designsystem@state.co.us',
   );
   await expect(
     footer.getByRole('link', { name: 'GitHub', exact: true }),
@@ -161,7 +171,7 @@ test('site footer uses the static Compact layout', async ({
   );
   await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
     'href',
-    "https://www.linkedin.com/company/state-of-colorado-governor's-office-of-information-technology/home/",
+    'https://www.linkedin.com/company/colorado-digital-service/',
   );
   await expect(
     footer.getByRole('link', { name: 'CoDS Google Space' }),
