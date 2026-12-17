@@ -27,6 +27,7 @@ function state(name: string): string {
 export const AllStates: Story = {};
 export const Default: Story = { render: () => state('default') };
 export const Checked: Story = { render: () => state('checked') };
+export const WithHint: Story = { render: () => state('with-hint') };
 export const Indeterminate: Story = { render: () => state('indeterminate') };
 export const Disabled: Story = { render: () => state('disabled') };
 export const DisabledChecked: Story = {
@@ -48,6 +49,8 @@ export const WithoutJavaScript: Story = { play: () => {} };
 export const Card: Story = { render: () => state('card') };
 
 export const CardChecked: Story = { render: () => state('card-checked') };
+
+export const CardWithHint: Story = { render: () => state('card-with-hint') };
 
 export const CardDisabled: Story = {
   render: () => state('card-disabled'),
