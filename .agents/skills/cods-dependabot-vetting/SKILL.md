@@ -41,11 +41,11 @@ reviewing the PR checkout.
    manifests and lockfile, and trace affected features and runtime/tooling
    boundaries. Check grouped updates individually. For GitHub Actions, also
    verify the upstream release commit, runner and input compatibility, and
-   workflow permissions against [CI guidance](../../../docs/CI.md).
+   workflow permissions against [Foundation CI](../../../.github/workflows/foundation.yml).
 2. Inspect the selected CI jobs and their results, not just the aggregate.
    Explain which checks ran or were skipped, their tested revision, and any
    gaps. A lockfile change selects all Foundation jobs; see
-   [CI guidance](../../../docs/CI.md). A green check is evidence, not proof
+   [CI guidance](../../../CONTRIBUTING.md#build-and-continuous-integration). A green check is evidence, not proof
    that all behavior works. If the PR head or base changes after checks, verify
    fresh results against the new revision before drawing a conclusion.
 3. Select local tests for the actual dependency and its consumers, including

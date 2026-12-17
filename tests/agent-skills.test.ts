@@ -135,17 +135,6 @@ describe('create-cods-component scaffold script', () => {
       join(root, 'packages/colorado-design-system/package.json'),
       JSON.stringify({ dependencies: { '@uswds/uswds': '3.14.0' } }),
     );
-    mkdirSync(join(root, 'docs/governance/templates'), { recursive: true });
-    cpSync(
-      join(
-        repoRoot,
-        'docs/governance/templates/accessibility-evidence-template.md',
-      ),
-      join(
-        root,
-        'docs/governance/templates/accessibility-evidence-template.md',
-      ),
-    );
     return root;
   }
 

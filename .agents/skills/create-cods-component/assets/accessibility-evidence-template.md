@@ -5,7 +5,7 @@
 **Date:** _YYYY-MM-DD_  
 **Related component metadata:** `<component-name>.metadata.json`
 
-Copy this template into `accessibility/<component-name>.evidence.md` for the component being reviewed. Every checklist item must be checked or explicitly marked "N/A — \<reason>" before the component can be marked `stable`. Leaving an item blank means the evidence is incomplete.
+Check every item or mark it "N/A" with a reason before marking the component `stable`. A blank item means the evidence is incomplete.
 
 ## Keyboard
 

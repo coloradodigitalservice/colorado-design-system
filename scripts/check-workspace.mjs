@@ -155,7 +155,6 @@ function validateRepository() {
     'packages/colorado-design-tokens',
     'packages/colorado-design-system',
     'examples/static-html',
-    'docs/governance',
     'config',
     'scripts',
     'tests',

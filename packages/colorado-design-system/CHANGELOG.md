@@ -1,5 +1,13 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.39
+
+### Patch Changes
+
+- Align repository guidance with USWDS, add a React integration guide, and update validation for the removal of the legacy documentation directory. No package APIs changed.
+- Updated dependencies
+  - @colorado-digital-service/colorado-design-tokens@0.3.39
+
 ## 0.3.38
 
 ### Patch Changes
