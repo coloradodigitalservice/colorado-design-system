@@ -28,7 +28,8 @@ test('components directory lists foundations and components in order', async ({
     'Accordion',
     'Breadcrumbs',
     'Button',
-    'Card',
+    'Default Card',
+    'Icon Card',
     'Checkbox',
     'Combo Box',
     'Divider',
@@ -41,7 +42,6 @@ test('components directory lists foundations and components in order', async ({
     'In-Page Navigation',
     'Language Selector',
     'Link',
-    'Maps',
     'Modal',
     'Process List',
     'Radio Buttons',
@@ -82,8 +82,11 @@ test('components directory lists foundations and components in order', async ({
     sections.nth(1).getByRole('link', { name: /^Side Navigation/ }),
   ).toHaveAttribute('href', '/side-navigation/');
   await expect(
-    sections.nth(1).getByRole('link', { name: /^Card / }),
-  ).toHaveAttribute('href', /^\/card(?:-default)?\/$/);
+    sections.nth(1).getByRole('link', { name: /^Default Card\b/ }),
+  ).toHaveAttribute('href', '/card-default/');
+  await expect(
+    sections.nth(1).getByRole('link', { name: /^Icon Card\b/ }),
+  ).toHaveAttribute('href', '/card-icon/');
   await expect(
     page
       .getByRole('navigation', { name: 'Primary' })
@@ -92,9 +95,6 @@ test('components directory lists foundations and components in order', async ({
   await expect(
     sections.nth(1).getByRole('link', { name: /Accordion/ }),
   ).toHaveAttribute('href', '/accordion/');
-  await expect(sections.nth(1).getByRole('link', { name: /Maps/ })).toHaveCount(
-    0,
-  );
 
   for (const width of [1440, 768, 320]) {
     await page.setViewportSize({ width, height: 900 });

@@ -110,6 +110,14 @@ test('Home page assembles the planned sections and live site image cards', async
   ).toHaveAttribute('href', '#top');
   await expectAccessible(page, testInfo, 'main');
   await page.setViewportSize({ width: 320, height: 800 });
+  const cardLinks = cards.getByRole('link');
+  for (let index = 1; index < 3; index++) {
+    const previous = (await cardLinks.nth(index - 1).boundingBox())!;
+    const current = (await cardLinks.nth(index).boundingBox())!;
+    expect(current.y - (previous.y + previous.height)).toBeGreaterThanOrEqual(
+      24,
+    );
+  }
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
