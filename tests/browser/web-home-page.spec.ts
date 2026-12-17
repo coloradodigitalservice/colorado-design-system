@@ -76,11 +76,13 @@ test('Home page assembles the planned sections and live site image cards', async
     publicFigmaKit,
   );
   for (const link of await main.locator('a[href]').all()) {
-    const { href, target, rel } = await link.evaluate((anchor) => ({
-      href: anchor.getAttribute('href')!,
-      target: anchor.getAttribute('target'),
-      rel: anchor.rel,
-    }));
+    const { href, target, rel } = await link.evaluate(
+      (anchor: HTMLAnchorElement) => ({
+        href: anchor.getAttribute('href')!,
+        target: anchor.getAttribute('target'),
+        rel: anchor.rel,
+      }),
+    );
     const internal =
       href.startsWith('/') ||
       href.startsWith('#') ||
