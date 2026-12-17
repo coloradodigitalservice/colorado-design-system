@@ -2,9 +2,7 @@
 
 ## 0.3.38
 
-### Patch Changes
-
-- Align repository guidance with USWDS, add a React integration guide, and update validation for the removal of the legacy documentation directory. No package APIs changed.
+No changes in this release.
 
 ## 0.3.37
 

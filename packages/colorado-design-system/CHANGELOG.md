@@ -4,9 +4,10 @@
 
 ### Patch Changes
 
-- Align repository guidance with USWDS, add a React integration guide, and update validation for the removal of the legacy documentation directory. No package APIs changed.
-- Updated dependencies
-  - @colorado-digital-service/colorado-design-tokens@0.3.38
+- c894c98: Align the Header language selector with search and keep its menu on screen on narrow displays. Replace broken Side Navigation example destinations with demo links and open external Language Selector examples in a new tab.
+- fe9bcfd: Open external Default Card example links in a new tab and announce that behavior to assistive technology.
+- ff90909: Prevent clicks on blank space beside a Select label from reopening the dropdown.
+- @colorado-digital-service/colorado-design-tokens@0.3.38
 
 ## 0.3.37
 

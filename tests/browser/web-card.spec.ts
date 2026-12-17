@@ -131,6 +131,15 @@ test('card links and responsive grid work on the documentation page', async ({
   browserName,
 }) => {
   await page.goto('/card-default/');
+  const externalLinks = page.locator(
+    '[data-cods-docs-preview] a[href^="https://"]',
+  );
+  await expect(externalLinks).toHaveCount(9);
+  for (const link of await externalLinks.all()) {
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(link).toHaveAccessibleDescription('Opens in a new tab');
+  }
   const multi = page.locator(preview('internal-links'));
   const first = multi.getByRole('link', { name: 'application guide' });
   const second = multi.getByRole('link', { name: 'Get application help' });

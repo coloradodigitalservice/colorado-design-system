@@ -5,7 +5,7 @@ import spriteUrl from '@colorado-digital-service/colorado-design-system/icons/sp
 
 const year = new Date().getFullYear();
 const contactLinks = [
-  { label: 'Email us', href: 'mailto:oit@state.co.us' },
+  { label: 'Email us', href: 'mailto:designsystem@state.co.us' },
   {
     label: 'CoDS Google Space',
     href: 'https://chat.google.com/room/AAQALCYl7ZY?cls=7',
@@ -16,7 +16,7 @@ const contactLinks = [
   },
   {
     label: 'LinkedIn',
-    href: "https://www.linkedin.com/company/state-of-colorado-governor's-office-of-information-technology/home/",
+    href: 'https://www.linkedin.com/company/colorado-digital-service/',
   },
 ];
 const policyLinks = [
@@ -78,7 +78,8 @@ const policyLinks = [
     <div class="cods-docs-container">
       <div class="cods-footer__legal">
         <p class="cods-footer__copyright">
-          Copyright &copy; {year} State of Colorado
+          Copyright &copy; <span data-cods-copyright-year>{year}</span> State of
+          Colorado
         </p>
         <nav class="cods-footer__legal-nav" aria-label="Site policies">
           <ul class="cods-footer__legal-list">
@@ -97,6 +98,11 @@ const policyLinks = [
     </div>
   </div>
 </footer>
+
+<script>
+  const year = document.querySelector('[data-cods-copyright-year]');
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>
 
 <style>
   .cods-docs-footer {
