@@ -6,7 +6,7 @@ Thank you for contributing to the Colorado Design System. We welcome bug reports
 
 This project is maintained by the [Colorado Digital Service](https://oit.colorado.gov/about-us/programs-initiatives/colorado-digital-service) in collaboration with other stakeholders.
 
-See [Governance](./GOVERNANCE.md) for project roles, decision-making, and review standards. For using CoDS in another project rather than developing it here, start with the [README](./README.md).
+For using CoDS in another project rather than developing it here, start with the [README](./README.md).
 
 ### Local development
 

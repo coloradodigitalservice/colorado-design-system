@@ -2,7 +2,7 @@
 
 Use this when the component has a USWDS equivalent. Pass `--uswds <id>` to the scaffold script; it sets `componentType: "A"` and reads `uswdsVersion` from the design-system `package.json`. Use `--component-type C` for an intentional divergence.
 
-See the [component checklist](../../../../CONTRIBUTING.md#component-checklist) and [USWDS upgrade guidance](../../../../GOVERNANCE.md#uswds-upgrades).
+See the [component checklist](../../../../CONTRIBUTING.md#component-checklist).
 
 ## What is already in place (verified 2026-10-02)
 

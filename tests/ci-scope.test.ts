@@ -18,7 +18,6 @@ describe('CI job selection', () => {
   it.each([
     ['README.md', [false, false, false]],
     ['CONTRIBUTING.md', [false, false, false]],
-    ['GOVERNANCE.md', [false, false, false]],
     ['RELEASE.md', [false, false, false]],
     ['examples/react/README.md', [false, false, false]],
     ['apps/web/src/content/docs/getting-started.md', [false, true, false]],

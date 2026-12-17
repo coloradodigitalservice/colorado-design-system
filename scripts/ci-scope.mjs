@@ -7,7 +7,7 @@ export function selectScope(paths) {
   const scope = { code: false, web: false, storybook: false };
   for (const path of paths) {
     if (
-      /^(?:(?:README|AGENTS|CONTRIBUTING|GOVERNANCE|RELEASE|CODE_OF_CONDUCT|SECURITY)\.md|LICENSE|examples\/react\/README\.md)$/.test(
+      /^(?:(?:README|AGENTS|CONTRIBUTING|RELEASE|CODE_OF_CONDUCT|SECURITY)\.md|LICENSE|examples\/react\/README\.md)$/.test(
         path,
       )
     ) {

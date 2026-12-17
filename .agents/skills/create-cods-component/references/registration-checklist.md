@@ -6,7 +6,7 @@ remaining registration and review items by hand.
 
 ## Done by the script
 
-- [x] Component directory with metadata, fixture, Sass partial, evidence file (copied from the governance template), and, for interactive components, the controller and its unit test.
+- [x] Component directory with metadata, fixture, Sass partial, evidence file (copied from the shared template), and, for interactive components, the controller and its unit test.
 - [x] Storybook story at `apps/storybook/src/stories/<name>.stories.ts` that imports the component's own fixture (`?raw`) and Sass, so the fixture is the single source (contract section 2). Interactive stories call `initAll` in `play`, once the story root is mounted. The controller is imported from source so `pnpm validate` typechecks without a built `dist/`; check the built bundle separately (see below).
 - [x] Interactive only: controller exports (`init<Name>`, `initAll<Name>`, `destroy<Name>`) appended to `packages/colorado-design-system/src/components/index.ts`.
 

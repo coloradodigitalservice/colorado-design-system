@@ -12,7 +12,7 @@ This repository contains the packages and the source for the [public reference s
 - [Using CSS and JavaScript](#using-css-and-javascript)
 - [What's included](#whats-included)
 - [Accessibility](#accessibility)
-- [Contributing and governance](#contributing-and-governance)
+- [Contributing](#contributing)
 - [Licenses and attribution](#licenses-and-attribution)
 
 ## Releases
@@ -74,9 +74,9 @@ The two `@colorado-digital-service` packages are the consumer packages; the apps
 
 Start with the canonical markup and review each component's maturity, accessibility guidance, and evidence. CoDS requires accessibility evidence for experimental and stable components, with human screen-reader review and sign-off before stabilization. Component evidence does not establish conformance for a whole site: test the finished experience with your own content, styling, and interactions.
 
-## Contributing and governance
+## Contributing
 
-Use [GitHub Issues](https://github.com/coloradodigitalservice/colorado-design-system/issues) to report bugs or propose improvements. See [Contributing](CONTRIBUTING.md) for setup and pull requests, [Governance](GOVERNANCE.md) for how decisions are made, [Code of Conduct](CODE_OF_CONDUCT.md) for participation expectations, and [Security](SECURITY.md) for private vulnerability reporting.
+Use [GitHub Issues](https://github.com/coloradodigitalservice/colorado-design-system/issues) to report bugs or propose improvements. See [Contributing](CONTRIBUTING.md) for setup and pull requests, [Code of Conduct](CODE_OF_CONDUCT.md) for participation expectations, and [Security](SECURITY.md) for private vulnerability reporting.
 
 ## Licenses and attribution
 

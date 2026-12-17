@@ -1,6 +1,6 @@
 # Colorado Design System releases
 
-Both packages share a version. The design system depends on that exact version of the tokens. The `0.x` series is published as GitHub prereleases for development, not as supported software. See [Governance](GOVERNANCE.md#decision-making-and-releases) for the supported-release criteria.
+Both packages share a version. The design system depends on that exact version of the tokens. The `0.x` series is published as GitHub prereleases for development, not as supported software. A supported `1.0.x` release requires an approved public component contract, completed accessibility evidence, stable exports, and State sign-off.
 
 ## Verify and install downloads
 

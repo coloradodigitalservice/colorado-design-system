@@ -63,7 +63,7 @@ A rename or removal changes the public CSS, Sass, and JSON names. State this in 
 
 ## Reviewers
 
-See [Governance](../../../GOVERNANCE.md#decision-making-and-releases) for State review responsibilities. Consult the accessibility lead for color, contrast, and focus changes, and technical leads for naming and generated output. For a Figma-originated change, record which Figma variable and library version it came from in the PR and in `references/mapping.md`; when no immutable library version is available, record a dated source observation and its review status. Use available authorized Figma/browser tools or a supplied reference; observations do not replace design approval.
+Consult the State design owner for token and visual-language approval, the accessibility lead for color, contrast, and focus changes, and technical leads for naming and generated output. For a Figma-originated change, record which Figma variable and library version it came from in the PR and in `references/mapping.md`; when no immutable library version is available, record a dated source observation and its review status. Use available authorized Figma/browser tools or a supplied reference; observations do not replace design approval.
 
 ## Reference
 
