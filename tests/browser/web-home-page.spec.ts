@@ -66,12 +66,14 @@ test('Home page assembles the planned sections and live site image cards', async
   await expect(
     main.getByRole('link', { name: 'Getting Started guide' }),
   ).toHaveAttribute('href', '/getting-started/');
+  const publicFigmaKit =
+    'https://www.figma.com/community/file/1687304309858971294/colorado-design-system';
   await expect(
     main.getByRole('link', { name: 'Colorado Design System in Figma' }),
-  ).toHaveAttribute('href', /figma.com/);
+  ).toHaveAttribute('href', publicFigmaKit);
   await expect(main.getByRole('link', { name: /Figma Kit/ })).toHaveAttribute(
     'href',
-    /figma.com/,
+    publicFigmaKit,
   );
   await expect(
     main.getByRole('link', { name: 'GitHub', exact: true }),
