@@ -33,7 +33,7 @@ test('Home page assembles the planned sections and live site image cards', async
   ] as const) {
     const card = cards.nth(index);
     await expect(card.getByRole('heading', { name: title })).toBeVisible();
-    await expect(card).toContainText('Now Live');
+    await expect(card.locator('.cods-card__body')).toHaveCount(0);
     await expect(card.getByRole('link')).toHaveAttribute('href', href);
     const screenshot = card.locator('img');
     await expect(screenshot).toHaveAttribute('alt', '');
@@ -66,13 +66,36 @@ test('Home page assembles the planned sections and live site image cards', async
   await expect(
     main.getByRole('link', { name: 'Getting Started guide' }),
   ).toHaveAttribute('href', '/getting-started/');
+  const publicFigmaKit =
+    'https://www.figma.com/community/file/1687304309858971294/colorado-design-system';
   await expect(
     main.getByRole('link', { name: 'Colorado Design System in Figma' }),
-  ).toHaveAttribute('href', /figma.com/);
+  ).toHaveAttribute('href', publicFigmaKit);
   await expect(main.getByRole('link', { name: /Figma Kit/ })).toHaveAttribute(
     'href',
-    /figma.com/,
+    publicFigmaKit,
   );
+  for (const link of await main.locator('a[href]').all()) {
+    const { href, target, rel } = await link.evaluate(
+      (anchor: HTMLAnchorElement) => ({
+        href: anchor.getAttribute('href')!,
+        target: anchor.getAttribute('target'),
+        rel: anchor.rel,
+      }),
+    );
+    const internal =
+      href.startsWith('/') ||
+      href.startsWith('#') ||
+      new URL(href, page.url()).hostname === 'designsystem.colorado.gov';
+    if (internal) {
+      expect(target).toBeNull();
+    } else {
+      expect(target).toBe('_blank');
+      expect(rel.split(/\s+/)).toEqual(
+        expect.arrayContaining(['noopener', 'noreferrer']),
+      );
+    }
+  }
   await expect(
     main.getByRole('link', { name: 'GitHub', exact: true }),
   ).toHaveAttribute(
@@ -87,6 +110,14 @@ test('Home page assembles the planned sections and live site image cards', async
   ).toHaveAttribute('href', '#top');
   await expectAccessible(page, testInfo, 'main');
   await page.setViewportSize({ width: 320, height: 800 });
+  const cardLinks = cards.getByRole('link');
+  for (let index = 1; index < 3; index++) {
+    const previous = (await cardLinks.nth(index - 1).boundingBox())!;
+    const current = (await cardLinks.nth(index).boundingBox())!;
+    expect(current.y - (previous.y + previous.height)).toBeGreaterThanOrEqual(
+      24,
+    );
+  }
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);

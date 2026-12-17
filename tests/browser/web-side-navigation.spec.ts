@@ -44,6 +44,14 @@ test('side navigation preview has a current link and supports keyboard navigatio
     sidebar.getByRole('link', { name: 'Side Navigation', exact: true }),
   ).toHaveAttribute('aria-current', 'page');
   const example = page.locator('[data-cods-docs-preview-state="default"] nav');
+  const url = page.url();
+  for (const link of await page
+    .locator('[data-cods-docs-preview] nav a')
+    .all()) {
+    await expect(link).toHaveAttribute('href', /^#/);
+    await link.click();
+    expect(page.url()).toBe(url);
+  }
   await expect(
     example.getByRole('link', { name: 'Apply for assistance' }),
   ).toHaveAttribute('aria-current', 'page');

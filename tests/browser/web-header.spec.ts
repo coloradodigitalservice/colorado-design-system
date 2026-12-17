@@ -71,6 +71,31 @@ test('the documentation preview frame runs its own Header', async ({
   ).toBeVisible();
 });
 
+test('Header search and language controls align in a row and when stacked', async ({
+  page,
+}) => {
+  await page.goto('/header/preview/full/');
+  const languages = page.getByRole('button', { name: 'Languages' });
+  for (const width of [1280, 840, 375, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const search = (await page.getByRole('searchbox').boundingBox())!;
+    const trigger = (await languages.boundingBox())!;
+    if (width >= 840) {
+      expect(trigger.y).toBeCloseTo(search.y, 0);
+      expect(trigger.height).toBeCloseTo(search.height, 0);
+    } else {
+      expect(trigger.x).toBeCloseTo(search.x, 0);
+      await languages.click();
+      const panel = (await page
+        .locator('[data-cods-language-selector-panel]')
+        .boundingBox())!;
+      expect(panel.x).toBeGreaterThanOrEqual(0);
+      expect(panel.x + panel.width).toBeLessThanOrEqual(width);
+      await languages.click();
+    }
+  }
+});
+
 test('the full Header preview does not navigate or submit searches', async ({
   page,
 }) => {

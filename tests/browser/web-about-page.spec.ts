@@ -43,6 +43,14 @@ test('About page assembles the planned content and principles', async ({
   );
   await expect(community).toHaveAttribute('target', '_blank');
   await expect(community).toHaveAccessibleDescription('Opens in a new tab');
+  const service = main.getByRole('link', {
+    name: 'Colorado Digital Service',
+    exact: true,
+  });
+  expect(await service.textContent()).toBe('Colorado Digital Service');
+  await expect(service.locator('..')).toContainText(
+    'Colorado Digital Service, and built',
+  );
   for (const [name, href] of [
     [
       'Colorado Digital Service',

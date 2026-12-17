@@ -61,6 +61,7 @@
 
   .cods-header__search {
     flex: 1 1 12rem;
+    margin: 0;
     min-inline-size: 12rem;
   }
 
@@ -71,7 +72,22 @@
     inline-size: auto;
     inset: auto;
     margin: 0;
+    padding: 0;
     position: relative;
+  }
+
+  // When the language control wraps, its menu opens from the start edge.
+  @media (width < 25rem) {
+    .cods-header__language {
+      flex-basis: 100%;
+      justify-content: flex-start;
+    }
+
+    .cods-header__utilities
+      .cods-header__language[data-cods-language-selector-enhanced]
+      [data-cods-language-selector-panel] {
+      inset-inline: 0 auto;
+    }
   }
 
   .cods-header__home {

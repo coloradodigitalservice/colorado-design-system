@@ -1,5 +1,14 @@
 # @colorado-digital-service/colorado-design-system
 
+## 0.3.38
+
+### Patch Changes
+
+- c894c98: Align the Header language selector with search and keep its menu on screen on narrow displays. Replace broken Side Navigation example destinations with demo links and open external Language Selector examples in a new tab.
+- fe9bcfd: Open external Default Card example links in a new tab and announce that behavior to assistive technology.
+- ff90909: Prevent clicks on blank space beside a Select label from reopening the dropdown.
+- @colorado-digital-service/colorado-design-tokens@0.3.38
+
 ## 0.3.37
 
 ### Patch Changes
