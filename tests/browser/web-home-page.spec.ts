@@ -75,6 +75,25 @@ test('Home page assembles the planned sections and live site image cards', async
     'href',
     publicFigmaKit,
   );
+  for (const link of await main.locator('a[href]').all()) {
+    const { href, target, rel } = await link.evaluate((anchor) => ({
+      href: anchor.getAttribute('href')!,
+      target: anchor.getAttribute('target'),
+      rel: anchor.rel,
+    }));
+    const internal =
+      href.startsWith('/') ||
+      href.startsWith('#') ||
+      new URL(href, page.url()).hostname === 'designsystem.colorado.gov';
+    if (internal) {
+      expect(target).toBeNull();
+    } else {
+      expect(target).toBe('_blank');
+      expect(rel.split(/\s+/)).toEqual(
+        expect.arrayContaining(['noopener', 'noreferrer']),
+      );
+    }
+  }
   await expect(
     main.getByRole('link', { name: 'GitHub', exact: true }),
   ).toHaveAttribute(
