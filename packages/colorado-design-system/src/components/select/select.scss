@@ -18,6 +18,9 @@ $caret-path: './icons/caret-down--1b1b1b.svg';
 
   .cods-select__label {
     display: block;
+
+    // A full-width label forwards clicks on blank space back to the picker.
+    inline-size: fit-content;
     max-width: none;
     margin: 0 0 var(--cods-space-sm);
     color: var(--cods-select-color);
