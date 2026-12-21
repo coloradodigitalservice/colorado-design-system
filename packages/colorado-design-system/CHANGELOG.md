@@ -1,5 +1,13 @@
 # @colorado-digital-service/colorado-design-system
 
+## 1.0.1
+
+### Patch Changes
+
+- d392c78: Use next available version for next tag
+- Updated dependencies [d392c78]
+  - @colorado-digital-service/colorado-design-tokens@1.0.1
+
 ## 1.0.0
 
 ### Major Changes
