@@ -23,5 +23,5 @@ Automated checks supplement, rather than replace, manual accessibility review. K
 ## Story conventions
 
 - A story's `render` function returns the component's canonical fixture markup (imported from its `*.fixture.html` file) rather than re-authoring a parallel copy of the markup, so documentation and the component contract's fixture cannot drift apart.
-- Story titles use the component's location as their prefix (for example `Contract samples/Tag` for the sample under `docs/governance/component-contract-samples/static/tag/`, or `Components/<Name>` once real components exist under `packages/colorado-design-system/src/components/`).
+- Stories for package components use the title `Components/<Name>`, for example `Components/Tags`.
 - A story file never defines its own markup, styles, or a second copy of a component's public API — it only wires the existing fixture and stylesheet into Storybook. This keeps Storybook a consumer of the canonical component contract, not a second source of truth.

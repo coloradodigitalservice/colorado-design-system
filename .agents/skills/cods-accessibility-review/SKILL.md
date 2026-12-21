@@ -6,14 +6,14 @@ argument-hint: '<component-name>'
 
 # CoDS accessibility review
 
-Produces the evidence required by [contract section 6](../../../docs/governance/component-contract.md#6-accessibility-localization-and-evidence-requirements) in `packages/colorado-design-system/src/components/<name>/accessibility/<name>.evidence.md`. The checklist itself lives in the [governance template](../../../docs/governance/templates/accessibility-evidence-template.md); this skill supplies the procedure and does not copy it.
+Produces the evidence required by the [component checklist](../../../CONTRIBUTING.md#component-checklist) in `packages/colorado-design-system/src/components/<name>/accessibility/<name>.evidence.md`. Use the shared [evidence template](../create-cods-component/assets/accessibility-evidence-template.md).
 
 ## Rules for the agent
 
 - **Screen-reader results come from a person.** Never write an observed announcement you did not hear. Leave those items unchecked and list them under "Open items" as needing a human reviewer with a named screen reader and browser pairing.
 - **Check a box only for a check you ran and that passed.** Add a short note: how it was checked, in which browsers, and when. An unrun or failed check stays `[ ]`. Write `N/A — <reason>` only when the item genuinely does not apply.
 - **Chromium, Firefox, and WebKit must all pass** before the evidence counts as complete. If one cannot be run, leave the item unchecked and list that browser under "Open items".
-- **Do not change `maturity` during this review.** Stable requires an evidence file with no open items, reviewed by the State accessibility owner ([RACI](../../../docs/governance/ownership-and-raci.md)). After required human approval, use the separate [stabilization skill](../cods-component-stabilization/SKILL.md).
+- **Do not change `maturity` during this review.** Stable requires an evidence file with no open items, reviewed by the State accessibility owner. After required human approval, use the separate [stabilization skill](../cods-component-stabilization/SKILL.md).
 - **Do not hide findings.** No broad axe exclusions or disabled rules; any exception needs an explicit, reviewed rationale ([tests/README.md](../../../tests/README.md#extend-the-foundation)).
 - Automated scans and the contrast-pair checks supplement manual review; they do not replace it.
 

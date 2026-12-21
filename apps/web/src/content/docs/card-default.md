@@ -21,7 +21,7 @@ Use a default card to group related content and help people navigate to a servic
 | Media only          | An image alone identifies a single destination, and the link has an accessible name.                    | People need a visible title to understand where the link goes.                   |
 | Links inside a card | A topic groups more than one destination, each with its own link.                                       | The whole card leads to one destination. Use a whole-card link instead.          |
 
-Destination type is separate from the link pattern. A whole-card link or a link inside a card can go to an internal or external destination. Use the external indicator, shown in External destination, for destinations outside the site. It does not open a new tab.
+Destination type is separate from the link pattern. A whole-card link or a link inside a card can go to an internal or external destination. Use the external indicator, shown in External destination, for destinations outside the site. The icon does not control where the link opens. These previews open external links in a new tab and announce that behavior to assistive technology.
 
 Place cards in a card group. The group wraps cards into columns where space allows and stacks them in narrow containers. Avoid overcrowding a row; the design recommends three or four cards at most.
 

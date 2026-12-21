@@ -6,9 +6,11 @@ import { pathToFileURL } from 'node:url';
 export function selectScope(paths) {
   const scope = { code: false, web: false, storybook: false };
   for (const path of paths) {
-    if (path.startsWith('docs/governance/component-contract-samples/')) {
-      scope.code = scope.web = scope.storybook = true;
-    } else if (/^(docs\/|README\.md$|AGENTS\.md$|LICENSE$)/.test(path)) {
+    if (
+      /^(?:(?:README|AGENTS|CONTRIBUTING|RELEASE|CODE_OF_CONDUCT|SECURITY)\.md|LICENSE|examples\/react\/README\.md)$/.test(
+        path,
+      )
+    ) {
       continue;
     } else if (path.startsWith('apps/web/')) {
       scope.web = true;

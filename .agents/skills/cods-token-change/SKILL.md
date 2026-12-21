@@ -55,7 +55,7 @@ Replace the sample name with the token. Specifically check:
 
 - Component Sass partials and fixtures under `packages/colorado-design-system/src/components/`.
 - `_cods-color-overrides.scss`, which uses `--cods-*` custom properties for USWDS selectors, and `_uswds-theme.scss`.
-- The contract samples under `docs/governance/component-contract-samples/`, which tests compile.
+- The interactive component scaffold template, which the token pipeline tests compile.
 - `references/contrast-pairs.json`, `references/mapping.md`, and `references/design-values.json`.
 - Other tokens that alias this one: the validator reports missing targets and cycles, but a re-alias silently changes every dependent token's value.
 
@@ -63,7 +63,7 @@ A rename or removal changes the public CSS, Sass, and JSON names. State this in 
 
 ## Reviewers
 
-Per the [RACI](../../../docs/governance/ownership-and-raci.md): the Aten design lead is responsible and the State design owner accountable for tokens and visual language. Consult the accessibility lead for color, contrast, and focus changes, and technical leads for naming and generated output. For a Figma-originated change, record which Figma variable and library version it came from in the PR and in `references/mapping.md`; when no immutable library version is available, record a dated source observation and its review status. Use available authorized Figma/browser tools or a supplied reference; observations do not replace design approval.
+Consult the State design owner for token and visual-language approval, the accessibility lead for color, contrast, and focus changes, and technical leads for naming and generated output. For a Figma-originated change, record which Figma variable and library version it came from in the PR and in `references/mapping.md`; when no immutable library version is available, record a dated source observation and its review status. Use available authorized Figma/browser tools or a supplied reference; observations do not replace design approval.
 
 ## Reference
 

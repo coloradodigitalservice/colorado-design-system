@@ -91,6 +91,30 @@ test('select names, descriptions, and validation state', async ({ page }) => {
   await expect(success).not.toHaveAttribute('aria-invalid', 'true');
 });
 
+test('clicking blank space beside the label does not reactivate Select', async ({
+  page,
+  browserName,
+}) => {
+  await page.goto('/select/');
+  const control = page.locator(select('default'));
+  const label = page.locator('label[for="select-default"]');
+  await control.click();
+  if (browserName === 'chromium') {
+    await expect(page.locator('#select-default:open')).toHaveCount(1);
+  }
+  const field = (await control.boundingBox())!;
+  const caption = (await label.boundingBox())!;
+  await page.mouse.click(
+    field.x + field.width - 10,
+    caption.y + caption.height / 2,
+  );
+  await expect(control).not.toBeFocused();
+  await expect(control).toHaveValue('');
+  if (browserName === 'chromium') {
+    await expect(page.locator('#select-default:open')).toHaveCount(0);
+  }
+});
+
 test('select keyboard type-ahead, focus ring, and disabled tab skip', async ({
   page,
   browserName,
