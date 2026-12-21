@@ -22,6 +22,17 @@ export const test = base.extend<{ consoleErrors: void }>({
             headers: { 'access-control-allow-origin': '*' },
           }),
       );
+      await page.route(
+        'https://cdn.amplitude.com/script/c3a711fa83058e3b55c01b4ce798fa00.js',
+        (route) =>
+          route.fulfill({
+            contentType: 'application/javascript',
+            body: `
+              window.sessionReplay = { plugin: () => ({}) };
+              window.amplitude = { add: () => {}, init: () => {} };
+            `,
+          }),
+      );
       await page.route('https://player.vimeo.com/video/**', (route) =>
         route.fulfill({
           contentType: 'text/html',
