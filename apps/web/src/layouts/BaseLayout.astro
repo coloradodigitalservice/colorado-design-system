@@ -61,6 +61,30 @@ const inPageHeadings =
     <meta name="description" content={description} />
     <link rel="icon" href={`${baseUrl}favicon.ico`} />
     <title>{title} | Colorado Design System</title>
+    <link
+      rel="preload"
+      href="https://designsystem.colorado.gov/assets/fonts/museo-slab-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script is:inline>
+      const amplitudeScript = document.createElement('script');
+      amplitudeScript.src =
+        'https://cdn.amplitude.com/script/c3a711fa83058e3b55c01b4ce798fa00.js';
+      amplitudeScript.async = true;
+      amplitudeScript.onload = () => {
+        window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1 }));
+        window.amplitude.init('c3a711fa83058e3b55c01b4ce798fa00', {
+          fetchRemoteConfig: true,
+          autocapture: true,
+        });
+      };
+      amplitudeScript.onerror = () => {
+        console.error('Failed to load the Amplitude analytics SDK.');
+      };
+      document.head.append(amplitudeScript);
+    </script>
   </head>
   <body>
     <a class="cods-docs-skip-link" href="#main-content">
