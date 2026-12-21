@@ -21,6 +21,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/markdown-satteri": "0.4.10"
+    "@astrojs/markdown-satteri": "0.5.0"
   }
 }
