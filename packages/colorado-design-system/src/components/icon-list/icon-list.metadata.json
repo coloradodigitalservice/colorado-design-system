@@ -1,7 +1,7 @@
 {
   "name": "icon-list",
   "displayName": "Icon List",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "icon-list",
   "uswdsVersion": "3.14.0",

@@ -35,8 +35,9 @@ const upstream = metadata.uswdsEquivalent
   <h2 id="component-status-heading">Component status</h2>
   <ul>
     <li>
-      {metadata.displayName} maturity is <strong>{metadata.maturity}</strong> in
-      the <code>0.x</code> development series.
+      {metadata.displayName} maturity is <strong>{metadata.maturity}</strong>.
+      {metadata.maturity === 'experimental' &&
+        ' This component is outside the supported component contract.'}
     </li>
     <li>{accessibility}</li>
     <li>

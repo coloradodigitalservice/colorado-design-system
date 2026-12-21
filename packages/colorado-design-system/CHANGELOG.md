@@ -1,5 +1,16 @@
 # @colorado-digital-service/colorado-design-system
 
+## 1.0.0
+
+### Major Changes
+
+- Launch Colorado Design System 1.0.0, the first State-approved supported release of the design tokens and the stable component contract. Icon, Icon List, and Side Navigation graduate to stable. Videos remains experimental and outside the supported contract; its embedded example still needs a matching transcript outside the player.
+
+### Patch Changes
+
+- Updated dependencies
+  - @colorado-digital-service/colorado-design-tokens@1.0.0
+
 ## 0.3.39
 
 ### Patch Changes

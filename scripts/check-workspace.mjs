@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isReleaseVersion } from './release-lib.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const scope = '@colorado-digital-service/';
@@ -76,8 +77,10 @@ function validateWorkspace(path) {
   if (manifest.name !== expectation.name)
     fail(`${path}: expected name ${expectation.name}`);
   if (releasePackages.has(manifest.name)) {
-    if (!/^0\.\d+\.\d+$/.test(manifest.version))
-      fail(`${path}: version must be in the 0.x development series`);
+    if (!isReleaseVersion(manifest.version))
+      fail(
+        `${path}: expected a release version (MAJOR.MINOR.PATCH above 0.0.0)`,
+      );
     if (manifest.private === true)
       fail(`${path}: release packages must not be private`);
   } else {

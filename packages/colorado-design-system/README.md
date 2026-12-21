@@ -86,8 +86,9 @@ import '@colorado-digital-service/colorado-design-system/styles.css';
 ```
 
 Fixtures and metadata are exported through `./fixtures/*.html` and
-`./metadata/*.json`, including experimental components. Consult the metadata
-for maturity; an exported path does not imply stability. Per-component
+`./metadata/*.json`, including experimental components. Videos remains
+experimental and is outside the supported 1.0.0 component contract. Consult the
+metadata for maturity; an exported path does not imply stability. Per-component
 controller subpaths are not exported.
 
 ### Site Alert (stable)
@@ -222,7 +223,7 @@ documents usage, and the
 [accessibility evidence](src/components/toast/accessibility/toast.evidence.md)
 records the review.
 
-## Icon (experimental)
+## Icon (stable)
 
 The package and static release ship the complete Regular sprite and an ID-only
 index from the pinned `@phosphor-icons/core` development dependency. Browse

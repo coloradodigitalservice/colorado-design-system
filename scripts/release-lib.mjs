@@ -16,7 +16,7 @@ import {
   resolve,
 } from 'node:path';
 
-const RELEASE_TAG = /^v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/;
+const RELEASE_VERSION = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/;
 
 export const STATUS_NOTICE =
   'This is a `0.x` development release, not a supported release. Markup, tokens, CSS custom properties, controller APIs, fixtures, and package boundaries may change between releases without a migration path.';
@@ -24,14 +24,22 @@ export const STATUS_NOTICE =
 export const USWDS_ATTRIBUTION =
   'CoDS incorporates components and styles from the U.S. Web Design System (USWDS), maintained by the General Services Administration. USWDS is a public-domain design system for U.S. federal government websites and applications. See https://designsystem.digital.gov/ for more information.';
 
+export function isReleaseVersion(version) {
+  return (
+    typeof version === 'string' &&
+    RELEASE_VERSION.test(version) &&
+    version !== '0.0.0'
+  );
+}
+
 export function versionFromTag(tag) {
-  const match = RELEASE_TAG.exec(tag);
-  if (!match || match[1] === '0.0.0') {
+  const version = tag.slice(1);
+  if (!tag.startsWith('v') || !isReleaseVersion(version)) {
     throw new Error(
       `"${tag}" is not a release tag (expected vMAJOR.MINOR.PATCH, above 0.0.0)`,
     );
   }
-  return match[1];
+  return version;
 }
 
 // Pre-1.0 versions are the development channel; 1.0 and later are supported releases.

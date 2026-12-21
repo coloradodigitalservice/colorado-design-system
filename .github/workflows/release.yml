@@ -1,7 +1,7 @@
 name: Release
 
 # Tag-driven release. Builds artifacts without secrets, then publishes a GitHub
-# release (a prerelease for 0.x development versions). See docs/RELEASE.md.
+# release (a prerelease for 0.x development versions). See RELEASE.md.
 on:
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
@@ -46,6 +46,7 @@ jobs:
           corepack enable
           corepack prepare pnpm@12.4.2 --activate
       - run: pnpm install --frozen-lockfile
+      - run: pnpm release:check
       - run: pnpm check:workspace
       - run: pnpm format:check
       - run: pnpm tokens:check

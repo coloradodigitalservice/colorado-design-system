@@ -1,9 +1,9 @@
 ---
 import examples from '@colorado-digital-service/colorado-design-system/examples/hero.json';
-import { version } from '@colorado-digital-service/colorado-design-system/package.json';
 import '@colorado-digital-service/colorado-design-tokens/tokens.css';
 import '@colorado-digital-service/colorado-design-system/styles.css';
 import '../styles/site.css';
+import ReleaseStatus from '../components/ReleaseStatus.astro';
 import SiteLink from '../components/SiteLink.astro';
 
 const labels: Record<string, string> = {
@@ -58,9 +58,9 @@ const base = import.meta.env.BASE_URL;
         Opens in a new tab
       </span>
       <div class="cods-docs-container">
-        Colorado Design System documentation, development release{' '}
-        <span data-cods-release={version}>{version}</span>. Not a supported
-        release.
+        <p>
+          <ReleaseStatus />
+        </p>
         <p>
           Museo Slab is a font by{' '}
           <SiteLink class="usa-link cods-link" href="https://www.exljbris.com/">

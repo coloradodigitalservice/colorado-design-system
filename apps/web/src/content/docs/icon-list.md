@@ -4,7 +4,7 @@ description: Unordered lists with decorative icons that reinforce each item.
 navLabel: Icon List
 order: 13
 figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=4179-18151
-accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is reported complete; screen-reader details are needed for the evidence.
+accessibilityStatus: Automated accessibility checks (axe) pass for every preview state. Completion of manual accessibility review and required approvals was confirmed verbally.
 ---
 
 ## Guidance

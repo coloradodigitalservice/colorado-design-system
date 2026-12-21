@@ -51,8 +51,9 @@ test('icon list page follows the component page outline', async ({
     .toBeGreaterThan(0);
 
   const status = page.locator('[data-cods-docs-status]');
+  await expect(status).toContainText('Icon List maturity is stable.');
   await expect(status).toContainText(
-    'Automated accessibility checks (axe) pass for every preview state. Manual accessibility review is reported complete; screen-reader details are needed for the evidence.',
+    'Completion of manual accessibility review and required approvals was confirmed verbally.',
   );
   await expect(status).not.toContainText(/WCAG/);
   await expect(

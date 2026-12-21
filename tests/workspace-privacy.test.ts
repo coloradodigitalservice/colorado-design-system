@@ -44,6 +44,7 @@ describe('workspace privacy validation', () => {
     repo = mkdtempSync(join(tmpdir(), 'cods-workspace-privacy-'));
     for (const file of [
       'scripts/check-workspace.mjs',
+      'scripts/release-lib.mjs',
       `${tokens}/package.json`,
       `${system}/package.json`,
       `${example}/package.json`,
