@@ -68,7 +68,17 @@ const inPageHeadings =
       type="font/woff2"
       crossorigin
     />
-    <script src="https://cdn.amplitude.com/script/c3a711fa83058e3b55c01b4ce798fa00.js"></script><script>window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));window.amplitude.init('c3a711fa83058e3b55c01b4ce798fa00', {"fetchRemoteConfig":true,"autocapture":true});</script>
+    <script
+      is:inline
+      src="https://cdn.amplitude.com/script/c3a711fa83058e3b55c01b4ce798fa00.js"
+    ></script>
+    <script is:inline>
+      window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1 }));
+      window.amplitude.init('c3a711fa83058e3b55c01b4ce798fa00', {
+        fetchRemoteConfig: true,
+        autocapture: true,
+      });
+    </script>
   </head>
   <body>
     <a class="cods-docs-skip-link" href="#main-content">
