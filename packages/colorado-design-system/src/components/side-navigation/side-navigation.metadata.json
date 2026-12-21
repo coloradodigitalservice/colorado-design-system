@@ -1,7 +1,7 @@
 {
   "name": "side-navigation",
   "displayName": "Side Navigation",
-  "maturity": "experimental",
+  "maturity": "stable",
   "type": "static",
   "uswdsEquivalent": "sidenav",
   "uswdsVersion": "3.14.0",

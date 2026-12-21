@@ -1,17 +1,18 @@
 # Accessibility Evidence: `cods-icon`
 
-**Component maturity at time of review:** experimental  
-**Reviewer:** Not yet assigned; human accessibility review pending  
-**Date:** 2026-10-20  
-**Related work:** CODS-P3-036  
-**Related component metadata:** `icon.metadata.json`
+- **Maturity:** stable
+- **Review recorded:** 2026-12-21 (verbal confirmation)
+- **Related work:** CODS-P3-036
+- **Related component metadata:** `icon.metadata.json`
 
-Automated and emulated checks were updated for CDS-119 on 2026-11-07.
+The requester confirmed completion of human accessibility testing, including
+screen-reader review, 400% browser zoom, and Windows High Contrast, and State
+accessibility-owner sign-off. Reviewer names, screen-reader/browser pairings,
+and individual observations were not supplied.
 
-This evidence covers the static SVG usage pattern and selected-sprite delivery.
-The public page no longer renders a catalog. These checks do not approve
-consuming components or replace human assistive-technology review. Keep
-maturity experimental.
+The automated and emulated checks below were updated on 2026-11-07. They cover
+the static SVG usage pattern and selected-sprite delivery, not approval of
+consuming components or every individual icon.
 
 ## Keyboard
 
@@ -46,19 +47,16 @@ maturity experimental.
 
 ## Screen reader verification
 
-- [ ] Screen reader / browser pairing(s) tested.
-- [ ] Observed behavior notes.
-
-No screen-reader announcement is claimed. A human reviewer must test the
-standalone named SVG and the icon-only button example with a named
-screen-reader/browser pairing and record the observed announcements.
+- [x] Human screen-reader review of the standalone named SVG and icon-only
+      button example was confirmed. No specific announcement is claimed.
 
 ## Zoom and reflow
 
 - [x] On 2026-11-07, the Storybook fixture was checked at 320 by 256 CSS pixels
       and the Astro example at 320 pixels wide in Chromium, Firefox, and WebKit.
-      Icons retained geometry and neither page overflowed horizontally. Actual
-      browser zoom at 400% was not tested.
+      Icons retained geometry and neither page overflowed horizontally.
+- [x] Separately, actual browser zoom at 400% was confirmed as part of human
+      review.
 
 ## Motion
 
@@ -72,8 +70,7 @@ screen-reader/browser pairing and record the observed announcements.
       3:1. The page remained free of horizontal overflow. This does not establish
       contrast for icons on other consumer backgrounds.
 
-A real Windows High Contrast review remains necessary; browser emulation is
-not equivalent to a user session.
+- [x] Separately, human Windows High Contrast review was confirmed.
 
 ## Localization
 
@@ -85,14 +82,7 @@ not equivalent to a user session.
   a nearer explicit `dir="ltr"` prevented mirroring, and the fixture did not
   overflow. Automated tests also verify that ordinary icons do not mirror.
 
-## Open items
+## Consumer responsibilities
 
-These items remain tracked under Jira CDS-84.
-
-- Human screen-reader review of the standalone SVG and icon-only control
-  example; record the screen reader, browser, and observed announcements.
-- Real Windows forced-colors/High Contrast review.
-- Verify actual browser zoom at 400% and record the result.
-- State accessibility-owner review and sign-off remain pending.
 - Dependent components must verify functional icon/background contrast and
   their own interactive target sizes.

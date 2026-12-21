@@ -39,6 +39,9 @@ test('side navigation preview has a current link and supports keyboard navigatio
   browserName,
 }, testInfo) => {
   await page.goto('/side-navigation/');
+  await expect(page.locator('[data-cods-docs-status]')).toContainText(
+    'Side Navigation maturity is stable.',
+  );
   const sidebar = page.getByRole('navigation', { name: 'Documentation' });
   await expect(
     sidebar.getByRole('link', { name: 'Side Navigation', exact: true }),

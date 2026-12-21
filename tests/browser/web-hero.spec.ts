@@ -273,6 +273,9 @@ test('full-width Hero preview shows all four variants at desktop width', async (
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/hero-preview/');
+  await expect(page.getByRole('contentinfo')).toContainText(
+    /Supported release [1-9]\d*\.\d+\.\d+\./,
+  );
   await expect(page.locator('.cods-hero')).toHaveCount(4);
   for (const name of ['default', 'with-image', 'dark-image', 'dark-banner']) {
     const hero = page.locator(`[data-cods-fixture-state="${name}"] .cods-hero`);

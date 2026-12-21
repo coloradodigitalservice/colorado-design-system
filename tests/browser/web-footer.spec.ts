@@ -154,8 +154,8 @@ test('site footer uses the static Compact layout', async ({
     footer.getByRole('navigation', { name: 'Site policies' }),
   ).toBeVisible();
   await expect(footer.locator('[data-cods-release]')).toBeVisible();
-  await expect(footer).toContainText(/Development release \d/);
-  await expect(footer).toContainText('Not a supported release.');
+  await expect(footer).toContainText(/Supported release [1-9]\d*\.\d+\.\d+\./);
+  await expect(footer).not.toContainText('Not a supported release.');
   await expect(footer.locator('a[href*="exljbris"]')).toHaveCount(0);
   await expect(footer.locator('button')).toHaveCount(0);
 

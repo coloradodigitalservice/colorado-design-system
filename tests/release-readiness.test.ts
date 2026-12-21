@@ -68,7 +68,7 @@ describe('release readiness CLI', () => {
     expect(check().status).toBe(0);
   });
 
-  it.each(['0.2.9', '0.3.0', '0.10.0'])(
+  it.each(['0.2.9', '0.3.0', '0.10.0', '1.0.0'])(
     'accepts a prepared fixed-group release %s',
     (value) => {
       for (const path of packages) version(path, value);
@@ -96,6 +96,7 @@ describe('release readiness CLI', () => {
   });
 
   it('allows a prepared snapshot without a PR base', () => {
+    for (const path of packages) version(path, '1.0.0');
     expect(check('').status).toBe(0);
   });
 
@@ -128,13 +129,23 @@ describe('release readiness CLI', () => {
     expect(check().output).toContain('must advance from 0.2.8');
   });
 
-  it.each(['1.0.0', '0.2.9-beta.1', '0.02.9', 'not-a-version'])(
-    'rejects unsupported version %s',
+  it('accepts a supported patch and rejects a return to the development series', () => {
+    for (const path of packages) version(path, '1.0.0');
+    commit();
+    base = git('rev-parse', 'HEAD');
+    for (const path of packages) version(path, '1.0.1');
+    expect(check().status).toBe(0);
+    for (const path of packages) version(path, '0.99.99');
+    expect(check().output).toContain('must advance from 1.0.0');
+  });
+
+  it.each(['0.0.0', '1.0.0-beta.1', '01.0.0', '0.02.9', 'not-a-version'])(
+    'rejects invalid release version %s',
     (value) => {
       for (const path of packages) version(path, value);
       const result = check();
       expect(result.status).not.toBe(0);
-      expect(result.output).toContain('expected a development version');
+      expect(result.output).toContain('expected a release version');
     },
   );
 

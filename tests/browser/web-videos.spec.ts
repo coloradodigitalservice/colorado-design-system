@@ -100,6 +100,10 @@ test('videos page follows the component page outline', async ({
   }
 
   const status = page.locator('[data-cods-docs-status]');
+  await expect(status).toContainText('Videos maturity is experimental.');
+  await expect(status).toContainText(
+    'outside the supported component contract',
+  );
   await expect(status).toContainText(
     'Manual accessibility testing was reported complete.',
   );

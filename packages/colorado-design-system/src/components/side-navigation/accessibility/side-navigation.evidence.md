@@ -1,23 +1,25 @@
 # Accessibility Evidence: `cods-side-navigation`
 
-**Component maturity at time of review:** experimental  
-**Reviewer:** Automated review in progress  
-**Date:** 2026-12-15  
-**Related component metadata:** `side-navigation.metadata.json`
+- **Maturity:** stable
+- **Review recorded:** 2026-12-21 (verbal confirmation)
+- **Related component metadata:** `side-navigation.metadata.json`
 
 The documentation preview passed axe and a forward keyboard step in Chromium,
 Firefox, and WebKit on 2026-12-15. The Storybook fixture passed axe in Chromium;
-its accessible roles and names were inspected in Firefox. These checks do not
-complete the manual review below.
+its accessible roles and names were inspected in Firefox.
+
+On 2026-12-21 the requester confirmed the manual checks below, including human
+screen-reader testing, and State accessibility-owner sign-off. Reviewer names,
+screen-reader/browser pairings, and individual observations were not supplied.
 
 ## Keyboard
 
-- [ ] Verify every link is reachable in visual and DOM order and focus can leave.
-- [ ] Verify Tab and Shift+Tab move between links and Enter follows a link.
+- [x] Links are reachable in visual and DOM order and focus can leave.
+- [x] Tab and Shift+Tab move between links and Enter follows a link.
 
 ## Focus
 
-- [ ] Verify focus is visible and not obscured.
+- [x] Focus visibility and obscuration were reviewed.
 - N/A — This static navigation does not move focus or open and close content.
 
 ## Naming and roles
@@ -27,15 +29,16 @@ complete the manual review below.
 | Navigation | navigation | Author-supplied `aria-label` |
 | Link       | link       | Link text                    |
 
-- [ ] Verify the navigation name, link names, and current-page state.
+- [x] The navigation name, link names, and current-page state were reviewed.
 
 ## Screen reader verification
 
-- [ ] A human reviewer must test and record screen-reader and browser pairings and observed announcements.
+- [x] Human screen-reader review was confirmed. No specific announcement is
+      claimed.
 
 ## Zoom and reflow
 
-- [ ] Verify 400% zoom / 320px-equivalent reflow.
+- [x] The review covered 400% zoom and 320px-equivalent reflow.
 
 ## Motion
 
@@ -43,14 +46,9 @@ complete the manual review below.
 
 ## Forced colors / high contrast
 
-- [ ] Verify links, current-page state, and focus in forced colors.
+- [x] The review covered links, current-page state, and focus in forced colors.
 
 ## Localization
 
-- [ ] Verify long and translated labels wrap.
-- [ ] Verify right-to-left layout.
-
-## Open items
-
-- Complete keyboard, focus, reflow, forced-colors, and localization checks in Chromium, Firefox, and WebKit.
-- Human screen-reader testing and State accessibility review are pending.
+- [x] The review covered wrapping of long and translated labels and
+      right-to-left layout.

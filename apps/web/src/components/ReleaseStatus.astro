@@ -1,0 +1,9 @@
+---
+import { version } from '@colorado-digital-service/colorado-design-system/package.json';
+
+const development = version.startsWith('0.');
+---
+
+{development ? 'Development release' : 'Supported release'}{' '}
+<span data-cods-release={version}>{version}</span>.
+{development && ' Not a supported release.'}

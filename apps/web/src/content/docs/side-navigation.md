@@ -3,7 +3,7 @@ title: Side Navigation
 description: A list of links to related pages within a section.
 navLabel: Side Navigation
 order: 150
-accessibilityStatus: Experimental. Automated and manual accessibility review is in progress; screen-reader testing requires a human reviewer.
+accessibilityStatus: Completion of manual accessibility review and State accessibility-owner sign-off was confirmed verbally.
 ---
 
 ## Guidance

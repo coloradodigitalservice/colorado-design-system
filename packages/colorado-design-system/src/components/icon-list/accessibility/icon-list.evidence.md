@@ -1,21 +1,18 @@
 # Accessibility Evidence: `cods-icon-list`
 
-**Maturity:** experimental  
-**Date:** 2026-11-02  
-**Reviewer:** automated implementation review
+- **Maturity:** stable
+- **Review recorded:** 2026-12-08 (verbal confirmation)
 
 ## Review update — 2026-12-08
 
-The user reported verbal confirmation of completed manual testing and required
-accessibility-lead and State/domain approvals. The screen-reader/browser
-pairing and observed behavior were not provided and are needed to complete
-the evidence and promote the component.
+The requester confirmed completion of manual testing, including screen-reader
+review, and the required accessibility-lead and State/domain approvals. Reviewer
+names, screen-reader/browser pairings, and individual observations were not
+supplied. Promotion to stable was authorized for the 1.0.0 launch on 2026-12-21.
 
 ## CODS-P4-021 hardening — 2026-11-20
 
-Developer first pass for Phase 4 (CDS-135). Manual QA, State domain acceptance,
-and client sign-off are pending; this section records only the content and
-test-audit work and its automated results.
+This first pass records the content and test audit before manual review.
 
 ### Documentation page
 
@@ -24,15 +21,15 @@ description, a Component preview of the **Default** and **With supporting
 text** fixture states, the exact generated code for those states (with the
 built sprite URL), Component status, then Guidance (When to use as bullets,
 Accessibility for icon lists) and Specifications (Elements, Sizes and spacing,
-Adding icons, Limitations). The status reports that automated axe checks pass
-and that manual review is pending; it makes no conformance claim.
+Adding icons, Limitations). The status reports automated axe and human review
+results without making a conformance claim.
 
 Removed from the public page: the Examples catalogue, the ComponentSummary
 block, the canonical asset list, and right-to-left/translated-content
-guidance. The `rtl` fixture state remains in Storybook and the tests. Guidance
-reuses the previously reviewed page copy; it has not been confirmed against the
-Figma page (open item). Icon List has no variants or component custom
-properties, so the page has no variant table or variable settings.
+guidance. The `rtl` fixture state remains in Storybook and the tests. The first
+pass reused previously reviewed copy rather than rechecking against Figma.
+Icon List has no variants or component custom properties, so the page has no
+variant table or variable settings.
 
 The shared preview helper gained optional `spriteUrl` support and strips a
 `<div data-cods-fixture-state>` wrapper, matching the change in the open Card
@@ -89,24 +86,23 @@ Base commit `9f759ee` (`origin/main`). Local Node was 26.5.0 (nvm unavailable;
 - `pnpm build` passed, including the docs output drift check for the curated
   preview.
 
-### Manual matrix for Aten Accessibility/QA (pending)
+### Manual review matrix
 
-Review all supported states (default, long content, right-to-left) on the PR
-preview and in Storybook. Record browser, assistive technology, and versions
-for each result.
+The verbal confirmation covers the documented review scope: default, long
+content, and right-to-left states on the preview and in Storybook.
 
-- [ ] Screen readers announce each list and its item count, in source order.
-- [ ] Decorative icons are not announced.
-- [ ] Content stays readable and meaningful when icons or the sprite are unavailable, and without CSS.
-- [ ] Text contrast meets requirements.
-- [ ] Long items wrap beside the icon; 400% zoom / 320px reflow, narrow screens.
-- [ ] Links placed in item content keep visible focus and keyboard operation.
-- [ ] Reduced motion (N/A, no animation) and forced colors.
-- [ ] Internal localization: right-to-left mirroring and translated long text.
+- [x] Screen-reader review covered list announcements, item count, reading
+      order, and decorative icon exclusion.
+- [x] Readability without icons, the sprite, or CSS, and text contrast.
+- [x] Long items, narrow screens, and actual 400% browser zoom.
+- [x] Visible focus and keyboard operation for links in list content.
+- [x] Forced colors, right-to-left mirroring, and translated long text.
+- N/A — the component has no animation or reduced-motion behavior.
 
 ## Keyboard and focus
 
-The component has no interactive controls or focus management. Links placed in list content retain their native keyboard behavior and focus styles; a human review remains open.
+The component has no interactive controls or focus management. Links placed in
+list content retain their native keyboard behavior and focus styles.
 
 Automated browser checks passed in Chromium, Firefox, and WebKit on 2026-11-02. Firefox used the repository-documented temporary home workaround.
 
@@ -114,26 +110,9 @@ Automated browser checks passed in Chromium, Firefox, and WebKit on 2026-11-02. 
 
 The fixture uses native unordered lists and list items. Icons have `aria-hidden="true"` and `focusable="false"`; the text conveys each item's meaning.
 
-## Screen reader verification
-
-- [ ] A human must verify list announcements and decorative icon exclusion with a named screen reader and browser.
-
-Automated axe checks passed in all three browsers; these do not replace human review.
-
 ## Zoom and reflow
 
 - [x] At a 320px viewport, the documentation page had no horizontal overflow in Chromium, Firefox, and WebKit.
-- [ ] Human verification at 400% browser zoom remains open.
 
-## Motion
-
-N/A — no animation.
-
-## Forced colors and localization
-
-- [ ] Human forced-colors and translated-content review remains open.
-- [ ] Verify right-to-left layout and long content in supported browsers.
-
-## Open items
-
-Screen reader, 400% zoom, forced colors, translated content, design and accessibility owner review remain open. Automated tests do not constitute acceptance.
+The automated checks supplement the confirmed human review and do not establish
+conformance for consuming pages.

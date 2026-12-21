@@ -4,6 +4,12 @@
 **Date:** 2026-11-09  
 **Related component metadata:** `videos.metadata.json`
 
+## 1.0.0 scope — 2026-12-21
+
+The requester deferred stabilization of Videos. It remains experimental and
+outside the supported 1.0.0 component contract. The embedded example still
+needs a matching transcript outside the player.
+
 ## Manual testing and stabilization follow-up — 2026-12-11
 
 The requester confirmed that manual accessibility testing, State accessibility

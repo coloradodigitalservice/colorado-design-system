@@ -17,7 +17,7 @@ This repository contains the packages and the source for the [public reference s
 
 ## Releases
 
-See [GitHub Releases](https://github.com/coloradodigitalservice/colorado-design-system/releases) for release notes and versioned downloads. The `0.x` series consists of development releases, not supported releases. During `0.x`, package APIs and component markup may change even if a component is marked stable. A supported `1.0.x` release requires State approval.
+See [GitHub Releases](https://github.com/coloradodigitalservice/colorado-design-system/releases) for release notes and versioned downloads. Version `1.0.0` is the first State-approved supported release. Support covers the design tokens and components marked stable. [Videos](apps/web/src/content/docs/videos.md) remains experimental and is not part of the supported component contract. The `0.x` series remains available as unsupported development prereleases.
 
 ## Getting started
 
@@ -27,10 +27,10 @@ See [GitHub Releases](https://github.com/coloradodigitalservice/colorado-design-
 
 ## Installing CoDS
 
-In your application (not this monorepo), install the two packages together from the `dev` dist-tag when it is available:
+In your application (not this monorepo), install the two packages together. The default npm dist-tag (`latest`) is for supported releases:
 
 ```sh
-npm install @colorado-digital-service/colorado-design-tokens@dev @colorado-digital-service/colorado-design-system@dev
+npm install @colorado-digital-service/colorado-design-tokens @colorado-digital-service/colorado-design-system
 ```
 
 If a version is not available on npm, download the two `.tgz` package archives for the same version from [GitHub Releases](https://github.com/coloradodigitalservice/colorado-design-system/releases). Without a package manager, use the `colorado-design-system-*.tar.gz` distribution archive instead. [Verify and install the downloads](RELEASE.md#verify-and-install-downloads) before using them.

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { isReleaseVersion, versionSection } from './release-lib.mjs';
 
 const packages = [
   'packages/colorado-design-tokens',
@@ -30,12 +31,9 @@ if (pending.length) {
 function versionsAt(ref) {
   return packages.map((path) => {
     const { version } = JSON.parse(read(ref, `${path}/package.json`));
-    if (
-      typeof version !== 'string' ||
-      !/^0\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)
-    ) {
+    if (!isReleaseVersion(version)) {
       throw new Error(
-        `${path}: expected a development version (0.MINOR.PATCH), received ${version}`,
+        `${path}: expected a release version (MAJOR.MINOR.PATCH above 0.0.0), received ${version}`,
       );
     }
     return version;
@@ -79,18 +77,22 @@ if (process.argv[2]) {
   if (bumped) {
     for (const [index, path] of packages.entries()) {
       const version = versions[index];
-      const [, minor, patch] = version.split('.').map(BigInt);
-      const [, oldMinor, oldPatch] = previous[index].split('.').map(BigInt);
-      if (minor < oldMinor || (minor === oldMinor && patch <= oldPatch)) {
+      const currentParts = version.split('.').map(BigInt);
+      const previousParts = previous[index].split('.').map(BigInt);
+      const difference = currentParts.findIndex(
+        (part, position) => part !== previousParts[position],
+      );
+      if (
+        difference < 0 ||
+        currentParts[difference] < previousParts[difference]
+      ) {
         failures.push(
           `${path}: version ${version} must advance from ${previous[index]} on the PR base. Update your branch from main and regenerate the version changes.`,
         );
       }
-      const heading = new RegExp(
-        `^## ${version.replaceAll('.', '\\.')}\\s*$`,
-        'm',
-      );
-      if (!heading.test(read('HEAD', `${path}/CHANGELOG.md`))) {
+      if (
+        versionSection(read('HEAD', `${path}/CHANGELOG.md`), version) === null
+      ) {
         failures.push(
           `${path}/CHANGELOG.md: missing ## ${version}. Run pnpm release:version and commit the changelog.`,
         );

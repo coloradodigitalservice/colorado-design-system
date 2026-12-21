@@ -36,7 +36,7 @@ Run `pnpm format:check` for Markdown edits. For code changes, use `pnpm lint`, `
 
 [Foundation CI](./.github/workflows/foundation.yml) always checks workspace boundaries, formatting, and release readiness. [Changed paths](./scripts/ci-scope.mjs) select additional code, reference site, and Storybook jobs. The site runs in Chromium, Firefox, and WebKit; Storybook runs in Chromium. Check the combined `foundation` result, not just an individual job.
 
-Changes under either published package require [release preparation](./RELEASE.md#prepare-a-development-release) on the same pull request, even for package documentation. Pending changesets block all pull requests.
+Changes under either published package require [release preparation](./RELEASE.md#prepare-a-release) on the same pull request, even for package documentation. Pending changesets block all pull requests.
 
 ### Component checklist
 

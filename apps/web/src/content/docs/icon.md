@@ -9,6 +9,10 @@ figma: https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-Syste
 
 ## Browse the library
 
+The Icon component and its documented usage patterns are stable. See the
+[accessibility evidence](https://github.com/coloradodigitalservice/colorado-design-system/blob/main/packages/colorado-design-system/src/components/icon/accessibility/icon.evidence.md)
+for the scope of the review.
+
 Browse [Phosphor Icons](https://phosphoricons.com/) and choose the **Regular**
 weight. CoDS includes the complete Regular sprite and a compact ID index from
 the pinned `@phosphor-icons/core` release; it does not maintain a separate

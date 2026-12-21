@@ -42,7 +42,7 @@ at 80rem (1280px), including token-based 32px side gutters, matching the website
 mockup. Documentation examples use the available
 content column instead of a prose-width cap. `BaseLayout.astro` loads package
 styles once and renders `SiteFooter.astro`, a static Compact footer with
-contact links, State policy links, and the current development release.
+contact links, State policy links, and the current package release.
 The unavailable Google Space link is omitted rather than published as a placeholder.
 The Footer documentation page also previews the canonical Full and Compact
 fixtures; only its Full preview needs controller initialization.

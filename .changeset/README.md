@@ -1,7 +1,7 @@
 # Changesets
 
-Release intent for the `0.x` development series. Add one changeset per user-visible change with `pnpm changeset`. See [docs/RELEASE.md](../docs/RELEASE.md) for the full workflow.
+Add one changeset per user-visible change with `pnpm changeset`. See the [release guide](../RELEASE.md) for the full workflow.
 
 - Both `@colorado-digital-service` packages share one version (`fixed` group), so select either; the version moves together.
-- Choose `patch` for task-level changes. Choose `minor` only when closing a delivery phase (for example `0.1.0` closes Phase 1). Never choose `major`; `1.0.0` is a separate readiness-gated decision. Mark a breaking change by starting its summary with `BREAKING:`; the release script lists those under "Known breaking changes".
+- For supported releases, choose `patch` for compatible fixes and `minor` for backward-compatible additions. A `major` bump for an incompatible change to the supported contract requires separate State approval. The first supported release, `1.0.0`, was a separate readiness-gated decision. Start breaking-change summaries with `BREAKING:`; the release script lists those under "Known breaking changes".
 - Internal `@cods-internal/*` workspaces are ignored.
