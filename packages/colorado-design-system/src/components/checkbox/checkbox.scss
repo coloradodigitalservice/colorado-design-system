@@ -181,6 +181,20 @@ $disabled-mixed-path: './icons/minus--171717.svg';
     );
   }
 
+  // The checkbox hint appears inside the label, 
+  // so it's part of the click target and lines up with the label text. 
+  .cods-checkbox__hint {
+    display: block;
+    margin-block: var(--cods-space-2xs) 0;
+    color: var(--cods-color-text-secondary);
+    font-size: var(--cods-font-size-desktop-body-sm);
+    line-height: var(--cods-line-height-desktop-body-sm);
+  }
+
+  .cods-checkbox__input:disabled + .cods-checkbox__label .cods-checkbox__hint {
+    color: var(--cods-color-text-disabled);
+  }
+
   .cods-checkbox__group {
     min-inline-size: 0;
   }
@@ -253,6 +267,10 @@ $disabled-mixed-path: './icons/minus--171717.svg';
 
     .cods-checkbox--card .cods-checkbox__error {
       padding-inline-start: 0;
+    }
+
+    .cods-checkbox__hint {
+      color: CanvasText;
     }
   }
 }

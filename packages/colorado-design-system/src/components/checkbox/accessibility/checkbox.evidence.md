@@ -6,6 +6,21 @@
 
 **Related component metadata:** `checkbox.metadata.json`
 
+## Hint state — 2026-12-14
+
+Added the `with-hint` fixture state and `cods-checkbox__hint`. The hint text
+is inside the label, after the label text (like USWDS's label description), so
+clicking it toggles the checkbox and it lines up with the label text. It has
+`aria-hidden="true"`, so it isn't part of the accessible name, and the input's
+`aria-describedby` references it (hint ID first when an error is added), so it's
+read once, as the description.
+
+Automated: `web-checkbox.spec.ts` adds the state to the page-outline order and
+the keyboard sequence, and a test that checks the name, the description,
+alignment with the label text, and that clicking the hint toggles the checkbox.
+
+Manual: screen-reader (VoiceOver) confirmation that the hint is announced once.
+
 ## CODS-P4-015 stabilization — 2026-11-23
 
 The requester confirmed that all outstanding manual checks and required
@@ -108,6 +123,7 @@ Completion of the following checks was confirmed by the requester on
   | Standard and card inputs | checkbox | Associated visible label                              |
   | Group                    | group    | Fieldset legend                                       |
   | Invalid input            | checkbox | Label; `aria-describedby` points to the visible error |
+  | Input with hint          | checkbox | Label; `aria-describedby` points to the visible hint  |
 
 ## Screen reader verification
 

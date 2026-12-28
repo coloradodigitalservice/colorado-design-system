@@ -39,6 +39,7 @@ test('checkbox page follows the component page outline', async ({
   const states = [
     'default',
     'checked',
+    'with-hint',
     'indeterminate',
     'disabled',
     'disabled-checked',
@@ -46,6 +47,7 @@ test('checkbox page follows the component page outline', async ({
     'grouped',
     'card',
     'card-checked',
+    'card-with-hint',
     'card-indeterminate',
     'card-disabled',
     'card-disabled-checked',
@@ -99,6 +101,8 @@ test('native label, keyboard, disabled, group, validation, and mixed semantics',
   await expect(input).toBeFocused();
   await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   await expect(page.locator('#checkbox-checked')).toBeFocused();
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(page.locator('#checkbox-with-hint')).toBeFocused();
   await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   await expect(page.locator('#checkbox-indeterminate')).toBeFocused();
   await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
@@ -388,4 +392,29 @@ test('focused selected cards retain their border and card errors align with labe
   await expect(
     page.locator('#checkbox-card + label + .cods-checkbox__error'),
   ).toHaveCSS('padding-inline-start', '0px');
+});
+
+test('hints describe the checkbox, align with the label text, and toggle it', async ({
+  page,
+}) => {
+  const input = page.locator('#checkbox-with-hint');
+  const hint = page.locator('#checkbox-with-hint-description');
+  await expect(input).toHaveAccessibleName('Send me email updates');
+  await expect(input).toHaveAccessibleDescription(
+    'You can unsubscribe at any time.',
+  );
+  const alignment = await hint.evaluate((element) => {
+    const label = element.closest('label')!;
+    return {
+      label:
+        label.getBoundingClientRect().left +
+        parseFloat(getComputedStyle(label).paddingLeft),
+      hint: element.getBoundingClientRect().left,
+    };
+  });
+  expect(alignment.hint).toBe(alignment.label);
+  await hint.click();
+  await expect(input).toBeChecked();
+  await hint.click();
+  await expect(input).not.toBeChecked();
 });
