@@ -70,8 +70,11 @@ CoDS class with the USWDS `usa-link` class on an enabled `<a href>` element.
 | `cods-link__icon--prefix` | Places the icon before the label.                               |
 | `cods-link__new-tab`      | New-tab notice inside the link; pair with `usa-sr-only`.        |
 
-All sizes inherit line height from the surrounding content. Inline visited links
-change color; standalone visited links keep their default color.
+Inline links inherit the surrounding font, including its size, weight, and line
+height. No size modifier is needed to match the surrounding text. Use
+`cods-link--small` or `cods-link--large` only to set an explicit size. Standalone
+links use UI typography and inherit the surrounding line height. Inline visited
+links change color; standalone visited links keep their default color.
 
 ### Adding icons
 

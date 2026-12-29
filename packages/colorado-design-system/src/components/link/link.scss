@@ -8,9 +8,7 @@ $link-download-icon: './icons/download.svg';
   .cods-link {
     --cods-link-rtl-transform: none;
 
-    font-family: var(--cods-font-family-body), sans-serif;
-    font-size: var(--cods-font-size-desktop-body);
-    font-weight: var(--cods-font-weight-desktop-body);
+    font: inherit;
     overflow-wrap: anywhere;
     text-decoration: underline solid;
     text-decoration-thickness: var(--cods-link-underline-thickness);
@@ -43,6 +41,7 @@ $link-download-icon: './icons/download.svg';
     flex-wrap: wrap;
     gap: var(--cods-space-2xs);
     max-inline-size: 100%;
+    font-family: var(--cods-font-family-body), sans-serif;
     font-size: var(--cods-font-size-desktop-ui);
     font-weight: var(--cods-font-weight-desktop-ui);
     text-decoration: none;

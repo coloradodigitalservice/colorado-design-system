@@ -131,13 +131,8 @@ main h1 {
   line-height: var(--cods-line-height-mobile-body-lg);
 }
 
-.cods-docs-lead .cods-link {
-  font-size: inherit;
-}
-
 .cods-hero__intro .cods-link {
   color: inherit;
-  font-size: inherit;
 }
 
 .cods-docs-logo-example {
