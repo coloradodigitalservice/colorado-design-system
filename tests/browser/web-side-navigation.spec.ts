@@ -7,7 +7,7 @@ test('desktop sidebar fits its column and distinguishes current, hover, and pres
   const sidebar = page.getByRole('navigation', { name: 'Documentation' });
   const list = sidebar.locator('ul:visible');
   const current = sidebar.getByRole('link', { name: 'Accordion', exact: true });
-  const link = sidebar.getByRole('link', { name: 'Breadcrumbs', exact: true });
+  const link = sidebar.getByRole('link', { name: 'Breadcrumb', exact: true });
 
   expect((await list.boundingBox())!.width).toBe(
     (await sidebar.boundingBox())!.width,

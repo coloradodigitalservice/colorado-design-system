@@ -92,7 +92,7 @@ export function generateExamples(metadata, fixture) {
     const document = dom.window.document;
     if (
       document.querySelector('script, style') ||
-      (metadata.name !== 'videos' && document.querySelector('iframe')) ||
+      (metadata.name !== 'video' && document.querySelector('iframe')) ||
       /\{\{|<%/.test(fixture)
     )
       fail('fixture must be plain semantic HTML');

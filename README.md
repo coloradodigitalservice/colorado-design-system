@@ -17,7 +17,7 @@ This repository contains the packages and the source for the [public reference s
 
 ## Releases
 
-See [GitHub Releases](https://github.com/coloradodigitalservice/colorado-design-system/releases) for release notes and versioned downloads. Version `1.0.0` is the first State-approved supported release. Support covers the design tokens and components marked stable. [Videos](apps/web/src/content/docs/videos.md) remains experimental and is not part of the supported component contract. The `0.x` series remains available as unsupported development prereleases.
+See [GitHub Releases](https://github.com/coloradodigitalservice/colorado-design-system/releases) for release notes and versioned downloads. Version `1.0.0` is the first State-approved supported release. Support covers the design tokens and components marked stable. [Video](apps/web/src/content/docs/video.md) remains experimental and is not part of the supported component contract. The `0.x` series remains available as unsupported development prereleases.
 
 ## Getting started
 

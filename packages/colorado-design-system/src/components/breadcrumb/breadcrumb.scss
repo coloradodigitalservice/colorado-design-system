@@ -1,0 +1,190 @@
+// Resolve alongside the compiled package CSS, like USWDS's theme image path.
+$separator-path: './icons/caret-right.svg';
+
+@layer cods.components {
+  .cods-breadcrumb {
+    --cods-breadcrumb-background: transparent;
+    --cods-breadcrumb-color: var(--cods-color-text-secondary);
+    --cods-breadcrumb-link-color: var(--cods-color-text-action-link-standalone);
+    --cods-breadcrumb-separator-color: var(--cods-color-icon-default);
+    --cods-breadcrumb-gap: var(--cods-space-2xs);
+
+    padding: var(--cods-space-sm) 0;
+    background: var(--cods-breadcrumb-background);
+    color: var(--cods-breadcrumb-color);
+    font-family: var(--cods-font-family-body);
+    font-size: var(--cods-font-size-desktop-ui);
+    font-weight: var(--cods-font-weight-regular);
+    line-height: inherit;
+  }
+
+  .cods-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cods-space-sm) var(--cods-breadcrumb-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Reset USWDS positioning before applying the responsive presentation.
+  .cods-breadcrumb__item {
+    position: static;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--cods-breadcrumb-gap);
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-weight: inherit;
+  }
+
+  // Empty generated content is decorative; use the shared Phosphor Regular caret.
+  .cods-breadcrumb__item:not(:last-child)::after {
+    content: '';
+    position: static;
+    display: block;
+    flex: none;
+    width: var(--cods-font-size-desktop-ui);
+    height: 1lh;
+    margin: 0;
+    background: var(--cods-breadcrumb-separator-color);
+    mask: url($separator-path) center / contain no-repeat;
+  }
+
+  .cods-breadcrumb__item:dir(rtl)::after {
+    transform: scaleX(-1);
+  }
+
+  .cods-breadcrumb__link {
+    display: inline;
+    min-width: 0;
+    padding: 0;
+    color: var(--cods-breadcrumb-link-color);
+    text-indent: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .cods-breadcrumb__link span {
+    text-decoration: none;
+  }
+
+  .cods-breadcrumb__previous {
+    display: none;
+  }
+
+  .cods-breadcrumb__link::before {
+    content: none;
+  }
+
+  .cods-breadcrumb__link:visited {
+    color: var(--cods-color-text-action-link-visited);
+  }
+
+  .cods-breadcrumb__link:hover {
+    color: var(--cods-color-text-action-link-standalone-hover);
+    text-decoration: none;
+  }
+
+  .cods-breadcrumb__link:active {
+    color: var(--cods-color-text-action-link-active);
+  }
+
+  .cods-breadcrumb__link:focus-visible {
+    color: var(--cods-color-text-action-link-inline);
+    outline: var(--cods-focus-ring-offset) solid transparent;
+    outline-offset: var(--cods-focus-ring-offset);
+    border-radius: var(--cods-radius-sm);
+    box-shadow:
+      0 0 0 var(--cods-focus-ring-offset) var(--cods-color-focus-gap),
+      0 0 0 var(--cods-space-2xs) var(--cods-color-bg-action-focus);
+  }
+
+  .cods-breadcrumb--inverse {
+    --cods-breadcrumb-background: var(--cods-color-bg-action-primary);
+    --cods-breadcrumb-color: var(--cods-color-text-action-primary);
+    --cods-breadcrumb-link-color: var(--cods-color-text-action-primary);
+    --cods-breadcrumb-separator-color: var(--cods-color-text-action-primary);
+  }
+
+  .cods-breadcrumb--inverse
+    .cods-breadcrumb__link:is(:visited, :hover, :active, :focus-visible) {
+    color: var(--cods-color-text-action-primary);
+  }
+
+  @media (width < 40rem) {
+    .cods-breadcrumb__list:has(.cods-breadcrumb__link)
+      .cods-breadcrumb__item:not(:nth-last-child(2)) {
+      display: none;
+    }
+
+    .cods-breadcrumb__item:nth-last-child(2)::after {
+      content: none;
+    }
+
+    .cods-breadcrumb__item:nth-last-child(2)::before {
+      content: '';
+      display: block;
+      flex: none;
+      width: var(--cods-font-size-desktop-ui);
+      height: 1lh;
+      background: var(--cods-breadcrumb-separator-color);
+      mask: url($separator-path) center / contain no-repeat;
+      transform: scaleX(-1);
+    }
+
+    .cods-breadcrumb__item:nth-last-child(2):dir(rtl)::before {
+      transform: none;
+    }
+
+    .cods-breadcrumb__previous {
+      display: inline;
+    }
+
+    .cods-breadcrumb__ancestor {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cods-breadcrumb {
+      --cods-breadcrumb-background: Canvas;
+
+      color: CanvasText;
+    }
+
+    .cods-breadcrumb__link {
+      color: LinkText;
+    }
+
+    .cods-breadcrumb__link:visited {
+      color: VisitedText;
+    }
+
+    .cods-breadcrumb__link:focus-visible,
+    .cods-breadcrumb--inverse
+      .cods-breadcrumb__link:is(:visited, :hover, :active, :focus-visible) {
+      color: LinkText;
+      outline-color: Highlight;
+    }
+
+    .cods-breadcrumb__item:not(:last-child)::after,
+    .cods-breadcrumb__item:nth-last-child(2)::before {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

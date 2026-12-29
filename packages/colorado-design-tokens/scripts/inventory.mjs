@@ -98,7 +98,7 @@ export function validateComponentInventory(
     const incomplete =
       (component.name === 'Maps' &&
         component.designCoverage === 'reference-only') ||
-      (component.name === 'Videos' &&
+      (component.name === 'Video' &&
         component.designCoverage === 'design-incomplete') ||
       (inventory.experimentalComponents?.includes(component) &&
         component.designCoverage === 'upstream-only');

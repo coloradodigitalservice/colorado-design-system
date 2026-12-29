@@ -23,5 +23,5 @@ Automated checks supplement, rather than replace, manual accessibility review. K
 ## Story conventions
 
 - A story's `render` function returns the component's canonical fixture markup (imported from its `*.fixture.html` file) rather than re-authoring a parallel copy of the markup, so documentation and the component contract's fixture cannot drift apart.
-- Stories for package components use the title `Components/<Name>`, for example `Components/Tags`.
+- Stories for package components use the title `Components/<Name>`, for example `Components/Tag`.
 - A story file never defines its own markup, styles, or a second copy of a component's public API — it only wires the existing fixture and stylesheet into Storybook. This keeps Storybook a consumer of the canonical component contract, not a second source of truth.

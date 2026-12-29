@@ -7,7 +7,7 @@ import CheckboxExamples from '../components/CheckboxExamples.astro';
 import buttonMetadata from '@colorado-digital-service/colorado-design-system/metadata/button.json';
 import ButtonExamples from '../components/ButtonExamples.astro';
 import AccordionExamples from '../components/AccordionExamples.astro';
-import BreadcrumbsExamples from '../components/BreadcrumbsExamples.astro';
+import BreadcrumbExamples from '../components/BreadcrumbExamples.astro';
 import SelectExamples from '../components/SelectExamples.astro';
 import RadioExamples from '../components/RadioExamples.astro';
 import ComboBoxExamples from '../components/ComboBoxExamples.astro';
@@ -17,7 +17,7 @@ import LinkExamples from '../components/LinkExamples.astro';
 import DividerExamples from '../components/DividerExamples.astro';
 import ElevationExamples from '../components/ElevationExamples.astro';
 import ComponentStatus from '../components/ComponentStatus.astro';
-import tagsMetadata from '@colorado-digital-service/colorado-design-system/metadata/tags.json';
+import tagMetadata from '@colorado-digital-service/colorado-design-system/metadata/tag.json';
 import selectMetadata from '@colorado-digital-service/colorado-design-system/metadata/select.json';
 import accordionMetadata from '@colorado-digital-service/colorado-design-system/metadata/accordion.json';
 import linkMetadata from '@colorado-digital-service/colorado-design-system/metadata/link.json';
@@ -26,7 +26,7 @@ import inputMetadata from '@colorado-digital-service/colorado-design-system/meta
 import searchMetadata from '@colorado-digital-service/colorado-design-system/metadata/search.json';
 import radioMetadata from '@colorado-digital-service/colorado-design-system/metadata/radio.json';
 import cardMetadata from '@colorado-digital-service/colorado-design-system/metadata/card.json';
-import breadcrumbsMetadata from '@colorado-digital-service/colorado-design-system/metadata/breadcrumbs.json';
+import breadcrumbMetadata from '@colorado-digital-service/colorado-design-system/metadata/breadcrumb.json';
 import checkboxMetadata from '@colorado-digital-service/colorado-design-system/metadata/checkbox.json';
 import comboBoxMetadata from '@colorado-digital-service/colorado-design-system/metadata/combo-box.json';
 import dividerMetadata from '@colorado-digital-service/colorado-design-system/metadata/divider.json';
@@ -39,7 +39,7 @@ import languageSelectorMetadata from '@colorado-digital-service/colorado-design-
 import processListMetadata from '@colorado-digital-service/colorado-design-system/metadata/process-list.json';
 import siteAlertMetadata from '@colorado-digital-service/colorado-design-system/metadata/site-alert.json';
 import heroMetadata from '@colorado-digital-service/colorado-design-system/metadata/hero.json';
-import videosMetadata from '@colorado-digital-service/colorado-design-system/metadata/videos.json';
+import videoMetadata from '@colorado-digital-service/colorado-design-system/metadata/video.json';
 import toastMetadata from '@colorado-digital-service/colorado-design-system/metadata/toast.json';
 import tooltipMetadata from '@colorado-digital-service/colorado-design-system/metadata/tooltip.json';
 import IconExamples from '../components/IconExamples.astro';
@@ -48,8 +48,8 @@ import HeaderExamples from '../components/HeaderExamples.astro';
 import InputExamples from '../components/InputExamples.astro';
 import IconListExamples from '../components/IconListExamples.astro';
 import HeroExamples from '../components/HeroExamples.astro';
-import VideosExamples from '../components/VideosExamples.astro';
-import TagsExamples from '../components/TagsExamples.astro';
+import VideoExamples from '../components/VideoExamples.astro';
+import TagExamples from '../components/TagExamples.astro';
 import SearchExamples from '../components/SearchExamples.astro';
 import ProcessListExamples from '../components/ProcessListExamples.astro';
 import TooltipExamples from '../components/TooltipExamples.astro';
@@ -78,7 +78,7 @@ const sectionHeadings = headings.filter((heading) => heading.depth === 2);
 if (
   [
     'accordion',
-    'breadcrumbs',
+    'breadcrumb',
     'button',
     'card-default',
     'card-icon',
@@ -101,10 +101,10 @@ if (
     'select',
     'site-alert',
     'side-navigation',
-    'tags',
+    'tag',
     'toast',
     'tooltip',
-    'videos',
+    'video',
   ].includes(entry.id)
 ) {
   sectionHeadings.unshift(
@@ -175,11 +175,11 @@ if (entry.id === 'icon') {
         />
       </>
     )}
-    {entry.id === 'tags' && (
+    {entry.id === 'tag' && (
       <>
-        <TagsExamples />
+        <TagExamples />
         <ComponentStatus
-          metadata={tagsMetadata}
+          metadata={tagMetadata}
           accessibility={entry.data.accessibilityStatus!}
         />
       </>
@@ -220,11 +220,11 @@ if (entry.id === 'icon') {
         />
       </>
     )}
-    {entry.id === 'videos' && (
+    {entry.id === 'video' && (
       <>
-        <VideosExamples />
+        <VideoExamples />
         <ComponentStatus
-          metadata={videosMetadata}
+          metadata={videoMetadata}
           accessibility={entry.data.accessibilityStatus!}
         />
       </>
@@ -247,11 +247,11 @@ if (entry.id === 'icon') {
         />
       </>
     )}
-    {entry.id === 'breadcrumbs' && (
+    {entry.id === 'breadcrumb' && (
       <>
-        <BreadcrumbsExamples />
+        <BreadcrumbExamples />
         <ComponentStatus
-          metadata={breadcrumbsMetadata}
+          metadata={breadcrumbMetadata}
           accessibility={entry.data.accessibilityStatus!}
         />
       </>
@@ -418,17 +418,17 @@ if (entry.id === 'icon') {
           />
         </div>
         <nav
-          class="usa-breadcrumb cods-breadcrumbs"
+          class="usa-breadcrumb cods-breadcrumb"
           aria-label="Example breadcrumb"
         >
-          <ol class="usa-breadcrumb__list cods-breadcrumbs__list">
-            <li class="usa-breadcrumb__list-item cods-breadcrumbs__item">
-              <a class="usa-breadcrumb__link cods-breadcrumbs__link" href="../">
+          <ol class="usa-breadcrumb__list cods-breadcrumb__list">
+            <li class="usa-breadcrumb__list-item cods-breadcrumb__item">
+              <a class="usa-breadcrumb__link cods-breadcrumb__link" href="../">
                 <span>Design system home</span>
               </a>
             </li>
             <li
-              class="usa-breadcrumb__list-item cods-breadcrumbs__item usa-current"
+              class="usa-breadcrumb__list-item cods-breadcrumb__item usa-current"
               aria-current="page"
             >
               <span>Focus States</span>

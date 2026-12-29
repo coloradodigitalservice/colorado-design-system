@@ -74,7 +74,7 @@ body {
 }
 
 a:where(
-    :not(.cods-link, .cods-breadcrumbs__link, .cods-site-alert__link)
+    :not(.cods-link, .cods-breadcrumb__link, .cods-site-alert__link)
   ):focus-visible {
   outline: var(--cods-focus-ring-width, 4px) solid
     var(--cods-color-bg-action-focus, #173bb3);

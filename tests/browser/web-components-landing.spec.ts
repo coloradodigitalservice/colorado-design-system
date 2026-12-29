@@ -26,7 +26,7 @@ test('components directory lists foundations and components in order', async ({
   ]);
   await expect(sections.nth(1).locator('h3')).toHaveText([
     'Accordion',
-    'Breadcrumbs',
+    'Breadcrumb',
     'Button',
     'Checkbox',
     'Combo Box',
@@ -49,9 +49,9 @@ test('components directory lists foundations and components in order', async ({
     'Search',
     'Site Alert',
     'Side Navigation',
-    'Tags',
+    'Tag',
     'Toasts',
-    'Videos',
+    'Video',
     'Tooltip',
   ]);
   await expect(page.getByRole('main').locator('.usa-card img')).toHaveCount(0);
