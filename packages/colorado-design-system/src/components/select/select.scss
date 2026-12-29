@@ -48,6 +48,10 @@ $caret-path: './icons/caret-down--1b1b1b.svg';
   }
 
   .cods-select__control {
+    $inset: calc(var(--cods-space-xs) - var(--cods-select-border-width));
+
+    --cods-select-border-width: var(--cods-border-input-width);
+
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
@@ -55,17 +59,16 @@ $caret-path: './icons/caret-down--1b1b1b.svg';
     height: auto;
     min-height: calc(var(--cods-space-xl) + var(--cods-space-xs));
     margin: 0;
-    border: 1px solid var(--cods-select-border);
+    border: var(--cods-select-border-width) solid var(--cods-select-border);
     border-radius: var(--cods-select-radius);
     background-color: var(--cods-select-background);
     background-image: url($caret-path);
     background-size: var(--cods-space-lg) var(--cods-space-lg);
     color: var(--cods-select-color);
 
-    // Figma paints its 1px stroke inside the 40px frame.
-    padding-block: calc(var(--cods-space-xs) - 1px);
-    padding-inline: calc(var(--cods-space-xs) - 1px)
-      calc(var(--cods-space-xl) + var(--cods-space-xs) - 1px);
+    // Keep the stroke inside the 40px frame in every validation state.
+    padding: $inset;
+    padding-inline-end: calc(var(--cods-space-xl) + $inset);
     background-position: right var(--cods-space-xs) center;
     font: inherit;
     text-overflow: ellipsis;
@@ -74,6 +77,11 @@ $caret-path: './icons/caret-down--1b1b1b.svg';
   .cods-select__control:hover:not(:disabled) {
     border-color: var(--cods-color-border-form-hover);
     background-color: var(--cods-color-surface-form-hover);
+  }
+
+  .cods-select--success .cods-select__control:not(:disabled),
+  .cods-select__control[aria-invalid='true']:not(:disabled) {
+    --cods-select-border-width: var(--cods-border-input-validation-width);
   }
 
   .cods-select--success .cods-select__control {

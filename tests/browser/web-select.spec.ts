@@ -169,7 +169,12 @@ test('select matches Figma geometry and the shared Phosphor caret', async ({
   const label = page.locator('[data-cods-docs-preview-state="default"] label');
   await expect(label).toHaveCSS('font-weight', '600');
   await expect(label).toHaveCSS('line-height', '16px');
-  // Figma paints the 1px stroke inside the 40px frame.
+  await expect(control).toHaveCSS('border-width', '1px');
+  for (const state of ['error', 'success']) {
+    const validated = page.locator(select(state));
+    await expect(validated).toHaveCSS('border-width', '2px');
+    await expect(validated).toHaveCSS('height', '40px');
+  }
   await expect(control).toHaveCSS('height', '40px');
   await expect(control).toHaveCSS('padding-block-start', '7px');
   await expect(control).toHaveCSS('padding-inline-start', '7px');
