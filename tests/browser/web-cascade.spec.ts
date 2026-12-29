@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import type { Page } from '@playwright/test';
+import { compileString } from 'sass';
 import { test, expect } from './fixtures.js';
 
 const dist = resolve('packages/colorado-design-system/dist');
@@ -58,10 +59,17 @@ const background = (page: Page, id: string) =>
 
 test('built stylesheet declares the layer order before any layered rule', () => {
   const css = readFileSync(`${dist}/colorado-design-system.css`, 'utf8');
-  const withoutCharset = css.replace(/^@charset "[^"]+";/, '');
+  const withoutCharset = css.replace(/^@charset "[^"]+";\s*/, '');
   expect(withoutCharset).toMatch(
     /^@layer uswds, ?cods\.reset, ?cods\.base, ?cods\.components, ?cods\.utilities;/,
   );
+});
+
+test('Sass can load the built stylesheet with @use', () => {
+  const { css } = compileString('@use "colorado-design-system.css";', {
+    loadPaths: [dist],
+  });
+  expect(css).toContain('.usa-tooltip__body--right');
 });
 
 test('a low-specificity cods.components rule overrides USWDS', async ({
