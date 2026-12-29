@@ -27,7 +27,7 @@ pnpm run build:watch
 After running `pnpm run build`, the `dist/` directory contains:
 
 - **`colorado-design-system.mjs`** – ESM bundle with all component controllers and exports
-- **`colorado-design-system.css`** – Compiled CSS from `src/styles/index.scss`
+- **`colorado-design-system.css`** – Compiled CSS from `src/styles/index.scss`, left unminified for compatibility with Sass `@use` and to preserve the leading cascade layer order
 - **`index.d.ts`** – TypeScript type declarations for the main entry point
 - **`components/*.d.ts`** – Type declarations for individual components (as they are added)
 
