@@ -71,6 +71,44 @@ test('rendered icons share one locally served subset with their required IDs', a
   ).toHaveCount(1);
 });
 
+test('inline icons scale with local text and center on its cap height', async ({
+  page,
+}) => {
+  await page.goto('/icon/');
+  await page.evaluate(() => document.fonts.ready);
+  const examples = page.locator(fixture);
+  const inlineIcons = examples.locator('.cods-icon--inline');
+  await expect(inlineIcons).toHaveCount(2);
+  for (const [index, scale] of [1, 1.5].entries()) {
+    const icon = inlineIcons.nth(index);
+    for (const fontSize of [16, 32]) {
+      const { width, height, centerOffset } = await icon.evaluate(
+        (svg, size) => {
+          const line = svg.closest('p')!;
+          line.style.fontSize = `${size}px`;
+          const cap = document.createElement('span');
+          cap.style.cssText =
+            'display: inline-block; block-size: 1cap; vertical-align: baseline';
+          line.append(cap);
+          const iconBox = svg.getBoundingClientRect();
+          const capBox = cap.getBoundingClientRect();
+          cap.remove();
+          return {
+            width: iconBox.width,
+            height: iconBox.height,
+            centerOffset:
+              iconBox.y + iconBox.height / 2 - (capBox.y + capBox.height / 2),
+          };
+        },
+        fontSize,
+      );
+      expect(width).toBe(fontSize * scale);
+      expect(height).toBe(width);
+      expect(Math.abs(centerOffset)).toBeLessThan(1);
+    }
+  }
+});
+
 test('icons retain geometry, inherited color, and reflow in forced colors and RTL', async ({
   page,
 }) => {

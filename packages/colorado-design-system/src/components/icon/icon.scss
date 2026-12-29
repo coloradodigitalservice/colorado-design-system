@@ -16,6 +16,19 @@
     inline-size: var(--cods-icon-size-medium);
   }
 
+  .cods-icon--inline {
+    --cods-icon-inline-size: 1.5em;
+
+    inline-size: var(--cods-icon-inline-size);
+
+    // Center the icon against capital letters rather than the x-height.
+    vertical-align: calc((1cap - var(--cods-icon-inline-size)) / 2);
+
+    &.cods-icon--small {
+      --cods-icon-inline-size: 1em;
+    }
+  }
+
   [dir='rtl'] {
     --cods-icon-rtl-transform: scaleX(-1);
   }

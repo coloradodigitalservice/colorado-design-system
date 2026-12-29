@@ -43,20 +43,23 @@ test('only opted-in flow icons mirror in right-to-left direction', async ({
   await expect(nextIcon).toHaveCSS('transform', 'none');
 });
 
-test('icon size variants use the specified token dimensions without stretching', async ({
+test('standalone icons retain token dimensions when their font size increases', async ({
   page,
 }) => {
   await page.goto(story);
-  const small = page.locator('.cods-icon--small');
-  const medium = page.locator(
-    '.cods-icon--medium:not(.cods-icon--mirror-in-rtl)',
-  );
-  await expect(small).toHaveCSS('width', '16px');
-  await expect(small).toHaveCSS('height', '16px');
+  const root = page.locator('#storybook-root');
+  await root.evaluate((element) => {
+    element.style.fontSize = '32px';
+  });
+  const medium = root.getByRole('img', { name: 'Search' });
+  await expect(medium).toHaveCSS('font-size', '32px');
   await expect(medium).toHaveCSS('width', '24px');
   await expect(medium).toHaveCSS('height', '24px');
-  await expect(small).toHaveCSS('aspect-ratio', '1 / 1');
-  await expect(medium).toHaveCSS('aspect-ratio', '1 / 1');
+  await medium.evaluate((element) =>
+    element.classList.replace('cods-icon--medium', 'cods-icon--small'),
+  );
+  await expect(medium).toHaveCSS('width', '16px');
+  await expect(medium).toHaveCSS('height', '16px');
 });
 
 test('the story renders its icons from one local subset sprite', async ({
