@@ -118,15 +118,18 @@ Use only the **Regular** weight. Keep the viewBox and aspect ratio unchanged:
 never stretch an icon or assign different width and height values. Choose one
 of the two Figma sizes:
 
-| Size                         | Dimensions | Intended use                                   |
-| ---------------------------- | ---------- | ---------------------------------------------- |
-| Small (`cods-icon--small`)   | 16 × 16    | Dense data tables, breadcrumbs, or inline text |
-| Medium (`cods-icon--medium`) | 24 × 24    | Buttons and navigation bars                    |
+| Size                         | Fixed size | Inline size | Intended use                                   |
+| ---------------------------- | ---------- | ----------- | ---------------------------------------------- |
+| Small (`cods-icon--small`)   | 16 × 16    | `1em`       | Dense data tables, breadcrumbs, or inline text |
+| Medium (`cods-icon--medium`) | 24 × 24    | `1.5em`     | Buttons and navigation bars                    |
 
-The size modifiers use the dedicated `icon-size-small` (16px) and
-`icon-size-medium` (24px) tokens. The SVG keeps a square CSS box and the
-Phosphor viewBox, so its artwork is never stretched. Icons inherit their color
-from `currentColor`; use an appropriate semantic icon color, such as
+Add `cods-icon--inline` when an icon sits in a line of text. It scales with
+the surrounding text and centers the icon's box on the text's capital-letter
+height. Medium is the default when you omit the size modifier. Without
+`cods-icon--inline`, icons use the fixed `icon-size-small` (16px) and
+`icon-size-medium` (24px) tokens. In either case, the SVG keeps a square CSS
+box and the Phosphor viewBox, so its artwork is never stretched. Icons inherit
+their color from `currentColor`; use an appropriate semantic icon color, such as
 `--cods-color-icon-default` or `--cods-color-icon-form-success`, and verify it
 against the actual background. The token package checks defined icon color
 pairs at 3:1 or better, but those checks do not cover arbitrary inherited
@@ -134,7 +137,7 @@ colors or every component surface. Functional icons that convey information
 or state must meet at least 3:1 non-text contrast.
 
 Set `width="24"` and `height="24"` on each SVG as a default for use without the
-CoDS stylesheet. The size modifier overrides this default when the stylesheet
+CoDS stylesheet. The component styles override this default when the stylesheet
 is loaded; without it, both Small and Medium icons render at the largest Figma
 size, 24 × 24.
 
@@ -236,7 +239,7 @@ ancestor.
 <p dir="rtl">
   Next
   <svg
-    class="cods-icon cods-icon--medium cods-icon--mirror-in-rtl"
+    class="cods-icon cods-icon--medium cods-icon--inline cods-icon--mirror-in-rtl"
     aria-hidden="true"
     focusable="false"
     width="24"
@@ -257,7 +260,7 @@ and do not give it an accessible name:
 ```html
 <p>
   <svg
-    class="cods-icon cods-icon--small"
+    class="cods-icon cods-icon--small cods-icon--inline"
     aria-hidden="true"
     focusable="false"
     width="24"

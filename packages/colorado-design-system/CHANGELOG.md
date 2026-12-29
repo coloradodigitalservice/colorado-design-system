@@ -1,5 +1,15 @@
 # @colorado-digital-service/colorado-design-system
 
+## 1.1.0
+
+### Minor Changes
+
+- Add `cods-icon--inline` so icons can scale with surrounding text and align with its capital letters. Existing fixed-size icons keep their token dimensions.
+
+### Patch Changes
+
+- @colorado-digital-service/colorado-design-tokens@1.1.0
+
 ## 1.0.1
 
 ### Patch Changes
