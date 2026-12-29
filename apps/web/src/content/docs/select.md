@@ -71,7 +71,7 @@ Success is an authored application result, not automatic `:valid` styling. Do no
 
 ### Variable settings
 
-Override these on the form group or with consumer CSS. Hover, invalid, and disabled states use their semantic form tokens.
+Override these on the form group or with consumer CSS. Hover, invalid, and disabled states use their semantic form tokens. Error and success states use the same 2px border as Input without changing the control height.
 
 | Custom property            | Default token                      |
 | -------------------------- | ---------------------------------- |
