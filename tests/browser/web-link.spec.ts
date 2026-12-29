@@ -164,18 +164,35 @@ test('Link page uses the shared page heading and section navigation', async ({
   }
 });
 
-test('preview variants use Figma typography, names, and shared icons', async ({
+test('inline links inherit contextual typography without losing their underline', async ({
   page,
 }) => {
   await page.goto('/link/');
-  for (const link of await page.locator(`${scope} .cods-link`).all())
-    await expect(link).toHaveCSS('font-family', /^"?Open Sans"?, sans-serif$/);
+  await page.addStyleTag({
+    content: `${preview('default')} p { font: italic 700 24px / 36px Georgia, serif; }`,
+  });
   const inline = page.locator(`${preview('default')} a`);
-  await expect(inline).toHaveCSS('font-weight', '400');
+  await expect(inline).toHaveCSS('font-family', 'Georgia, serif');
+  await expect(inline).toHaveCSS('font-size', '24px');
+  await expect(inline).toHaveCSS('font-weight', '700');
+  await expect(inline).toHaveCSS('font-style', 'italic');
+  await expect(inline).toHaveCSS('line-height', '36px');
+  await expect(inline).toHaveCSS('text-decoration-line', 'underline');
+});
+
+test('preview variants preserve explicit sizes, names, and shared icons', async ({
+  page,
+}) => {
+  await page.goto('/link/');
+  const inline = page.locator(`${preview('default')} a`);
   await expect(inline).toHaveCSS('text-decoration-line', 'underline');
   await expect(inline).toHaveCSS('text-decoration-thickness', '2px');
   await expect(inline).toHaveCSS('text-underline-offset', '2px');
   const standalone = page.locator(`${preview('standalone')} a`);
+  await expect(standalone).toHaveCSS(
+    'font-family',
+    /^"?Open Sans"?, sans-serif$/,
+  );
   await expect(standalone).toHaveCSS('font-weight', '600');
   await expect(standalone).toHaveCSS('text-decoration-line', 'none');
   await expect(standalone).toHaveCSS('color', 'rgb(0, 25, 112)');
