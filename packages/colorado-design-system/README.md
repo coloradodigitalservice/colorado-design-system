@@ -86,7 +86,7 @@ import '@colorado-digital-service/colorado-design-system/styles.css';
 ```
 
 Fixtures and metadata are exported through `./fixtures/*.html` and
-`./metadata/*.json`, including experimental components. Videos remains
+`./metadata/*.json`, including experimental components. Video remains
 experimental and is outside the supported 1.0.0 component contract. Consult the
 metadata for maturity; an exported path does not imply stability. Per-component
 controller subpaths are not exported.
@@ -207,12 +207,26 @@ Search uses native forms and works without a controller. The
 and the [accessibility evidence](src/components/search/accessibility/search.evidence.md)
 records the review.
 
-## Tags (stable)
+## Tag (stable)
 
 Tags are static labels and work without a controller. The
-[Tags page](../../apps/web/src/content/docs/tags.md) documents usage, and the
-[accessibility evidence](src/components/tags/accessibility/tags.evidence.md)
+[Tag page](../../apps/web/src/content/docs/tag.md) documents usage, and the
+[accessibility evidence](src/components/tag/accessibility/tag.evidence.md)
 records the review.
+
+## Migrating from plural component names
+
+| Before                                        | Use instead                                 |
+| --------------------------------------------- | ------------------------------------------- |
+| `cods-breadcrumbs` and `--cods-breadcrumbs-*` | `cods-breadcrumb` and `--cods-breadcrumb-*` |
+| `cods-tags`                                   | `cods-tag`                                  |
+| `cods-videos`                                 | `cods-video`                                |
+
+Use the new class prefixes for elements (`__`) and modifiers (`--`) too. For
+package imports under `fixtures/`, `metadata/`, and `examples/`, use the
+singular filenames: `breadcrumb`, `tag`, and `video` with the same extension.
+The documentation paths and Storybook story IDs use those same singular names.
+Keep existing `usa-breadcrumb*`, `usa-tag`, and `--cods-component-tag-*` tokens.
 
 ## Toast/Snackbar (stable)
 

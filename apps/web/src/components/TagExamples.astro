@@ -1,0 +1,19 @@
+---
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/tag.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/tag.json';
+import ComponentPreview from './ComponentPreview.astro';
+---
+
+<ComponentPreview
+  displayName={metadata.displayName}
+  examples={examples.examples}
+  variants={[
+    { state: 'default', label: 'Gray (default)' },
+    { state: 'blue', label: 'Blue' },
+    { state: 'green', label: 'Green' },
+    { state: 'red', label: 'Red' },
+    { state: 'yellow', label: 'Yellow' },
+    { state: 'plum', label: 'Plum' },
+    { state: 'teal', label: 'Teal' },
+  ]}
+/>

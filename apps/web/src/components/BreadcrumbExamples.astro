@@ -1,0 +1,15 @@
+---
+import metadata from '@colorado-digital-service/colorado-design-system/metadata/breadcrumb.json';
+import examples from '@colorado-digital-service/colorado-design-system/examples/breadcrumb.json';
+import ComponentPreview from './ComponentPreview.astro';
+---
+
+<ComponentPreview
+  displayName={metadata.displayName}
+  examples={examples.examples}
+  variants={[
+    { state: 'default', label: 'Default' },
+    { state: 'long-content', label: 'Long trail' },
+    { state: 'inverse', label: 'Inverse' },
+  ]}
+/>

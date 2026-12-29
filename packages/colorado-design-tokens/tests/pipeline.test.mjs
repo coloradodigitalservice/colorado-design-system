@@ -356,7 +356,7 @@ describe('Phase 3 catalog dependencies', () => {
     );
     const approved = [
       'Accordion',
-      'Breadcrumbs',
+      'Breadcrumb',
       'Button',
       'Card - Default',
       'Card - Icon',
@@ -379,10 +379,10 @@ describe('Phase 3 catalog dependencies', () => {
       'Search',
       'Select (Dropdown)',
       'Site Alert',
-      'Tags',
+      'Tag',
       'Toasts/Snackbars',
       'Tooltip',
-      'Videos',
+      'Video',
     ];
     expect(
       inventory.components.map((component) => component.name).sort(),
@@ -613,17 +613,17 @@ describe('component inventory completeness', () => {
       validateComponentInventory(inventory, catalog, implementations),
     ).not.toThrow();
     expect(
-      inventory.components.find((entry) => entry.name === 'Videos'),
+      inventory.components.find((entry) => entry.name === 'Video'),
     ).toMatchObject({
       designCoverage: 'design-incomplete',
       tokens: [],
     });
     inventory.components.find(
-      (entry) => entry.name === 'Videos',
+      (entry) => entry.name === 'Video',
     ).designCoverage = 'documented';
     expect(() =>
       validateComponentInventory(inventory, catalog, implementations),
-    ).toThrow('Videos: specify token dependencies or an explicit design gap');
+    ).toThrow('Video: specify token dependencies or an explicit design gap');
   });
   it('rejects newly introduced stylesheet dependencies until they are documented', async () => {
     const inventory = await readInventory();

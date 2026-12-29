@@ -21,7 +21,7 @@ describe('CI job selection', () => {
     ['RELEASE.md', [false, false, false]],
     ['examples/react/README.md', [false, false, false]],
     ['apps/web/src/content/docs/getting-started.md', [false, true, false]],
-    ['apps/storybook/src/stories/tags.stories.ts', [false, false, true]],
+    ['apps/storybook/src/stories/tag.stories.ts', [false, false, true]],
     [
       'packages/colorado-design-tokens/src/color.tokens.json',
       [true, true, true],

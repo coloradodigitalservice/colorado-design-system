@@ -121,22 +121,22 @@ const inPageHeadings =
           ) : (
             <div class="cods-docs-container padding-top-2">
               <nav
-                class="usa-breadcrumb cods-breadcrumbs"
+                class="usa-breadcrumb cods-breadcrumb"
                 aria-label="Breadcrumb"
               >
-                <ol class="usa-breadcrumb__list cods-breadcrumbs__list">
+                <ol class="usa-breadcrumb__list cods-breadcrumb__list">
                   {breadcrumbAncestors.map(({ href, label }, index) => (
-                    <li class="usa-breadcrumb__list-item cods-breadcrumbs__item">
+                    <li class="usa-breadcrumb__list-item cods-breadcrumb__item">
                       <a
-                        class="usa-breadcrumb__link cods-breadcrumbs__link"
+                        class="usa-breadcrumb__link cods-breadcrumb__link"
                         href={href}
                       >
                         {index === breadcrumbAncestors.length - 1 ? (
                           <>
-                            <span class="cods-breadcrumbs__previous">
+                            <span class="cods-breadcrumb__previous">
                               Previous level:{' '}
                             </span>
-                            <span class="cods-breadcrumbs__ancestor">
+                            <span class="cods-breadcrumb__ancestor">
                               {label}
                             </span>
                           </>
@@ -147,7 +147,7 @@ const inPageHeadings =
                     </li>
                   ))}
                   <li
-                    class="usa-breadcrumb__list-item cods-breadcrumbs__item usa-current"
+                    class="usa-breadcrumb__list-item cods-breadcrumb__item usa-current"
                     aria-current="page"
                   >
                     <span>{title}</span>

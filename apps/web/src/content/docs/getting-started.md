@@ -5,7 +5,7 @@ navLabel: Getting started
 order: 1
 ---
 
-Colorado Design System 1.0 is the first supported release. Use components marked **stable**, such as [Site Alert](../site-alert/) and [Accordion](../accordion/). The [Videos](../videos/) component is available for evaluation but is not part of the supported component contract.
+Colorado Design System 1.0 is the first supported release. Use components marked **stable**, such as [Site Alert](../site-alert/) and [Accordion](../accordion/). The [Video](../video/) component is available for evaluation but is not part of the supported component contract.
 
 ## Use the design system
 

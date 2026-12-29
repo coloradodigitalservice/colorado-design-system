@@ -1,7 +1,7 @@
 {
   "figmaFileId": "jQ3EiYqe3uEvFbid5ewc41",
   "observedOn": "2026-10-08",
-  "status": "Git-maintained component token inventory; Maps/Videos design gaps and human approvals remain open.",
+  "status": "Git-maintained component token inventory; Maps/Video design gaps and human approvals remain open.",
   "modePolicy": {
     "responsive": ["Desktop", "Mobile"],
     "representation": "Explicit desktop/mobile token names; consumers choose breakpoints. No automatic theme switching.",
@@ -269,7 +269,7 @@
       "designCoverage": "documented"
     },
     {
-      "name": "Breadcrumbs",
+      "name": "Breadcrumb",
       "source": "https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=2403-561&m=dev",
       "tokens": [
         "color.bg-action-focus",
@@ -320,7 +320,7 @@
         "color.text-action-link-inline"
       ],
       "designCoverage": "documented",
-      "implementationDirectory": "breadcrumbs"
+      "implementationDirectory": "breadcrumb"
     },
     {
       "name": "Card - Default",
@@ -1649,7 +1649,7 @@
       "designCoverage": "documented"
     },
     {
-      "name": "Tags",
+      "name": "Tag",
       "source": "https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=3463-18559&m=dev",
       "tokens": [
         "color.surface-tag-blue",
@@ -1729,7 +1729,7 @@
         "space.xs"
       ],
       "designCoverage": "documented",
-      "implementationDirectory": "tags"
+      "implementationDirectory": "tag"
     },
     {
       "name": "Toasts/Snackbars",
@@ -1830,8 +1830,8 @@
       "designCoverage": "reference-only"
     },
     {
-      "name": "Videos",
-      "implementationDirectory": "videos",
+      "name": "Video",
+      "implementationDirectory": "video",
       "source": "https://www.figma.com/design/jQ3EiYqe3uEvFbid5ewc41/Colorado-Design-System?node-id=4036-5548&m=dev",
       "tokens": [],
       "componentTokens": [],

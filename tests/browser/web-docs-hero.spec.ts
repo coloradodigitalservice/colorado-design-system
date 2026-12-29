@@ -16,7 +16,7 @@ test('documentation pages use a plain heading and breadcrumbs instead of a page 
     const content = main.locator('.cods-docs-page-content');
     const heading = content.getByRole('heading', { level: 1 });
     const breadcrumbs = main.locator(
-      ':scope > .cods-docs-container > .cods-breadcrumbs',
+      ':scope > .cods-docs-container > .cods-breadcrumb',
     );
 
     await expect(hero).toHaveCount(0);

@@ -24,7 +24,7 @@
 // Register component partials after the package's layer order and theme.
 @forward '../components/site-alert/site-alert';
 @forward '../components/accordion/accordion';
-@forward '../components/breadcrumbs/breadcrumbs';
+@forward '../components/breadcrumb/breadcrumb';
 @forward '../components/select/select';
 @forward '../components/radio/radio';
 @forward '../components/checkbox/checkbox';
@@ -39,9 +39,9 @@
 @forward '../components/icon-list/icon-list';
 @forward '../components/divider/divider';
 @forward '../components/hero/hero';
-@forward '../components/tags/tags';
+@forward '../components/tag/tag';
 @forward '../components/process-list/process-list';
-@forward '../components/videos/videos';
+@forward '../components/video/video';
 @forward '../components/search/search';
 @forward '../components/tooltip/tooltip';
 @forward '../components/modal/modal';

@@ -193,7 +193,7 @@ describe('Card fixture variants', () => {
 
 describe('video fixture safety', () => {
   it('requires a titled iframe without inline document content', () => {
-    const videos = components.find((component) => component.name === 'videos')!;
+    const videos = components.find((component) => component.name === 'video')!;
     expect(() =>
       generateExamples(
         videos.metadata,
@@ -215,7 +215,7 @@ describe('video fixture safety', () => {
     expect(embed).toMatch(
       /src="https:\/\/player\.vimeo\.com\/video\/\d+\?[^"]*dnt=1/,
     );
-    const other = components.find((component) => component.name === 'tags')!;
+    const other = components.find((component) => component.name === 'tag')!;
     expect(() =>
       generateExamples(
         other.metadata,

@@ -2,7 +2,7 @@
 
 Both packages share a version. The design system depends on that exact version of the tokens. The `0.x` series is published as GitHub prereleases for development, not as supported software. The `1.x` series starts with the State-approved 1.0.0 release. Support covers the tokens and components marked stable; experimental components may be shipped for evaluation but are outside the supported contract.
 
-On December 21, 2026, the release requester confirmed that Aten and State Design and QA had approved the launch and that the State had authorized publication. Videos remains experimental by explicit release-scope decision: its embedded example still needs a matching transcript outside the player. Its status and open item remain visible in the [evidence](packages/colorado-design-system/src/components/videos/accessibility/videos.evidence.md).
+On December 21, 2026, the release requester confirmed that Aten and State Design and QA had approved the launch and that the State had authorized publication. Video remains experimental by explicit release-scope decision: its embedded example still needs a matching transcript outside the player. Its status and open item remain visible in the [evidence](packages/colorado-design-system/src/components/video/accessibility/video.evidence.md).
 
 ## Verify and install downloads
 
@@ -25,7 +25,7 @@ npm install "./downloads/colorado-digital-service-colorado-design-tokens-$versio
 2. Run `pnpm release:version` before final review. It consumes all pending changesets, applying the highest requested bump. Include both matching package versions and both changelog entries in the pull request. If another release lands first, update from `main` and regenerate the version changes.
 3. Confirm redistribution rights in the [license index](packages/colorado-design-system/src/assets/licenses/THIRD-PARTY-LICENSES.md). Do not generate or publish artifacts with unresolved rights. Check that the archives include the applicable licenses.
 4. Run `pnpm check` and, on a clean committed launch candidate, `pnpm release:check origin/main`. Rehearse packaging without creating a tag: `pnpm release:artifacts v1.0.0 --allow-untagged` after the build. Verify the checksums in `release/`, and check the manifest, notices, and packed dependency on tokens. Do not publish the rehearsal files.
-5. Obtain review and wait for [Foundation CI](CONTRIBUTING.md#build-and-continuous-integration) before squash-merging. After merge, verify Foundation and [Pages](.github/workflows/deploy-pages.yml) on the exact `main` commit. Confirm that the deployed site shows the supported release version and documents the Videos exception before tagging the launch.
+5. Obtain review and wait for [Foundation CI](CONTRIBUTING.md#build-and-continuous-integration) before squash-merging. After merge, verify Foundation and [Pages](.github/workflows/deploy-pages.yml) on the exact `main` commit. Confirm that the deployed site shows the supported release version and documents the Video exception before tagging the launch.
 
 ## Publish and recover
 
