@@ -55,8 +55,8 @@ Pair each CoDS class with its USWDS class. The `usa-*` classes are the upstream 
 | `cods-checkbox--card`   | Card style on the wrapper, with the label as the clickable card.                  |
 | `cods-checkbox__input`  | Native `type="checkbox"` input; pair with `usa-checkbox__input`.                  |
 | `cods-checkbox__label`  | Label immediately after its input; pair with `usa-checkbox__label`.               |
-| `cods-checkbox__group`  | Native `<fieldset>` around related checkboxes; pair with `usa-fieldset`.          |
-| `cods-checkbox__legend` | Visible `<legend>` that names the group; pair with `usa-legend`.                  |
+| `cods-fieldset`         | Native `<fieldset>` around related checkboxes; pair with `usa-fieldset`.          |
+| `cods-fieldset__legend` | Visible `<legend>` that names the group; pair with `usa-legend`.                  |
 | `cods-checkbox__error`  | Visible error text after the label, referenced by the input's `aria-describedby`. |
 
 Use `checked` for the initial checked state and `disabled` for a disabled checkbox. Give each input a meaningful `name` and `value`; grouped inputs can share a `name` with distinct values. Unchecked inputs aren't submitted.
